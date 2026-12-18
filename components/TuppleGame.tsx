@@ -25,7 +25,15 @@ import {
   type RoundGeometry,
   type Vec3,
 } from "@/lib/geometry";
-import { getAnonSessionId, saveScore } from "@/lib/results";
+import {
+  clearGameState,
+  countProgressWords,
+  getAnonSessionId,
+  readGameState,
+  saveGameState,
+  saveScore,
+  type SavedGameState,
+} from "@/lib/results";
 import { DEFAULT_SCORING_CONFIG, scoreRound } from "@/lib/scoring";
 import { ARRIVE_MS, SLIDE_MS, UNFOLD_MS, AtlasStage } from "./AtlasStage";
 import { RoundReview } from "./AtlasControls";
@@ -103,6 +111,57 @@ function createAttemptId(): string {
     : "";
 }
 
+function persistProgress(params: {
+  puzzleId: string;
+  modelId: EmbeddingModelId;
+  attemptId?: string | null;
+  phase: "input" | "review" | "complete";
+  completedRounds: CompletedRound[];
+  roundPyramids: PyramidMetrics[];
+}) {
+  const attemptId = params.attemptId || undefined;
+  saveGameState({
+    version: 1,
+    puzzleId: params.puzzleId,
+    modelId: params.modelId,
+    attemptId,
+    phase: params.phase,
+    completedRounds: params.completedRounds,
+    roundPyramids: params.roundPyramids,
+    updatedAt: Date.now(),
+  });
+
+  const status =
+    params.phase === "complete"
+      ? "complete"
+      : params.phase === "review"
+        ? "review"
+        : "in_progress";
+
+  void fetch("/api/progress", {
+    method: "PUT",
+    keepalive: true,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: params.modelId,
+      puzzleId: params.puzzleId,
+      anonSessionId: getAnonSessionId(),
+      attemptId,
+      status,
+      completedRounds: params.completedRounds.map(
+        ({ roundNumber, prompts, guesses }) => ({
+          roundNumber,
+          prompts,
+          guesses,
+        }),
+      ),
+      currentGuesses: params.roundPyramids.map((p) => p.word),
+    }),
+  }).catch(() => {
+    // Non-fatal: localStorage already preserved the state
+  });
+}
+
 export function TuppleGame({ day }: { day?: number }) {
   const [activePuzzle, setActivePuzzle] = useState<EnrichedPuzzle | null>(null);
   const [modelId, setModelId] = useState<EmbeddingModelId>("numberbatch");
@@ -161,26 +220,82 @@ export function TuppleGame({ day }: { day?: number }) {
       typeof day === "number" && Number.isInteger(day) && day >= 1
         ? `day=${day}`
         : "daily=1";
-    fetch(`/api/puzzles?${which}`, { signal: controller.signal })
-      .then((res) => {
+
+    const applySaved = (saved: SavedGameState) => {
+      attemptIdRef.current = saved.attemptId ?? null;
+      setCompletedRounds(saved.completedRounds);
+      setRoundPyramids(saved.roundPyramids);
+      setPhase(saved.phase);
+      setCompare(false);
+      setInspected(null);
+      setSettled(saved.phase === "review");
+      setScoreShown(saved.phase === "complete");
+    };
+
+    (async () => {
+      try {
+        const res = await fetch(`/api/puzzles?${which}`, {
+          signal: controller.signal,
+        });
         if (!res.ok) throw new Error("The puzzle didn’t load.");
-        return res.json() as Promise<{
+        const data = (await res.json()) as {
           puzzle: EnrichedPuzzle;
           lexicon: EmbeddingStoreMetadata;
-        }>;
-      })
-      .then((data) => {
-        setActivePuzzle(data.puzzle);
-        setModelId(data.lexicon.id);
-        setLoading(false);
-      })
-      .catch((err) => {
+        };
+        if (controller.signal.aborted) return;
+
+        const puzzle = data.puzzle;
+        const resolvedModel = data.lexicon.id;
+        const local = readGameState(puzzle.id);
+        const localReady =
+          local && local.modelId === resolvedModel && local.roundPyramids.length < 3
+            ? local
+            : null;
+
+        setActivePuzzle(puzzle);
+        setModelId(resolvedModel);
+
+        if (localReady) {
+          applySaved(localReady);
+          setLoading(false);
+        }
+
+        // Check Supabase for cross-device / post-sign-in progress (or pending 3rd-guess hydration)
+        const anon = getAnonSessionId();
+        const progUrl = `/api/progress?model=${encodeURIComponent(resolvedModel)}&puzzleId=${encodeURIComponent(puzzle.id)}${anon ? `&anonSessionId=${encodeURIComponent(anon)}` : ""}`;
+        try {
+          const progRes = await fetch(progUrl, { signal: controller.signal });
+          if (progRes.ok && !controller.signal.aborted) {
+            const progData = (await progRes.json()) as {
+              progress?: Omit<SavedGameState, "version"> | null;
+            };
+            const remote = progData.progress;
+            if (
+              remote &&
+              (!localReady ||
+                countProgressWords(remote) > countProgressWords(localReady))
+            ) {
+              const merged: SavedGameState = { version: 1, ...remote };
+              saveGameState(merged);
+              applySaved(merged);
+            }
+          }
+        } catch {
+          // Non-fatal: localStorage or fresh board remains active
+        }
+
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      } catch (err) {
         if (controller.signal.aborted) return;
         setLoadError(
           err instanceof Error ? err.message : "The puzzle didn’t load.",
         );
         setLoading(false);
-      });
+      }
+    })();
+
     return () => controller.abort();
   }, [day]);
 
@@ -204,6 +319,16 @@ export function TuppleGame({ day }: { day?: number }) {
     request.current?.abort();
     setSubmitting(false);
     attemptIdRef.current = null;
+    if (activePuzzle) {
+      clearGameState(activePuzzle.id);
+      const anon = getAnonSessionId();
+      void fetch(
+        `/api/progress?puzzleId=${encodeURIComponent(activePuzzle.id)}${anon ? `&anonSessionId=${encodeURIComponent(anon)}` : ""}`,
+        { method: "DELETE", keepalive: true },
+      ).catch(() => {
+        // ignore network errors on reset
+      });
+    }
     setCompletedRounds([]);
     setPhase("input");
     setRoundPyramids([]);
@@ -216,7 +341,7 @@ export function TuppleGame({ day }: { day?: number }) {
     setBestShapes(undefined);
     setShowBest(false);
     setShare("idle");
-  }, []);
+  }, [activePuzzle]);
 
   useEffect(() => {
     const transitions: Partial<Record<GamePhase, [number, GamePhase]>> = {
@@ -469,6 +594,17 @@ export function TuppleGame({ day }: { day?: number }) {
       }
       setInputValue("");
       setRoundPyramids(nextPyramids);
+      if (!attemptIdRef.current) {
+        attemptIdRef.current = createAttemptId();
+      }
+      persistProgress({
+        puzzleId: activePuzzle.id,
+        modelId,
+        attemptId: attemptIdRef.current,
+        phase: "input",
+        completedRounds,
+        roundPyramids: nextPyramids,
+      });
       if (nextPyramids.length < 3) {
         if (!reducedMotion()) setPhase("placing");
         return;
@@ -501,9 +637,18 @@ export function TuppleGame({ day }: { day?: number }) {
       ]);
       if (signal.aborted) return;
       if (!round.valid || !round.geometry) throw new Error("Round unavailable");
-      setCompletedRounds((prev) => [...prev, round]);
+      const nextCompleted = [...completedRounds, round];
+      setCompletedRounds(nextCompleted);
       setCompare(false);
       setInspected(null);
+      persistProgress({
+        puzzleId: activePuzzle.id,
+        modelId,
+        attemptId: attemptIdRef.current,
+        phase: currentRoundNumber === 3 ? "complete" : "review",
+        completedRounds: nextCompleted,
+        roundPyramids: [],
+      });
       if (currentRoundNumber === 3) {
         // Nobody wants a review of only the last round: go straight to the end.
         setPhase("complete");
@@ -516,6 +661,14 @@ export function TuppleGame({ day }: { day?: number }) {
         // A failed round evaluation must leave the third slot available.
         flight.current = null;
         setRoundPyramids(roundPyramids);
+        persistProgress({
+          puzzleId: activePuzzle.id,
+          modelId,
+          attemptId: attemptIdRef.current,
+          phase: "input",
+          completedRounds,
+          roundPyramids,
+        });
         setInputValue(rawWord);
         setPhase("input");
         setInputError("Something went wrong with that word. Please try it again.");
@@ -532,7 +685,17 @@ export function TuppleGame({ day }: { day?: number }) {
     setInputError(null);
     setErrorLeaving(false);
     setPhase(reducedMotion() ? "input" : "arriving");
-  }, []);
+    if (activePuzzle) {
+      persistProgress({
+        puzzleId: activePuzzle.id,
+        modelId,
+        attemptId: attemptIdRef.current,
+        phase: "input",
+        completedRounds,
+        roundPyramids: [],
+      });
+    }
+  }, [activePuzzle, modelId, completedRounds]);
 
   const onView = useCallback((showTriangle: boolean) => {
     setCompare(!showTriangle);

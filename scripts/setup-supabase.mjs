@@ -20,12 +20,7 @@ import { execFileSync } from "node:child_process";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const ENV_PATH = path.join(ROOT, ".env.local");
-const MIGRATION_PATH = path.join(
-  ROOT,
-  "supabase",
-  "migrations",
-  "001_initial_schema.sql"
-);
+const MIGRATIONS_DIR = path.join(ROOT, "supabase", "migrations");
 const API_BASE = "https://api.supabase.com/v1";
 
 function loadEnvFile(filePath) {
@@ -208,14 +203,20 @@ upsertEnvKeys(ENV_PATH, {
 });
 console.log(`Updated ${ENV_PATH} (chmod 600) with URL + publishable & service keys.`);
 
-// 4. Run initial SQL migration via Management API
-console.log("Applying supabase/migrations/001_initial_schema.sql...");
-const migrationSql = fs.readFileSync(MIGRATION_PATH, "utf8");
-await api(`/projects/${ref}/database/query`, {
-  method: "POST",
-  body: JSON.stringify({ query: migrationSql }),
-});
-console.log("Schema migration applied cleanly.");
+// 4. Run all SQL migrations in order via Management API
+const migrationFiles = fs
+  .readdirSync(MIGRATIONS_DIR)
+  .filter((f) => f.endsWith(".sql"))
+  .sort();
+for (const file of migrationFiles) {
+  console.log(`Applying supabase/migrations/${file}...`);
+  const sql = fs.readFileSync(path.join(MIGRATIONS_DIR, file), "utf8");
+  await api(`/projects/${ref}/database/query`, {
+    method: "POST",
+    body: JSON.stringify({ query: sql }),
+  });
+}
+console.log("All schema migrations applied cleanly.");
 
 // Give PostgREST a moment to finish reloading the new schema cache
 await new Promise((r) => setTimeout(r, 2500));

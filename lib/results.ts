@@ -1,13 +1,36 @@
+import type { EmbeddingModelId, WordTuple } from "./embeddings/types";
+import type { PyramidMetrics, RoundGeometry } from "./geometry";
+
 /**
- * The player's own scores, kept in this browser only. One number per puzzle:
- * the most points they've got on it.
+ * The player's own scores and per-puzzle progress, kept in this browser.
  */
 const KEY = "tupple:scores";
 const LEGACY_KEY = "semantic-triangles:scores";
 const SESSION_KEY = "tupple:session";
 const LEGACY_SESSION_KEY = "semantic-triangles:session";
+const GAME_PREFIX = "tupple:game:";
+const GAME_INDEX_KEY = "tupple:game-index";
+const MAX_SAVED_GAMES = 60;
 
 export type SavedScores = Record<string, number>;
+
+export interface SavedCompletedRound {
+  roundNumber: 1 | 2 | 3;
+  prompts: WordTuple;
+  guesses: WordTuple;
+  geometry: RoundGeometry;
+}
+
+export interface SavedGameState {
+  version: 1;
+  puzzleId: string;
+  modelId: EmbeddingModelId;
+  attemptId?: string;
+  phase: "input" | "review" | "complete";
+  completedRounds: SavedCompletedRound[];
+  roundPyramids: PyramidMetrics[];
+  updatedAt: number;
+}
 
 /**
  * Stable anonymous browser session ID so completed games can be tracked
@@ -85,4 +108,74 @@ export function mergeScores(remote: SavedScores): SavedScores {
     }
   }
   return local;
+}
+
+export function countProgressWords(state: {
+  completedRounds: { length: number };
+  roundPyramids: { length: number };
+}): number {
+  return state.completedRounds.length * 3 + state.roundPyramids.length;
+}
+
+export function readGameState(puzzleId: string): SavedGameState | null {
+  try {
+    const raw = window.localStorage.getItem(`${GAME_PREFIX}${puzzleId}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SavedGameState>;
+    if (
+      parsed?.version !== 1 ||
+      parsed.puzzleId !== puzzleId ||
+      !Array.isArray(parsed.completedRounds) ||
+      !Array.isArray(parsed.roundPyramids)
+    ) {
+      return null;
+    }
+    if (
+      parsed.phase !== "input" &&
+      parsed.phase !== "review" &&
+      parsed.phase !== "complete"
+    ) {
+      return null;
+    }
+    return parsed as SavedGameState;
+  } catch {
+    return null;
+  }
+}
+
+export function saveGameState(state: SavedGameState): void {
+  try {
+    window.localStorage.setItem(
+      `${GAME_PREFIX}${state.puzzleId}`,
+      JSON.stringify(state)
+    );
+    const rawIdx = window.localStorage.getItem(GAME_INDEX_KEY);
+    const ids: string[] = rawIdx ? (JSON.parse(rawIdx) as string[]) : [];
+    const next = [
+      state.puzzleId,
+      ...ids.filter((id) => id !== state.puzzleId),
+    ];
+    while (next.length > MAX_SAVED_GAMES) {
+      const oldest = next.pop();
+      if (oldest) window.localStorage.removeItem(`${GAME_PREFIX}${oldest}`);
+    }
+    window.localStorage.setItem(GAME_INDEX_KEY, JSON.stringify(next));
+  } catch {
+    // Ignore quota / private browsing errors
+  }
+}
+
+export function clearGameState(puzzleId: string): void {
+  try {
+    window.localStorage.removeItem(`${GAME_PREFIX}${puzzleId}`);
+    const rawIdx = window.localStorage.getItem(GAME_INDEX_KEY);
+    if (rawIdx) {
+      const ids = (JSON.parse(rawIdx) as string[]).filter(
+        (id) => id !== puzzleId
+      );
+      window.localStorage.setItem(GAME_INDEX_KEY, JSON.stringify(ids));
+    }
+  } catch {
+    // Ignore storage errors
+  }
 }

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { claimAnonymousProgress } from "@/lib/supabase/progress-repo";
 import { getCurrentUserId } from "@/lib/supabase/server";
 import {
   claimAnonymousSubmissions,
@@ -30,9 +31,14 @@ export async function POST(request: NextRequest) {
     // Empty body is fine (user may just want their synced cloud scores)
   }
 
-  const claimed = anonSessionId
-    ? await claimAnonymousSubmissions(userId, anonSessionId)
-    : 0;
+  let claimed = 0;
+  if (anonSessionId) {
+    const [subCount] = await Promise.all([
+      claimAnonymousSubmissions(userId, anonSessionId),
+      claimAnonymousProgress(userId, anonSessionId),
+    ]);
+    claimed = subCount;
+  }
   const bestScores = await getUserBestScores(userId);
 
   return NextResponse.json({
