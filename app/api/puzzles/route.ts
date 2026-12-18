@@ -81,9 +81,11 @@ export async function GET(request: NextRequest) {
         );
       }
     }
-    const puzzle = enrichPuzzle(store, await loadDailyPuzzle(store, parsedDay));
+    // Share the day's permanent link even when the puzzle bank wraps or is filtered.
+    const dayNumber = parsedDay ?? getDailyDayNumber();
+    const puzzle = enrichPuzzle(store, await loadDailyPuzzle(store, dayNumber));
     return NextResponse.json({
-      puzzle,
+      puzzle: { ...puzzle, dayNumber },
       totalDailyPuzzles,
       lexicon: store.getMetadata(),
       availableModels,

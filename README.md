@@ -23,6 +23,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+### Sharing and search
+
+Set `SITE_URL` to the game's public origin (for example, `https://game.example.com`) before building to use a single domain for canonical links, social previews, structured data, and the sitemap. Otherwise Tupple uses the request host and protocol. The 1200 × 630 preview at `public/tupple.png` contains no puzzle answers.
+
 ### Building the Full 462k-Word OpenAI Embedding Store (Recommended)
 
 Out of the box, the app falls back to a small 240-word starter lexicon if the binary embedding file isn't present. To generate the full **~462,000-word English lexicon** using OpenAI `text-embedding-3-large` (256D, mean-centered and Int8-quantized, ~115 MB on disk, ~$0.18 one-time cost, ~65 seconds):

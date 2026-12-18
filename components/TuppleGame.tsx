@@ -554,6 +554,8 @@ export function TuppleGame({ day }: { day?: number }) {
         (r) =>
           `${r.geometry.pyramids.map((p) => shareSquare(resolvePyramidVisuals(p, CONFIG.squishMetric).tier)).join("")} ${shareDot(r.geometry.guessBenchmark?.tier ?? "okay")} ${r.score.totalScore}`,
       ),
+      "",
+      new URL(activePuzzle.dayNumber ? `/puzzles/${activePuzzle.dayNumber}` : "/", window.location.origin).href,
     ];
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
