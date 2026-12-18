@@ -96,11 +96,11 @@ const existingAllow = String(current.uri_allow_list ?? "")
   .filter(Boolean);
 
 const desiredRedirects = [
-  "http://localhost:3000/auth/callback",
-  "https://*.vercel.app/auth/callback",
+  "http://localhost:3000/**",
+  "https://*.vercel.app/**",
 ];
 if (siteArg) {
-  desiredRedirects.push(`${siteArg}/auth/callback`);
+  desiredRedirects.push(`${siteArg}/**`);
 }
 
 const mergedAllow = Array.from(new Set([...existingAllow, ...desiredRedirects]));

@@ -109,10 +109,14 @@ export function AuthControl({ onClosed }: { onClosed?: () => void }) {
     setBusy(true);
     setError(null);
     const nextPath = `${window.location.pathname}${window.location.search}`;
+    const callbackUrl =
+      nextPath === "/"
+        ? `${window.location.origin}/auth/callback`
+        : `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`;
     const { error: authError } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
+        redirectTo: callbackUrl,
       },
     });
     if (authError) {
