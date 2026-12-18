@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated large embedding binaries & local playtest logs
+/data/*.bin
+/data/*vocab.tsv
+/data/word-rules.tsv
+/data/sources/
+/data/playtest-log.jsonl

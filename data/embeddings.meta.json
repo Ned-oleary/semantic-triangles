@@ -1,0 +1,17 @@
+{
+  "model": "text-embedding-3-large",
+  "dimensions": 256,
+  "wordCount": 462880,
+  "commonWordCount": 37454,
+  "puzzleNounCount": 13519,
+  "meanCentered": true,
+  "quantization": "int8-scaled",
+  "totalTokens": 1348107,
+  "estimatedCostUsd": 0.1753,
+  "empiricalRandomPairDist": {
+    "p05": 1.2901,
+    "median": 1.4181,
+    "p95": 1.5155
+  },
+  "builtAt": "2026-12-17T21:35:44.688Z"
+}

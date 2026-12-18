@@ -1,26 +1,998 @@
 @import "tailwindcss";
 
+/*
+  Atlas: dark ink on white, one cobalt accent, hairline rules.
+  Cobalt draws the board and the next action. The seven tier colors only ever
+  appear as something the player earned (a pyramid, a corner, a verdict).
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --ink: #141824;
+  --blue: #214cee;
+  --quiet: #646b78;
+  --faint: #8d94a1;
+  --rule: #d8dce4;
+  --ease: cubic-bezier(0.22, 0.75, 0.24, 1);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  background: white;
+  color: var(--ink);
+  font-family: "DM Sans Variable", sans-serif;
+  font-synthesis: none;
+}
+
+button:enabled {
+  cursor: pointer;
+}
+.atlas button {
+  transition: color 160ms ease;
+}
+.atlas button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.atlas button:enabled:hover {
+  color: var(--blue);
+}
+
+/* ---------- Frame ---------- */
+
+.atlas-shell {
+  display: flex;
+}
+.atlas-workbench {
+  width: clamp(360px, 33vw, 550px);
+  height: 100dvh;
+  color: white;
+  position: sticky;
+  top: 0;
+}
+.atlas {
+  flex: 1;
+  min-width: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+  container: atlas / inline-size;
+}
+.atlas-header,
+.atlas-board {
+  --header-h: clamp(56px, 8svh, 72px);
+  width: 90%;
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+
+/* Quiet on purpose: a small mark, where you are, and help. */
+.atlas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding-top: 10px;
+}
+.atlas-tools {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--quiet);
+  font-size: 15px;
+  font-weight: 500;
+}
+.atlas-total {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  animation: rise 350ms var(--ease);
+}
+.atlas-tools button {
+  padding: 8px;
+  margin-right: -8px;
+  border-radius: 50%;
+}
+
+/* ---------- Board: one stage, one dock ---------- */
+
+.atlas-board {
+  --action: 52px;
+  --dock-h: 200px;
+  /* The stage gives up width before the dock leaves the screen. */
+  --stage-w: min(
+    100%,
+    max(704px, (100svh - var(--header-h) - var(--dock-h) - 60px) * 1.9737)
+  );
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 0 36px;
+}
+.atlas-board[data-final] {
+  --dock-h: 270px;
+}
+.stage-track {
+  position: relative;
+  width: var(--stage-w);
+  flex-shrink: 0;
+}
+.stage {
+  position: relative;
+  color: var(--blue);
+}
+.slot-stage {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+  user-select: none;
+}
+.slot-stage [data-slot] {
+  transition: opacity 260ms var(--ease);
+}
+.stage[data-view="pyramids"] .slot-stage {
+  cursor: grab;
+}
+.stage[data-view="pyramids"] .slot-stage:active {
+  cursor: grabbing;
+}
+
+/* Words written over the triangle once a round is finished. */
+.stage-notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--quiet);
+  font-size: clamp(13px, 1.3cqw, 16px);
+  font-weight: 500;
+  line-height: 1.45;
+}
+.stage-notes p {
+  position: absolute;
+}
+.stage-notes b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.ring-note {
+  width: 17%;
+  transform: translateY(-50%);
+}
+.pair-note {
+  left: 50%;
+  width: min(34%, 330px);
+  padding: 2px 6px;
+  background: white;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.stage-notes[data-compact] .ring-note,
+.stage-notes[data-compact] .pair-note {
+  left: 50%;
+  width: 84%;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+/* A fresh pyramid answers for its tier: a ring for a hit, a flinch for a miss. */
+.apex-halo {
+  fill: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: halo 0.8s 0.36s var(--ease) both;
+}
+.slot-stage [data-tier="far"],
+.slot-stage [data-tier="way-off"] {
+  animation: recoil 0.42s 0.44s var(--ease);
+}
+
+/* The guess and its verdict ride on the peak. */
+.peak {
+  pointer-events: none;
+  position: absolute;
+  width: 30%;
+  transform: translate(-50%, -100%);
+  text-align: center;
+  color: var(--ink);
+  transition: opacity 0.16s;
+}
+.peak-name {
+  font-size: clamp(17px, 2.2cqw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.4s;
+  animation: rise 0.32s var(--ease);
+}
+/* An earlier guess steps back while the next word is being chosen. */
+.peak[data-quiet] .peak-name {
+  color: var(--quiet);
+}
+/* Knock the landmark lines out behind the words. */
+.peak-name,
+.match-value {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding-inline: 8px;
+  background: white;
+}
+.match-value {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4em;
+  padding-block: 1px 3px;
+  white-space: nowrap;
+  font-size: clamp(12px, 1.15cqw, 16px);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  animation: rise 0.4s var(--ease);
+}
+.locked-verdict i {
+  flex: none;
+  width: 0.56em;
+  height: 0.56em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.verdict {
+  font-weight: 500;
+  color: var(--quiet);
+}
+.match-value strong {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------- Dock: entry, locked word, round review ---------- */
+
+.atlas-guesses,
+.round-review {
+  --row-h: clamp(68px, 8cqw, 80px);
+  --inset: clamp(10px, 2cqw, 25px);
+  /* The entry follows the active slot; keeps room for typing on phones. */
+  --column: min(100%, max(200px, 100% / 3));
+  container-type: inline-size;
+  min-height: var(--dock-h);
+  padding-top: 10px;
+}
+.round-review {
+  width: var(--stage-w);
+}
+.entry-label,
+.entry-help {
+  position: relative;
+  color: var(--quiet);
+  font-weight: 500;
+  text-align: center;
+}
+.entry-label {
+  left: calc((100% - var(--column)) * var(--slot-progress));
+  width: var(--column);
+  font-size: 15px;
+  line-height: 20px;
+}
+/* One sentence saying what to aim for. Centered under the entry, but it never
+   leaves the stage when the entry sits at either end. */
+.entry-help {
+  --help-w: min(100%, 520px);
+  left: clamp(
+    0px,
+    (100% - var(--column)) * var(--slot-progress) + (var(--column) - var(--help-w)) / 2,
+    100% - var(--help-w)
+  );
+  width: var(--help-w);
+  margin-top: 12px;
+  font-size: clamp(15px, 1.5cqw, 17px);
+  line-height: 1.5;
+  animation: rise 0.3s var(--ease);
+}
+.entry-help b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.atlas-row {
+  position: relative;
+  left: calc((100% - var(--column)) * var(--slot-progress));
+  width: calc(var(--column) - 2 * var(--inset));
+  margin-inline: var(--inset);
+  height: var(--row-h);
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2cqw, 14px);
+  font-size: clamp(19px, 2.6cqw, 30px);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+}
+.entry::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--blue);
+  transform-origin: left;
+  animation: extend 0.32s var(--ease);
+}
+.entry input {
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  padding: 0;
+  height: 75%;
+  color: var(--ink);
+  caret-color: var(--blue);
+  letter-spacing: inherit;
+}
+.entry input::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
+.entry:has(input:focus-visible)::after {
+  height: 3px;
+}
+.atlas-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--action);
+  height: var(--action);
+  border-radius: 50%;
+  background: var(--blue);
+  color: white;
+  transition:
+    transform 180ms var(--ease),
+    opacity 0.18s;
+}
+.atlas-arrow svg {
+  width: 56%;
+  transition: transform 0.18s var(--ease);
+}
+.atlas button:enabled:hover .atlas-arrow svg {
+  transform: translateX(2px);
+}
+.atlas button:enabled:active .atlas-arrow {
+  transform: scale(0.93);
+}
+.atlas-submit {
+  border-radius: 50%;
+}
+.atlas-submit:disabled .atlas-arrow {
+  opacity: 0.32;
+}
+.entry[aria-busy="true"] .atlas-arrow svg {
+  animation: pending 0.55s alternate infinite;
+}
+#word-error {
+  position: absolute;
+  top: 100%;
+  margin-top: 7px;
+  color: #be123c;
+  font-size: 15px;
+  white-space: nowrap;
+  font-weight: 500;
+  letter-spacing: 0;
+  animation: rise 0.18s var(--ease);
+  z-index: 1;
+}
+.atlas-row.locked {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+}
+.locked-word {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.locked-verdict {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  animation: rise 0.3s var(--ease);
+}
+
+/* Round review: the points, the two scores behind them and one sentence on
+   why, then the way on to the next round. */
+.round-columns {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: clamp(24px, 5cqw, 64px);
+  padding-inline: var(--inset);
+}
+.round-result {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 740px;
+  display: grid;
+  gap: 16px;
+}
+.round-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px clamp(24px, 4cqw, 56px);
+}
+.round-points {
+  color: var(--quiet);
+  font-size: clamp(15px, 1.5cqw, 18px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.round-points strong {
+  display: inline-block;
+  margin-right: 0.1em;
+  color: var(--ink);
+  font-size: clamp(44px, 5.6cqw, 68px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.two-scores {
+  display: grid;
+  gap: 2px;
+}
+.score-row {
+  display: grid;
+  grid-template-columns: 12.4em minmax(60px, 110px) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 28px;
+  font-size: clamp(14px, 1.35cqw, 16px);
+  font-weight: 500;
+  text-align: left;
+}
+.score-row[aria-pressed="true"] .score-name {
+  font-weight: 650;
+}
+.score-value {
+  color: var(--quiet);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.score-value b {
+  font-weight: 700;
+}
+.round-why,
+.round-next p {
+  color: var(--quiet);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.round-why {
+  font-size: clamp(15px, 1.45cqw, 17px);
+}
+.round-why b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.round-why button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.round-next {
+  flex: 0 1 380px;
+  min-width: 250px;
+  display: grid;
+  gap: 12px;
+}
+.round-next p {
+  font-size: clamp(14px, 1.35cqw, 16px);
+}
+.game-total {
+  color: var(--quiet);
+  font-size: 16px;
+  font-weight: 500;
+}
+.game-total strong {
+  color: var(--ink);
+  font-size: clamp(40px, 5.2cqw, 58px);
+  font-weight: 650;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.game-total small {
+  font-size: 0.34em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--quiet);
+}
+.track {
+  display: block;
+  overflow: hidden;
+  height: 4px;
+  background: var(--rule);
+}
+.track > * {
+  display: block;
+  background: var(--blue);
+  height: 100%;
+  transform-origin: left;
+  animation: extend 0.6s var(--ease) both;
+}
+.score-row:nth-child(2) .track > * {
+  animation-delay: 0.21s;
+}
+.next {
+  position: relative;
+  width: 100%;
+  height: var(--row-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--blue);
+  font-size: clamp(19px, 2.6cqw, 30px);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  animation: rise 0.3s var(--ease);
+}
+.next::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--blue);
+}
+.atlas .next:focus-visible {
+  outline: none;
+}
+.next:focus-visible::after {
+  height: 3px;
+}
+
+/* A hit lands with a small burst. */
+.round-points .great-score {
+  animation: land 0.46s 0.87s var(--ease);
+}
+.great-score > span:first-child {
+  position: relative;
+  display: inline-block;
+}
+.match-value[data-great="true"] strong::after,
+.great-score > span:first-child::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.6em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    var(--accent, var(--blue)) 0deg 3deg,
+    transparent 3deg 30deg
+  );
+  mask-image: radial-gradient(transparent 56%, black 57% 68%, transparent 69%);
+  opacity: 0;
+  pointer-events: none;
+  animation: burst 0.55s 0.42s var(--ease);
+}
+.great-score > span:first-child::after {
+  width: 1.9em;
+  animation-delay: 0.87s;
+}
+
+/* Game complete */
+.summary-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 16px var(--inset) 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.round-chips,
+.atlas-end {
+  display: flex;
+  align-items: center;
+}
+.round-chips {
+  gap: 22px;
+}
+.atlas-end {
+  gap: 28px;
+}
+.summary-actions button {
+  position: relative;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.round-chips button {
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+.round-chips b {
+  margin-left: 3px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.round-chips button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 6px;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transition: transform 0.2s var(--ease);
+}
+.round-chips [aria-pressed="true"]::after {
+  transform: none;
+}
+.atlas-end button:last-child {
+  --action: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--blue);
+}
+
+/* ---------- Dialogs ---------- */
+
+.atlas-help {
+  margin: auto;
+  width: min(480px, 92vw);
+  max-height: 90dvh;
+  overflow: auto;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--rule);
+  animation: rise 0.24s var(--ease);
+}
+.atlas-help::backdrop {
+  background: rgb(20 24 36 / 20%);
+}
+.atlas-help section {
+  padding: clamp(20px, 5vw, 32px);
+  display: grid;
+  gap: 22px;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+.atlas-help header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.atlas-help h2 {
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.atlas-help header button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: -9px;
+  color: var(--quiet);
+}
+.atlas-help section > button {
+  justify-self: start;
+  color: var(--faint);
+  font-size: 14px;
+}
+.rule-steps {
+  display: grid;
+}
+.rule-steps > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+.rule-steps > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.rule-steps svg {
+  width: 96px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rule-steps p {
+  font-size: 16px;
+  line-height: 1.38;
+  color: var(--quiet);
+}
+.rule-steps strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.score-math {
+  display: grid;
+  gap: 20px;
+  line-height: 1.4;
+}
+.score-math b {
+  font-weight: 650;
+}
+.score-math dl {
+  display: grid;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.score-math dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-weight: 600;
+}
+.score-math small {
+  color: var(--quiet);
+  font-weight: 450;
+  margin-left: 2px;
+}
+.score-math dl .word-match {
+  color: var(--quiet);
+  font-size: 16px;
+  font-weight: 450;
+  padding-left: 14px;
+  border-left: 2px solid var(--rule);
+}
+.word-match dt {
+  overflow-wrap: anywhere;
+}
+.score-math dl > div:last-child {
+  margin-top: 6px;
+}
+.score-math details {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  font-size: 16px;
+  color: var(--quiet);
+}
+.score-math summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 550;
+  color: var(--ink);
+}
+.score-math summary::-webkit-details-marker {
+  display: none;
+}
+.score-math summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  margin: 0 5px 5px 0;
+  transform: rotate(45deg);
+  transition: transform 0.2s var(--ease);
+}
+.score-math details[open] summary::after {
+  transform: translateY(4px) rotate(225deg);
+}
+.score-math summary:hover {
+  color: var(--blue);
+}
+.score-math details p {
+  margin-top: 10px;
+}
+.score-math strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 19px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.atlas-status {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+}
+.atlas-status span {
+  width: 36px;
+  height: 32px;
+  background: var(--blue);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  animation: pending 0.7s alternate infinite;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes extend {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pending {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  24% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.24);
+  }
+}
+@keyframes land {
+  45% {
+    transform: scale(1.08);
+  }
+}
+@keyframes halo {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: scale(4.2);
+  }
+}
+@keyframes recoil {
+  20% {
+    transform: translateX(-7px);
+  }
+  48% {
+    transform: translateX(5px);
+  }
+  76% {
+    transform: translateX(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas *,
+  .atlas *::after,
+  .atlas-status span {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Narrower frames ---------- */
+
+@media (max-width: 1080px) {
+  .workbench-open {
+    display: block;
+  }
+  .atlas-workbench {
+    width: 100%;
+    height: 80dvh;
+  }
+}
+@container atlas (max-width: 1000px) {
+  .atlas-board {
+    --action: 46px;
+  }
+  .summary-actions {
+    font-size: 16px;
+  }
+  .round-chips {
+    gap: 16px;
+  }
+  .atlas-end {
+    gap: 20px;
+  }
+}
+
+/* Below this the stage switches to its tall phone drawing (see AtlasStage). */
+@container atlas (max-width: 790px) {
+  .atlas-header,
+  .atlas-board {
+    --header-h: 56px;
+  }
+  .atlas-header {
+    padding: 0;
+  }
+  .atlas-board {
+    --action: 44px;
+    --dock-h: 230px;
+    --stage-w: min(
+      100%,
+      max(300px, (100svh - var(--header-h) - var(--dock-h) - 60px) * 1.132)
+    );
+    padding: 20px 0 28px;
+  }
+  .atlas-board[data-final] {
+    --dock-h: 420px;
+  }
+  .atlas-guesses,
+  .round-review {
+    --row-h: 64px;
+  }
+  .round-columns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .round-next {
+    flex: none;
+  }
+  .score-row {
+    grid-template-columns: 1fr minmax(48px, 80px) auto;
+  }
+  .summary-actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 20px;
+  }
+  .round-chips,
+  .atlas-end {
+    justify-content: space-between;
+  }
+  .atlas-end {
+    border-top: 1px solid var(--rule);
+  }
+}
+@container atlas (max-width: 600px) {
+  .atlas-tools {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .atlas-board {
+    --stage-w: min(
+      108%,
+      max(300px, (100svh - var(--header-h) - var(--dock-h) - 60px) * 1.132)
+    );
+    padding-top: 16px;
+    justify-content: flex-start;
+  }
+  .locked-verdict {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .rule-steps > div {
+    grid-template-columns: 72px 1fr;
+    gap: 18px;
+  }
+  .rule-steps svg {
+    width: 72px;
+  }
+  .entry {
+    scroll-margin-block: 34px;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .atlas-board {
+    padding-block: 12px 16px;
+  }
 }

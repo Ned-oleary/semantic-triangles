@@ -1,0 +1,10 @@
+{
+  "model": "conceptnet-numberbatch-19.08",
+  "dimensions": 300,
+  "wordCount": 358825,
+  "commonWordCount": 36291,
+  "puzzleNounCount": 13499,
+  "meanCentered": true,
+  "quantization": "int8-scaled",
+  "builtAt": "2026-12-17T22:14:48.490Z"
+}
