@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "epochDate": "2026-12-18",
+  "epochDate": "2026-11-19",
   "count": 365,
   "puzzles": [
     {
@@ -9,27 +9,27 @@
       "title": "Triad #1",
       "difficulty": "easy",
       "prompts": [
-        "ocean",
-        "ship",
-        "whale"
+        "lair",
+        "tomb",
+        "underworld"
       ],
-      "optR1": 62.2,
-      "bestMaxD": 1.1349,
-      "bridges": 132
+      "optR1": 65.3,
+      "bestMaxD": 1.2147,
+      "bridges": 22
     },
     {
       "id": "daily-002",
       "dayNumber": 2,
       "title": "Triad #2",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "prompts": [
-        "castle",
-        "sword",
-        "dragon"
+        "checkpoint",
+        "threshold",
+        "bridge"
       ],
-      "optR1": 63.7,
-      "bestMaxD": 1.2278,
-      "bridges": 24
+      "optR1": 62.2,
+      "bestMaxD": 1.2016,
+      "bridges": 22
     },
     {
       "id": "daily-003",
@@ -37,27 +37,27 @@
       "title": "Triad #3",
       "difficulty": "medium",
       "prompts": [
-        "volcano",
-        "storm",
-        "mountain"
+        "jungle",
+        "predator",
+        "turtle"
       ],
-      "optR1": 66.5,
-      "bestMaxD": 1.2575,
-      "bridges": 11
+      "optR1": 68.1,
+      "bestMaxD": 1.201,
+      "bridges": 25
     },
     {
       "id": "daily-004",
       "dayNumber": 4,
       "title": "Triad #4",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "prompts": [
-        "honey",
-        "orchard",
-        "summer"
+        "wagon",
+        "herd",
+        "horseback"
       ],
-      "optR1": 66.5,
-      "bestMaxD": 1.2629,
-      "bridges": 5
+      "optR1": 60.5,
+      "bestMaxD": 1.1336,
+      "bridges": 67
     },
     {
       "id": "daily-005",
@@ -65,13 +65,13 @@
       "title": "Triad #5",
       "difficulty": "hard",
       "prompts": [
-        "moon",
-        "melody",
-        "owl"
+        "border",
+        "republic",
+        "mainland"
       ],
-      "optR1": 65.6,
-      "bestMaxD": 1.2964,
-      "bridges": 2
+      "optR1": 59.4,
+      "bestMaxD": 1.244,
+      "bridges": 6
     },
     {
       "id": "daily-006",
@@ -359,27 +359,27 @@
       "title": "Triad #26",
       "difficulty": "hard",
       "prompts": [
-        "border",
-        "republic",
-        "mainland"
+        "moon",
+        "melody",
+        "owl"
       ],
-      "optR1": 59.4,
-      "bestMaxD": 1.244,
-      "bridges": 6
+      "optR1": 65.6,
+      "bestMaxD": 1.2964,
+      "bridges": 2
     },
     {
       "id": "daily-027",
       "dayNumber": 27,
       "title": "Triad #27",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "prompts": [
-        "wagon",
-        "herd",
-        "horseback"
+        "honey",
+        "orchard",
+        "summer"
       ],
-      "optR1": 60.5,
-      "bestMaxD": 1.1336,
-      "bridges": 67
+      "optR1": 66.5,
+      "bestMaxD": 1.2629,
+      "bridges": 5
     },
     {
       "id": "daily-028",
@@ -387,27 +387,27 @@
       "title": "Triad #28",
       "difficulty": "medium",
       "prompts": [
-        "jungle",
-        "predator",
-        "turtle"
+        "volcano",
+        "storm",
+        "mountain"
       ],
-      "optR1": 68.1,
-      "bestMaxD": 1.201,
-      "bridges": 25
+      "optR1": 66.5,
+      "bestMaxD": 1.2575,
+      "bridges": 11
     },
     {
       "id": "daily-029",
       "dayNumber": 29,
       "title": "Triad #29",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "prompts": [
-        "checkpoint",
-        "threshold",
-        "bridge"
+        "castle",
+        "sword",
+        "dragon"
       ],
-      "optR1": 62.2,
-      "bestMaxD": 1.2016,
-      "bridges": 22
+      "optR1": 63.7,
+      "bestMaxD": 1.2278,
+      "bridges": 24
     },
     {
       "id": "daily-030",
@@ -415,13 +415,13 @@
       "title": "Triad #30",
       "difficulty": "easy",
       "prompts": [
-        "lair",
-        "tomb",
-        "underworld"
+        "ocean",
+        "ship",
+        "whale"
       ],
-      "optR1": 65.3,
-      "bestMaxD": 1.2147,
-      "bridges": 22
+      "optR1": 62.2,
+      "bestMaxD": 1.1349,
+      "bridges": 132
     },
     {
       "id": "daily-031",

@@ -9,81 +9,81 @@
       "puzzleId": "daily-001",
       "dayNumber": 1,
       "prompts": [
-        "ocean",
-        "ship",
-        "whale"
+        "lair",
+        "tomb",
+        "underworld"
       ],
-      "totalScore": 187,
-      "exactTotalScore": 186.58,
+      "totalScore": 189,
+      "exactTotalScore": 189.3,
       "rounds": [
         {
           "prompts": [
-            "ocean",
-            "ship",
-            "whale"
+            "lair",
+            "tomb",
+            "underworld"
           ],
           "guesses": [
-            "dolphin",
-            "antarctic",
-            "scow"
+            "labyrinth",
+            "den",
+            "grave"
           ],
-          "exactScore": 62.65,
-          "score": 63,
-          "squishScore": 67,
-          "dispersionScore": 93,
-          "perPyramidSquish": [
-            90,
-            59,
-            58
-          ],
-          "area": 0.755,
-          "boardBest": 0.9874
-        },
-        {
-          "prompts": [
-            "dolphin",
-            "antarctic",
-            "scow"
-          ],
-          "guesses": [
-            "floe",
-            "freshwater",
-            "voyager"
-          ],
-          "exactScore": 57.65,
-          "score": 58,
-          "squishScore": 58,
-          "dispersionScore": 100,
-          "perPyramidSquish": [
-            72,
-            53,
-            52
-          ],
-          "area": 0.7725,
-          "boardBest": 0.9908
-        },
-        {
-          "prompts": [
-            "floe",
-            "freshwater",
-            "voyager"
-          ],
-          "guesses": [
-            "arctic",
-            "boat",
-            "whirlpool"
-          ],
-          "exactScore": 66.28,
-          "score": 66,
+          "exactScore": 64.66,
+          "score": 65,
           "squishScore": 66,
+          "dispersionScore": 98,
+          "perPyramidSquish": [
+            67,
+            67,
+            65
+          ],
+          "area": 0.7677,
+          "boardBest": 1.0352
+        },
+        {
+          "prompts": [
+            "labyrinth",
+            "den",
+            "grave"
+          ],
+          "guesses": [
+            "cave",
+            "morass",
+            "garden"
+          ],
+          "exactScore": 57.39,
+          "score": 57,
+          "squishScore": 57,
           "dispersionScore": 100,
           "perPyramidSquish": [
-            81,
-            80,
-            45
+            86,
+            52,
+            42
           ],
-          "area": 0.7743,
-          "boardBest": 1.058
+          "area": 0.7822,
+          "boardBest": 1.0313
+        },
+        {
+          "prompts": [
+            "cave",
+            "morass",
+            "garden"
+          ],
+          "guesses": [
+            "maze",
+            "dig",
+            "waterfall"
+          ],
+          "exactScore": 67.25,
+          "score": 67,
+          "squishScore": 67,
+          "dispersionScore": 100,
+          "perPyramidSquish": [
+            75,
+            65,
+            62
+          ],
+          "area": 0.7765,
+          "boardBest": 1.0679
         }
       ],
       "modelId": "numberbatch",
@@ -93,81 +93,81 @@
       "puzzleId": "daily-002",
       "dayNumber": 2,
       "prompts": [
-        "castle",
-        "sword",
-        "dragon"
+        "checkpoint",
+        "threshold",
+        "bridge"
       ],
-      "totalScore": 194,
-      "exactTotalScore": 194.48,
+      "totalScore": 189,
+      "exactTotalScore": 189.2,
       "rounds": [
         {
           "prompts": [
-            "castle",
-            "sword",
-            "dragon"
+            "checkpoint",
+            "threshold",
+            "bridge"
           ],
           "guesses": [
-            "swordplay",
-            "goblin",
-            "palace"
+            "drawbridge",
+            "boundary",
+            "passage"
           ],
-          "exactScore": 62.47,
-          "score": 62,
-          "squishScore": 63,
-          "dispersionScore": 99,
-          "perPyramidSquish": [
-            80,
-            60,
-            54
-          ],
-          "area": 0.7702,
-          "boardBest": 1.0646
-        },
-        {
-          "prompts": [
-            "swordplay",
-            "goblin",
-            "palace"
-          ],
-          "guesses": [
-            "sorcery",
-            "fortress",
-            "shogun"
-          ],
-          "exactScore": 63.66,
-          "score": 64,
-          "squishScore": 66,
+          "exactScore": 59.37,
+          "score": 59,
+          "squishScore": 62,
           "dispersionScore": 97,
           "perPyramidSquish": [
-            71,
-            65,
-            63
+            85,
+            64,
+            43
           ],
-          "area": 0.7644,
-          "boardBest": 1.0851
+          "area": 0.7645,
+          "boardBest": 1.0366
         },
         {
           "prompts": [
-            "sorcery",
-            "fortress",
-            "shogun"
+            "drawbridge",
+            "boundary",
+            "passage"
           ],
           "guesses": [
-            "stronghold",
-            "warlock",
-            "samurai"
+            "gate",
+            "watercourse",
+            "traverse"
           ],
-          "exactScore": 68.35,
-          "score": 68,
-          "squishScore": 72,
-          "dispersionScore": 95,
+          "exactScore": 61.62,
+          "score": 62,
+          "squishScore": 66,
+          "dispersionScore": 93,
           "perPyramidSquish": [
-            74,
-            71,
-            71
+            81,
+            65,
+            56
           ],
-          "area": 0.7596,
-          "boardBest": 1.0935
+          "area": 0.7546,
+          "boardBest": 1.0492
+        },
+        {
+          "prompts": [
+            "gate",
+            "watercourse",
+            "traverse"
+          ],
+          "guesses": [
+            "gangway",
+            "bypass",
+            "canyon"
+          ],
+          "exactScore": 68.2,
+          "score": 68,
+          "squishScore": 68,
+          "dispersionScore": 100,
+          "perPyramidSquish": [
+            73,
+            67,
+            65
+          ],
+          "area": 0.7781,
+          "boardBest": 1.0464
         }
       ],
       "modelId": "numberbatch",
@@ -177,81 +177,81 @@
       "puzzleId": "daily-003",
       "dayNumber": 3,
       "prompts": [
-        "volcano",
-        "storm",
-        "mountain"
+        "jungle",
+        "predator",
+        "turtle"
       ],
-      "totalScore": 205,
-      "exactTotalScore": 204.41,
+      "totalScore": 198,
+      "exactTotalScore": 198.33,
       "rounds": [
         {
           "prompts": [
-            "volcano",
-            "storm",
-            "mountain"
+            "jungle",
+            "predator",
+            "turtle"
           ],
           "guesses": [
-            "eruption",
-            "snow",
-            "coastline"
+            "wildlife",
+            "mongoose",
+            "lair"
           ],
-          "exactScore": 62.62,
-          "score": 63,
-          "squishScore": 63,
-          "dispersionScore": 100,
+          "exactScore": 63.94,
+          "score": 64,
+          "squishScore": 66,
+          "dispersionScore": 97,
           "perPyramidSquish": [
-            82,
-            66,
-            46
+            84,
+            69,
+            49
           ],
-          "area": 0.7924,
-          "boardBest": 1.0811
+          "area": 0.7662,
+          "boardBest": 1.0522
         },
         {
           "prompts": [
-            "eruption",
-            "snow",
-            "coastline"
+            "wildlife",
+            "mongoose",
+            "lair"
           ],
           "guesses": [
-            "snowfall",
-            "lava",
-            "shoreline"
+            "habitat",
+            "snake",
+            "badger"
           ],
-          "exactScore": 68.16,
-          "score": 68,
-          "squishScore": 68,
+          "exactScore": 67.13,
+          "score": 67,
+          "squishScore": 67,
           "dispersionScore": 100,
           "perPyramidSquish": [
-            80,
+            76,
             67,
             59
           ],
-          "area": 0.7774,
-          "boardBest": 1.0801
+          "area": 0.8062,
+          "boardBest": 1.0828
         },
         {
           "prompts": [
-            "snowfall",
-            "lava",
-            "shoreline"
+            "habitat",
+            "snake",
+            "badger"
           ],
           "guesses": [
-            "floe",
-            "mountainside",
-            "flooding"
+            "terrapin",
+            "wolf",
+            "burrow"
           ],
-          "exactScore": 73.63,
-          "score": 74,
-          "squishScore": 74,
+          "exactScore": 67.26,
+          "score": 67,
+          "squishScore": 67,
           "dispersionScore": 100,
           "perPyramidSquish": [
-            79,
-            76,
-            67
+            72,
+            68,
+            62
           ],
-          "area": 0.8055,
-          "boardBest": 1.0848
+          "area": 0.7864,
+          "boardBest": 1.0829
         }
       ],
       "modelId": "numberbatch",
@@ -261,81 +261,81 @@
       "puzzleId": "daily-004",
       "dayNumber": 4,
       "prompts": [
-        "honey",
-        "orchard",
-        "summer"
+        "wagon",
+        "herd",
+        "horseback"
       ],
-      "totalScore": 199,
-      "exactTotalScore": 199.9,
+      "totalScore": 188,
+      "exactTotalScore": 188.68,
       "rounds": [
         {
           "prompts": [
-            "honey",
-            "orchard",
-            "summer"
+            "wagon",
+            "herd",
+            "horseback"
           ],
           "guesses": [
-            "summertime",
-            "meadow",
-            "syrup"
+            "bronco",
+            "dromedary",
+            "bandwagon"
           ],
-          "exactScore": 64.41,
-          "score": 64,
-          "squishScore": 64,
-          "dispersionScore": 100,
-          "perPyramidSquish": [
-            77,
-            64,
-            54
-          ],
-          "area": 0.784,
-          "boardBest": 1.0847
-        },
-        {
-          "prompts": [
-            "summertime",
-            "meadow",
-            "syrup"
-          ],
-          "guesses": [
-            "honeysuckle",
-            "sirup",
-            "wintertime"
-          ],
-          "exactScore": 67.33,
-          "score": 67,
-          "squishScore": 69,
-          "dispersionScore": 97,
-          "perPyramidSquish": [
-            71,
-            71,
-            66
-          ],
-          "area": 0.7668,
-          "boardBest": 1.1093
-        },
-        {
-          "prompts": [
-            "honeysuckle",
-            "sirup",
-            "wintertime"
-          ],
-          "guesses": [
-            "winter",
-            "viburnum",
-            "molasses"
-          ],
-          "exactScore": 68.16,
-          "score": 68,
-          "squishScore": 68,
+          "exactScore": 60,
+          "score": 60,
+          "squishScore": 60,
           "dispersionScore": 100,
           "perPyramidSquish": [
             74,
-            70,
-            61
+            58,
+            51
           ],
-          "area": 0.7772,
-          "boardBest": 1.0952
+          "area": 0.7735,
+          "boardBest": 0.9566
+        },
+        {
+          "prompts": [
+            "bronco",
+            "dromedary",
+            "bandwagon"
+          ],
+          "guesses": [
+            "sidesaddle",
+            "caravan",
+            "stampede"
+          ],
+          "exactScore": 64.25,
+          "score": 64,
+          "squishScore": 66,
+          "dispersionScore": 98,
+          "perPyramidSquish": [
+            80,
+            63,
+            55
+          ],
+          "area": 0.7686,
+          "boardBest": 1.0623
+        },
+        {
+          "prompts": [
+            "sidesaddle",
+            "caravan",
+            "stampede"
+          ],
+          "guesses": [
+            "cavalcade",
+            "camel",
+            "bunkhouse"
+          ],
+          "exactScore": 64.44,
+          "score": 64,
+          "squishScore": 66,
+          "dispersionScore": 98,
+          "perPyramidSquish": [
+            86,
+            70,
+            48
+          ],
+          "area": 0.7674,
+          "boardBest": 1.0436
         }
       ],
       "modelId": "numberbatch",
@@ -345,81 +345,81 @@
       "puzzleId": "daily-005",
       "dayNumber": 5,
       "prompts": [
-        "moon",
-        "melody",
-        "owl"
+        "border",
+        "republic",
+        "mainland"
       ],
-      "totalScore": 196,
-      "exactTotalScore": 195.87,
+      "totalScore": 194,
+      "exactTotalScore": 193.59,
       "rounds": [
         {
           "prompts": [
-            "moon",
-            "melody",
-            "owl"
+            "border",
+            "republic",
+            "mainland"
           ],
           "guesses": [
-            "howl",
-            "lyre",
-            "bluebird"
+            "borderland",
+            "china",
+            "islet"
           ],
-          "exactScore": 65.23,
-          "score": 65,
-          "squishScore": 65,
+          "exactScore": 59.06,
+          "score": 59,
+          "squishScore": 59,
           "dispersionScore": 100,
           "perPyramidSquish": [
-            69,
-            69,
-            58
+            76,
+            59,
+            45
           ],
-          "area": 0.7796,
-          "boardBest": 1.1188
+          "area": 0.7811,
+          "boardBest": 1.0625
         },
         {
           "prompts": [
-            "howl",
-            "lyre",
-            "bluebird"
+            "borderland",
+            "china",
+            "islet"
           ],
           "guesses": [
-            "warble",
-            "blues",
-            "harpy"
+            "province",
+            "pacific",
+            "fen"
           ],
-          "exactScore": 62.63,
-          "score": 63,
-          "squishScore": 63,
-          "dispersionScore": 100,
-          "perPyramidSquish": [
-            88,
-            53,
-            53
-          ],
-          "area": 0.7802,
-          "boardBest": 1.0722
-        },
-        {
-          "prompts": [
-            "warble",
-            "blues",
-            "harpy"
-          ],
-          "guesses": [
-            "harp",
-            "mockingbird",
-            "growl"
-          ],
-          "exactScore": 68.01,
+          "exactScore": 67.72,
           "score": 68,
-          "squishScore": 70,
-          "dispersionScore": 97,
+          "squishScore": 68,
+          "dispersionScore": 100,
           "perPyramidSquish": [
-            81,
-            68,
-            62
+            72,
+            67,
+            66
           ],
-          "area": 0.7664,
-          "boardBest": 1.0946
+          "area": 0.7725,
+          "boardBest": 1.1062
+        },
+        {
+          "prompts": [
+            "province",
+            "pacific",
+            "fen"
+          ],
+          "guesses": [
+            "region",
+            "littoral",
+            "shanghai"
+          ],
+          "exactScore": 66.81,
+          "score": 67,
+          "squishScore": 67,
+          "dispersionScore": 100,
+          "perPyramidSquish": [
+            72,
+            65,
+            64
+          ],
+          "area": 0.7774,
+          "boardBest": 1.1015
         }
       ],
       "modelId": "numberbatch",
@@ -2109,81 +2109,81 @@
       "puzzleId": "daily-026",
       "dayNumber": 26,
       "prompts": [
-        "border",
-        "republic",
-        "mainland"
+        "moon",
+        "melody",
+        "owl"
       ],
-      "totalScore": 194,
-      "exactTotalScore": 193.59,
+      "totalScore": 196,
+      "exactTotalScore": 195.87,
       "rounds": [
         {
           "prompts": [
-            "border",
-            "republic",
-            "mainland"
+            "moon",
+            "melody",
+            "owl"
           ],
           "guesses": [
-            "borderland",
-            "china",
-            "islet"
+            "howl",
+            "lyre",
+            "bluebird"
           ],
-          "exactScore": 59.06,
-          "score": 59,
-          "squishScore": 59,
+          "exactScore": 65.23,
+          "score": 65,
+          "squishScore": 65,
           "dispersionScore": 100,
           "perPyramidSquish": [
-            76,
-            59,
-            45
+            69,
+            69,
+            58
           ],
-          "area": 0.7811,
-          "boardBest": 1.0625
+          "area": 0.7796,
+          "boardBest": 1.1188
         },
         {
           "prompts": [
-            "borderland",
-            "china",
-            "islet"
+            "howl",
+            "lyre",
+            "bluebird"
           ],
           "guesses": [
-            "province",
-            "pacific",
-            "fen"
+            "warble",
+            "blues",
+            "harpy"
           ],
-          "exactScore": 67.72,
+          "exactScore": 62.63,
+          "score": 63,
+          "squishScore": 63,
+          "dispersionScore": 100,
+          "perPyramidSquish": [
+            88,
+            53,
+            53
+          ],
+          "area": 0.7802,
+          "boardBest": 1.0722
+        },
+        {
+          "prompts": [
+            "warble",
+            "blues",
+            "harpy"
+          ],
+          "guesses": [
+            "harp",
+            "mockingbird",
+            "growl"
+          ],
+          "exactScore": 68.01,
           "score": 68,
-          "squishScore": 68,
-          "dispersionScore": 100,
+          "squishScore": 70,
+          "dispersionScore": 97,
           "perPyramidSquish": [
-            72,
-            67,
-            66
+            81,
+            68,
+            62
           ],
-          "area": 0.7725,
-          "boardBest": 1.1062
-        },
-        {
-          "prompts": [
-            "province",
-            "pacific",
-            "fen"
-          ],
-          "guesses": [
-            "region",
-            "littoral",
-            "shanghai"
-          ],
-          "exactScore": 66.81,
-          "score": 67,
-          "squishScore": 67,
-          "dispersionScore": 100,
-          "perPyramidSquish": [
-            72,
-            65,
-            64
-          ],
-          "area": 0.7774,
-          "boardBest": 1.1015
+          "area": 0.7664,
+          "boardBest": 1.0946
         }
       ],
       "modelId": "numberbatch",
@@ -2193,81 +2193,81 @@
       "puzzleId": "daily-027",
       "dayNumber": 27,
       "prompts": [
-        "wagon",
-        "herd",
-        "horseback"
+        "honey",
+        "orchard",
+        "summer"
       ],
-      "totalScore": 188,
-      "exactTotalScore": 188.68,
+      "totalScore": 199,
+      "exactTotalScore": 199.9,
       "rounds": [
         {
           "prompts": [
-            "wagon",
-            "herd",
-            "horseback"
+            "honey",
+            "orchard",
+            "summer"
           ],
           "guesses": [
-            "bronco",
-            "dromedary",
-            "bandwagon"
+            "summertime",
+            "meadow",
+            "syrup"
           ],
-          "exactScore": 60,
-          "score": 60,
-          "squishScore": 60,
+          "exactScore": 64.41,
+          "score": 64,
+          "squishScore": 64,
+          "dispersionScore": 100,
+          "perPyramidSquish": [
+            77,
+            64,
+            54
+          ],
+          "area": 0.784,
+          "boardBest": 1.0847
+        },
+        {
+          "prompts": [
+            "summertime",
+            "meadow",
+            "syrup"
+          ],
+          "guesses": [
+            "honeysuckle",
+            "sirup",
+            "wintertime"
+          ],
+          "exactScore": 67.33,
+          "score": 67,
+          "squishScore": 69,
+          "dispersionScore": 97,
+          "perPyramidSquish": [
+            71,
+            71,
+            66
+          ],
+          "area": 0.7668,
+          "boardBest": 1.1093
+        },
+        {
+          "prompts": [
+            "honeysuckle",
+            "sirup",
+            "wintertime"
+          ],
+          "guesses": [
+            "winter",
+            "viburnum",
+            "molasses"
+          ],
+          "exactScore": 68.16,
+          "score": 68,
+          "squishScore": 68,
           "dispersionScore": 100,
           "perPyramidSquish": [
             74,
-            58,
-            51
-          ],
-          "area": 0.7735,
-          "boardBest": 0.9566
-        },
-        {
-          "prompts": [
-            "bronco",
-            "dromedary",
-            "bandwagon"
-          ],
-          "guesses": [
-            "sidesaddle",
-            "caravan",
-            "stampede"
-          ],
-          "exactScore": 64.25,
-          "score": 64,
-          "squishScore": 66,
-          "dispersionScore": 98,
-          "perPyramidSquish": [
-            80,
-            63,
-            55
-          ],
-          "area": 0.7686,
-          "boardBest": 1.0623
-        },
-        {
-          "prompts": [
-            "sidesaddle",
-            "caravan",
-            "stampede"
-          ],
-          "guesses": [
-            "cavalcade",
-            "camel",
-            "bunkhouse"
-          ],
-          "exactScore": 64.44,
-          "score": 64,
-          "squishScore": 66,
-          "dispersionScore": 98,
-          "perPyramidSquish": [
-            86,
             70,
-            48
+            61
           ],
-          "area": 0.7674,
-          "boardBest": 1.0436
+          "area": 0.7772,
+          "boardBest": 1.0952
         }
       ],
       "modelId": "numberbatch",
@@ -2277,81 +2277,81 @@
       "puzzleId": "daily-028",
       "dayNumber": 28,
       "prompts": [
-        "jungle",
-        "predator",
-        "turtle"
+        "volcano",
+        "storm",
+        "mountain"
       ],
-      "totalScore": 198,
-      "exactTotalScore": 198.33,
+      "totalScore": 205,
+      "exactTotalScore": 204.41,
       "rounds": [
         {
           "prompts": [
-            "jungle",
-            "predator",
-            "turtle"
+            "volcano",
+            "storm",
+            "mountain"
           ],
           "guesses": [
-            "wildlife",
-            "mongoose",
-            "lair"
+            "eruption",
+            "snow",
+            "coastline"
           ],
-          "exactScore": 63.94,
-          "score": 64,
-          "squishScore": 66,
-          "dispersionScore": 97,
+          "exactScore": 62.62,
+          "score": 63,
+          "squishScore": 63,
+          "dispersionScore": 100,
           "perPyramidSquish": [
-            84,
-            69,
-            49
+            82,
+            66,
+            46
           ],
-          "area": 0.7662,
-          "boardBest": 1.0522
+          "area": 0.7924,
+          "boardBest": 1.0811
         },
         {
           "prompts": [
-            "wildlife",
-            "mongoose",
-            "lair"
+            "eruption",
+            "snow",
+            "coastline"
           ],
           "guesses": [
-            "habitat",
-            "snake",
-            "badger"
+            "snowfall",
+            "lava",
+            "shoreline"
           ],
-          "exactScore": 67.13,
-          "score": 67,
-          "squishScore": 67,
+          "exactScore": 68.16,
+          "score": 68,
+          "squishScore": 68,
           "dispersionScore": 100,
           "perPyramidSquish": [
-            76,
+            80,
             67,
             59
           ],
-          "area": 0.8062,
-          "boardBest": 1.0828
+          "area": 0.7774,
+          "boardBest": 1.0801
         },
         {
           "prompts": [
-            "habitat",
-            "snake",
-            "badger"
+            "snowfall",
+            "lava",
+            "shoreline"
           ],
           "guesses": [
-            "terrapin",
-            "wolf",
-            "burrow"
+            "floe",
+            "mountainside",
+            "flooding"
           ],
-          "exactScore": 67.26,
-          "score": 67,
-          "squishScore": 67,
+          "exactScore": 73.63,
+          "score": 74,
+          "squishScore": 74,
           "dispersionScore": 100,
           "perPyramidSquish": [
-            72,
-            68,
-            62
+            79,
+            76,
+            67
           ],
-          "area": 0.7864,
-          "boardBest": 1.0829
+          "area": 0.8055,
+          "boardBest": 1.0848
         }
       ],
       "modelId": "numberbatch",
@@ -2361,81 +2361,81 @@
       "puzzleId": "daily-029",
       "dayNumber": 29,
       "prompts": [
-        "checkpoint",
-        "threshold",
-        "bridge"
+        "castle",
+        "sword",
+        "dragon"
       ],
-      "totalScore": 189,
-      "exactTotalScore": 189.2,
+      "totalScore": 194,
+      "exactTotalScore": 194.48,
       "rounds": [
         {
           "prompts": [
-            "checkpoint",
-            "threshold",
-            "bridge"
+            "castle",
+            "sword",
+            "dragon"
           ],
           "guesses": [
-            "drawbridge",
-            "boundary",
-            "passage"
+            "swordplay",
+            "goblin",
+            "palace"
           ],
-          "exactScore": 59.37,
-          "score": 59,
-          "squishScore": 62,
+          "exactScore": 62.47,
+          "score": 62,
+          "squishScore": 63,
+          "dispersionScore": 99,
+          "perPyramidSquish": [
+            80,
+            60,
+            54
+          ],
+          "area": 0.7702,
+          "boardBest": 1.0646
+        },
+        {
+          "prompts": [
+            "swordplay",
+            "goblin",
+            "palace"
+          ],
+          "guesses": [
+            "sorcery",
+            "fortress",
+            "shogun"
+          ],
+          "exactScore": 63.66,
+          "score": 64,
+          "squishScore": 66,
           "dispersionScore": 97,
           "perPyramidSquish": [
-            85,
-            64,
-            43
-          ],
-          "area": 0.7645,
-          "boardBest": 1.0366
-        },
-        {
-          "prompts": [
-            "drawbridge",
-            "boundary",
-            "passage"
-          ],
-          "guesses": [
-            "gate",
-            "watercourse",
-            "traverse"
-          ],
-          "exactScore": 61.62,
-          "score": 62,
-          "squishScore": 66,
-          "dispersionScore": 93,
-          "perPyramidSquish": [
-            81,
+            71,
             65,
-            56
+            63
           ],
-          "area": 0.7546,
-          "boardBest": 1.0492
+          "area": 0.7644,
+          "boardBest": 1.0851
         },
         {
           "prompts": [
-            "gate",
-            "watercourse",
-            "traverse"
+            "sorcery",
+            "fortress",
+            "shogun"
           ],
           "guesses": [
-            "gangway",
-            "bypass",
-            "canyon"
+            "stronghold",
+            "warlock",
+            "samurai"
           ],
-          "exactScore": 68.2,
+          "exactScore": 68.35,
           "score": 68,
-          "squishScore": 68,
-          "dispersionScore": 100,
+          "squishScore": 72,
+          "dispersionScore": 95,
           "perPyramidSquish": [
-            73,
-            67,
-            65
+            74,
+            71,
+            71
           ],
-          "area": 0.7781,
-          "boardBest": 1.0464
+          "area": 0.7596,
+          "boardBest": 1.0935
         }
       ],
       "modelId": "numberbatch",
@@ -2445,81 +2445,81 @@
       "puzzleId": "daily-030",
       "dayNumber": 30,
       "prompts": [
-        "lair",
-        "tomb",
-        "underworld"
+        "ocean",
+        "ship",
+        "whale"
       ],
-      "totalScore": 189,
-      "exactTotalScore": 189.3,
+      "totalScore": 187,
+      "exactTotalScore": 186.58,
       "rounds": [
         {
           "prompts": [
-            "lair",
-            "tomb",
-            "underworld"
+            "ocean",
+            "ship",
+            "whale"
           ],
           "guesses": [
-            "labyrinth",
-            "den",
-            "grave"
+            "dolphin",
+            "antarctic",
+            "scow"
           ],
-          "exactScore": 64.66,
-          "score": 65,
-          "squishScore": 66,
-          "dispersionScore": 98,
-          "perPyramidSquish": [
-            67,
-            67,
-            65
-          ],
-          "area": 0.7677,
-          "boardBest": 1.0352
-        },
-        {
-          "prompts": [
-            "labyrinth",
-            "den",
-            "grave"
-          ],
-          "guesses": [
-            "cave",
-            "morass",
-            "garden"
-          ],
-          "exactScore": 57.39,
-          "score": 57,
-          "squishScore": 57,
-          "dispersionScore": 100,
-          "perPyramidSquish": [
-            86,
-            52,
-            42
-          ],
-          "area": 0.7822,
-          "boardBest": 1.0313
-        },
-        {
-          "prompts": [
-            "cave",
-            "morass",
-            "garden"
-          ],
-          "guesses": [
-            "maze",
-            "dig",
-            "waterfall"
-          ],
-          "exactScore": 67.25,
-          "score": 67,
+          "exactScore": 62.65,
+          "score": 63,
           "squishScore": 67,
+          "dispersionScore": 93,
+          "perPyramidSquish": [
+            90,
+            59,
+            58
+          ],
+          "area": 0.755,
+          "boardBest": 0.9874
+        },
+        {
+          "prompts": [
+            "dolphin",
+            "antarctic",
+            "scow"
+          ],
+          "guesses": [
+            "floe",
+            "freshwater",
+            "voyager"
+          ],
+          "exactScore": 57.65,
+          "score": 58,
+          "squishScore": 58,
           "dispersionScore": 100,
           "perPyramidSquish": [
-            75,
-            65,
-            62
+            72,
+            53,
+            52
           ],
-          "area": 0.7765,
-          "boardBest": 1.0679
+          "area": 0.7725,
+          "boardBest": 0.9908
+        },
+        {
+          "prompts": [
+            "floe",
+            "freshwater",
+            "voyager"
+          ],
+          "guesses": [
+            "arctic",
+            "boat",
+            "whirlpool"
+          ],
+          "exactScore": 66.28,
+          "score": 66,
+          "squishScore": 66,
+          "dispersionScore": 100,
+          "perPyramidSquish": [
+            81,
+            80,
+            45
+          ],
+          "area": 0.7743,
+          "boardBest": 1.058
         }
       ],
       "modelId": "numberbatch",

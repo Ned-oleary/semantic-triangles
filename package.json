@@ -10,6 +10,7 @@
     "build:embeddings": "node scripts/build-embeddings.mjs",
     "build:numberbatch": "node scripts/build-numberbatch.mjs",
     "build:word-rules": "node scripts/build-word-rules.mjs",
+    "build:deploy-lexicon": "node scripts/build-deploy-lexicon.mjs",
     "generate:puzzles": "node scripts/generate-puzzles.mjs",
     "solve:puzzles": "node scripts/solve-puzzles.mjs",
     "db:setup": "node scripts/setup-supabase.mjs",

@@ -581,7 +581,7 @@ while (ordered.length < TARGET_COUNT) {
 
 const payload = {
   version: 1,
-  epochDate: "2026-12-18",
+  epochDate: "2026-11-19",
   count: ordered.length,
   puzzles: ordered.map((item, i) => ({
     id: `daily-${String(i + 1).padStart(3, "0")}`,

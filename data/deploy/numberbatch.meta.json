@@ -1,0 +1,7 @@
+{
+  "model": "conceptnet-numberbatch-19.08-en-deploy",
+  "dimensions": 300,
+  "wordCount": 124787,
+  "commonWordCount": 36291,
+  "builtAt": "2026-12-18T23:06:20.215Z"
+}

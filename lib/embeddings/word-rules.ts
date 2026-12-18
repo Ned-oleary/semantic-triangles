@@ -78,7 +78,7 @@ class WordRulesIndex {
   }
 }
 
-const RULES_VERSION = 3;
+const RULES_VERSION = 4;
 
 const globalForRules = globalThis as unknown as {
   __tuppleWordRules?: WordRulesIndex;
@@ -90,7 +90,14 @@ export function getWordRules(): WordRulesIndex {
     !globalForRules.__tuppleWordRules ||
     globalForRules.__tuppleWordRulesVersion !== RULES_VERSION
   ) {
-    const tsvPath = path.join(process.cwd(), "data", "word-rules.tsv");
+    const localPath = path.join(process.cwd(), "data", "word-rules.tsv");
+    const deployPath = path.join(
+      process.cwd(),
+      "data",
+      "deploy",
+      "word-rules.tsv"
+    );
+    const tsvPath = fs.existsSync(localPath) ? localPath : deployPath;
     globalForRules.__tuppleWordRules = new WordRulesIndex(tsvPath);
     globalForRules.__tuppleWordRulesVersion = RULES_VERSION;
   }

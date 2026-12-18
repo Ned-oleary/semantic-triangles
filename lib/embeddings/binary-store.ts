@@ -99,6 +99,18 @@ function getFamiliarWords(): Set<string> {
   if (familiarWords) return familiarWords;
   familiarWords = new Set();
   try {
+    const deployFile = path.join(
+      process.cwd(),
+      "data",
+      "deploy",
+      "familiar-words.txt"
+    );
+    if (fs.existsSync(deployFile)) {
+      for (const line of fs.readFileSync(deployFile, "utf8").split(/\r?\n/)) {
+        if (line) familiarWords.add(line);
+      }
+      return familiarWords;
+    }
     const file = path.join(process.cwd(), "data", "sources", "en_freq_full.txt");
     const fd = fs.openSync(file, "r");
     // The list is sorted by frequency. The first 20,000 lines fit in 400 KB.
@@ -210,9 +222,22 @@ export class BinaryEmbeddingStore implements EmbeddingStore {
   } {
     const dataDir = path.join(process.cwd(), "data");
     if (modelId === "numberbatch") {
-      const binPath = path.join(dataDir, "numberbatch.bin");
-      const vocabPath = path.join(dataDir, "numberbatch-vocab.tsv");
-      const metaPath = path.join(dataDir, "numberbatch.meta.json");
+      // Prefer full local store in dev; fall back to compact committed deploy bundle on Vercel
+      const localBin = path.join(dataDir, "numberbatch.bin");
+      const localVocab = path.join(dataDir, "numberbatch-vocab.tsv");
+      const localMeta = path.join(dataDir, "numberbatch.meta.json");
+      if (fs.existsSync(localBin) && fs.existsSync(localVocab)) {
+        return {
+          binPath: localBin,
+          vocabPath: localVocab,
+          metaPath: localMeta,
+          exists: true,
+        };
+      }
+      const deployDir = path.join(dataDir, "deploy");
+      const binPath = path.join(deployDir, "numberbatch.bin");
+      const vocabPath = path.join(deployDir, "numberbatch-vocab.tsv");
+      const metaPath = path.join(deployDir, "numberbatch.meta.json");
       return {
         binPath,
         vocabPath,

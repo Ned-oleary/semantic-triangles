@@ -88,6 +88,17 @@ const puzzleRows = puzzlesFile.puzzles.map((p) => ({
   bridges: p.bridges ?? null,
 }));
 
+// Two-pass upsert avoids transient UNIQUE(publish_date) collisions when shifting epochDate
+// while preserving existing primary keys (so game_submissions FKs remain intact).
+const tempDateRows = puzzleRows.map((row) => ({
+  ...row,
+  publish_date: new Date(
+    Date.parse(`${row.publish_date}T00:00:00Z`) + 36500 * DAY_MS
+  )
+    .toISOString()
+    .slice(0, 10),
+}));
+await upsertInBatches("puzzles", tempDateRows, "id");
 const seededPuzzles = await upsertInBatches("puzzles", puzzleRows, "id");
 console.log(`Seeded ${seededPuzzles} puzzles into public.puzzles`);
 
