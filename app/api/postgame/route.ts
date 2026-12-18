@@ -20,6 +20,7 @@ interface PostgameRoundInput {
 
 interface PostgameRequestBody {
   model?: unknown;
+  attemptId?: unknown;
   puzzleId?: unknown;
   dayNumber?: unknown;
   anonSessionId?: unknown;
@@ -79,6 +80,8 @@ export async function POST(request: NextRequest) {
       DEFAULT_SCORING_CONFIG.roundMultipliers,
   };
 
+  const attemptId =
+    typeof body.attemptId === "string" ? body.attemptId : undefined;
   const puzzleId = typeof body.puzzleId === "string" ? body.puzzleId : undefined;
   const dayNumber =
     typeof body.dayNumber === "number" && Number.isFinite(body.dayNumber)
@@ -147,6 +150,7 @@ export async function POST(request: NextRequest) {
     const saved = await recordGameSubmission({
       store,
       modelId,
+      attemptId,
       puzzleId: puzzleId ?? bestGameLine?.puzzleId,
       dayNumber: dayNumber ?? bestGameLine?.dayNumber,
       anonSessionId,

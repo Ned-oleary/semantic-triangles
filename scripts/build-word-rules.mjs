@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds compact linguistic rules for Semantic Triangles from local WordNet
+ * Builds compact linguistic rules for Tupple from local WordNet
  * + our Numberbatch / OpenAI vocabularies:
  *   - Nouns-only classification (singular nouns with a real noun sense)
  *   - Plural detection + singularization (irregulars from WordNet noun.exc + regular rules)
@@ -287,6 +287,13 @@ def is_non_noun(w):
     if w in nouns:
         return False
     if w in non_nouns_wn or w in non_noun_excs:
+        return True
+    # 3rd-person singular verb inflections not in nouns (warns, writes, publishes, speaks, dismisses)
+    if len(w) > 4 and w.endswith("ies") and (w[:-3] + "y") in pos["verb"]:
+        return True
+    if len(w) > 4 and w.endswith(("ches", "shes", "xes", "zes", "sses", "oes")) and w[:-2] in pos["verb"]:
+        return True
+    if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is", "ics")) and w[:-1] in pos["verb"]:
         return True
     # Adverb / verb / adjective inflections not in nouns
     for suf in ("ally", "ily", "ing", "ed", "ly", "est", "er", "ier", "iest", "ied"):

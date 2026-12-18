@@ -22,7 +22,7 @@ export function SiteHeader({
   return (
     <header className="site-header">
       <h1>
-        <Link href="/" className="site-logo" aria-label="Semantic Triangles, today’s puzzle">
+        <Link href="/" className="site-logo" aria-label="Tupple, today’s puzzle">
           <svg viewBox="0 0 44 44" width="26" height="26" aria-hidden="true" strokeLinejoin="round">
             <path d="M2 39L22 4L42 39Z" stroke="var(--blue)" fill="var(--blue)" strokeWidth="2" />
             <path

@@ -1,4 +1,4 @@
-# Semantic Triangles
+# Tupple
 
 A 3-round semantic word game built with Next.js, TypeScript, Tailwind CSS, and SVG.
 
@@ -72,7 +72,7 @@ app/
     evaluate-guess/route.ts      # POST single-guess validation & exact 3D pyramid geometry
     evaluate/route.ts            # POST full 3-guess round geometry & score breakdown
 components/
-  SemanticTrianglesGame.tsx      # Three-round game state and scoring requests
+  TuppleGame.tsx                 # Three-round game state and scoring requests
   AtlasStage.tsx                 # Projected wireframes, peak and plane animation
   AtlasControls.tsx              # Round navigation, score meters and help
   MiniPyramidCard.tsx            # Compact side-rail SVG mini-pyramids

@@ -67,7 +67,7 @@ interface SolutionsCache {
 }
 
 const globalForSolutions = globalThis as unknown as {
-  __semanticTrianglesSolutions?: SolutionsCache | null;
+  __tuppleSolutions?: SolutionsCache | null;
 };
 
 function loadSolutionsCache(): SolutionsCache | null {
@@ -81,7 +81,7 @@ function loadSolutionsCache(): SolutionsCache | null {
 
   try {
     const stat = fs.statSync(filePath);
-    const cached = globalForSolutions.__semanticTrianglesSolutions;
+    const cached = globalForSolutions.__tuppleSolutions;
     if (cached && cached.fileMtimeMs === stat.mtimeMs) {
       return cached;
     }
@@ -103,7 +103,7 @@ function loadSolutionsCache(): SolutionsCache | null {
       byId,
       byPrompts,
     };
-    globalForSolutions.__semanticTrianglesSolutions = next;
+    globalForSolutions.__tuppleSolutions = next;
     return next;
   } catch {
     return null;

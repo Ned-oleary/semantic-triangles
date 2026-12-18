@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PuzzleList } from "@/components/PuzzleList";
 
 export const metadata: Metadata = {
-  title: "Puzzles | Semantic Triangles",
+  title: "Puzzles | Tupple",
 };
 
 export default function PuzzlesPage() {

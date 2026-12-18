@@ -1,4 +1,4 @@
--- Semantic Triangles — Initial Supabase / Postgres Schema
+-- Tupple — Initial Supabase / Postgres Schema
 -- Run this once in Supabase Dashboard -> SQL Editor (or via `supabase db push`).
 
 -- ============================================================================

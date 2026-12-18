@@ -43,6 +43,7 @@ interface DbSolutionRow {
 
 interface RepoCache {
   puzzles?: { fetchedAt: number; rows: PuzzleDefinition[] };
+  inflightPuzzles?: Promise<PuzzleDefinition[] | null>;
   solutions: Map<
     string,
     {
@@ -51,19 +52,28 @@ interface RepoCache {
       byPrompts: Map<string, ThreeRoundSolution>;
     }
   >;
+  inflightSolutions: Map<
+    string,
+    Promise<{
+      fetchedAt: number;
+      byId: Map<string, ThreeRoundSolution>;
+      byPrompts: Map<string, ThreeRoundSolution>;
+    } | null>
+  >;
 }
 
 const globalForRepo = globalThis as unknown as {
-  __semanticTrianglesSupabaseRepoCache?: RepoCache;
+  __tuppleSupabaseRepoCache?: RepoCache;
 };
 
 function getCache(): RepoCache {
-  if (!globalForRepo.__semanticTrianglesSupabaseRepoCache) {
-    globalForRepo.__semanticTrianglesSupabaseRepoCache = {
+  if (!globalForRepo.__tuppleSupabaseRepoCache) {
+    globalForRepo.__tuppleSupabaseRepoCache = {
       solutions: new Map(),
+      inflightSolutions: new Map(),
     };
   }
-  return globalForRepo.__semanticTrianglesSupabaseRepoCache;
+  return globalForRepo.__tuppleSupabaseRepoCache;
 }
 
 function promptKey(prompts: WordTuple): string {
@@ -109,21 +119,30 @@ export async function loadDailyPuzzleBank(
     if (cache.puzzles && now - cache.puzzles.fetchedAt < CACHE_TTL_MS) {
       rows = cache.puzzles.rows;
     } else {
-      try {
-        const { data, error } = await admin
-          .from("puzzles")
-          .select(
-            "id, day_number, publish_date, title, difficulty, prompts, opt_r1, best_max_d, bridges"
-          )
-          .order("day_number", { ascending: true });
+      if (!cache.inflightPuzzles) {
+        cache.inflightPuzzles = (async () => {
+          try {
+            const { data, error } = await admin
+              .from("puzzles")
+              .select(
+                "id, day_number, publish_date, title, difficulty, prompts, opt_r1, best_max_d, bridges"
+              )
+              .order("day_number", { ascending: true });
 
-        if (!error && Array.isArray(data) && data.length > 0) {
-          rows = (data as DbPuzzleRow[]).map(rowToPuzzle);
-          cache.puzzles = { fetchedAt: now, rows };
-        }
-      } catch {
-        // Fall back to local JSON bank below
+            if (!error && Array.isArray(data) && data.length > 0) {
+              const mapped = (data as DbPuzzleRow[]).map(rowToPuzzle);
+              cache.puzzles = { fetchedAt: Date.now(), rows: mapped };
+              return mapped;
+            }
+            return null;
+          } catch {
+            return null;
+          } finally {
+            cache.inflightPuzzles = undefined;
+          }
+        })();
       }
+      rows = await cache.inflightPuzzles;
     }
 
     if (rows && rows.length > 0) {
@@ -154,11 +173,12 @@ export async function loadCuratedPuzzles(
   store?: EmbeddingStore
 ): Promise<PuzzleDefinition[]> {
   const bank = await loadDailyPuzzleBank(store);
-  const todayIdx = (getDailyDayNumber() - 1) % bank.length;
-  const windowSize = Math.min(10, bank.length);
+  const todayDay = getDailyDayNumber();
+  const windowSize = Math.min(10, todayDay, bank.length);
   const result: PuzzleDefinition[] = [];
   for (let i = 0; i < windowSize; i++) {
-    result.push(bank[(todayIdx + i) % bank.length]);
+    const day = todayDay - i;
+    result.push(bank[(day - 1) % bank.length]);
   }
   return result;
 }
@@ -195,55 +215,66 @@ export async function loadPrecomputedSolution(opts: {
     let bucket = cache.solutions.get(bucketKey);
 
     if (!bucket || now - bucket.fetchedAt >= CACHE_TTL_MS) {
-      try {
-        const [{ data: solRows, error: solErr }, puzzles] = await Promise.all([
-          admin
-            .from("puzzle_solutions")
-            .select(
-              "puzzle_id, model_id, scoring_key, total_score, exact_total_score, rounds"
-            )
-            .eq("model_id", targetModel)
-            .eq("scoring_key", targetKey),
-          loadDailyPuzzleBank(),
-        ]);
+      let pending = cache.inflightSolutions.get(bucketKey);
+      if (!pending) {
+        pending = (async () => {
+          try {
+            const [{ data: solRows, error: solErr }, puzzles] = await Promise.all([
+              admin
+                .from("puzzle_solutions")
+                .select(
+                  "puzzle_id, model_id, scoring_key, total_score, exact_total_score, rounds"
+                )
+                .eq("model_id", targetModel)
+                .eq("scoring_key", targetKey),
+              loadDailyPuzzleBank(),
+            ]);
 
-        if (!solErr && Array.isArray(solRows) && solRows.length > 0) {
-          const puzzleById = new Map(puzzles.map((p) => [p.id, p]));
-          const byId = new Map<string, ThreeRoundSolution>();
-          const byPrompts = new Map<string, ThreeRoundSolution>();
+            if (!solErr && Array.isArray(solRows) && solRows.length > 0) {
+              const puzzleById = new Map(puzzles.map((p) => [p.id, p]));
+              const byId = new Map<string, ThreeRoundSolution>();
+              const byPrompts = new Map<string, ThreeRoundSolution>();
 
-          for (const row of solRows as DbSolutionRow[]) {
-            const puz = puzzleById.get(row.puzzle_id);
-            const prompts =
-              puz?.prompts ??
-              (row.rounds?.[0]?.prompts as WordTuple | undefined);
-            if (!prompts || !Array.isArray(row.rounds) || row.rounds.length !== 3) {
-              continue;
+              for (const row of solRows as DbSolutionRow[]) {
+                const puz = puzzleById.get(row.puzzle_id);
+                const prompts =
+                  puz?.prompts ??
+                  (row.rounds?.[0]?.prompts as WordTuple | undefined);
+                if (!prompts || !Array.isArray(row.rounds) || row.rounds.length !== 3) {
+                  continue;
+                }
+                const sol: ThreeRoundSolution = {
+                  puzzleId: row.puzzle_id,
+                  dayNumber: puz?.dayNumber,
+                  prompts,
+                  totalScore: row.total_score,
+                  exactTotalScore: Number(row.exact_total_score),
+                  rounds: row.rounds as [
+                    OptimalRoundPlay,
+                    OptimalRoundPlay,
+                    OptimalRoundPlay,
+                  ],
+                  modelId: row.model_id as EmbeddingModelId,
+                  scoringKey: row.scoring_key,
+                };
+                byId.set(sol.puzzleId, sol);
+                byPrompts.set(promptKey(sol.prompts), sol);
+              }
+
+              const loaded = { fetchedAt: Date.now(), byId, byPrompts };
+              cache.solutions.set(bucketKey, loaded);
+              return loaded;
             }
-            const sol: ThreeRoundSolution = {
-              puzzleId: row.puzzle_id,
-              dayNumber: puz?.dayNumber,
-              prompts,
-              totalScore: row.total_score,
-              exactTotalScore: Number(row.exact_total_score),
-              rounds: row.rounds as [
-                OptimalRoundPlay,
-                OptimalRoundPlay,
-                OptimalRoundPlay,
-              ],
-              modelId: row.model_id as EmbeddingModelId,
-              scoringKey: row.scoring_key,
-            };
-            byId.set(sol.puzzleId, sol);
-            byPrompts.set(promptKey(sol.prompts), sol);
+            return null;
+          } catch {
+            return null;
+          } finally {
+            cache.inflightSolutions.delete(bucketKey);
           }
-
-          bucket = { fetchedAt: now, byId, byPrompts };
-          cache.solutions.set(bucketKey, bucket);
-        }
-      } catch {
-        // Fall back to local JSON below
+        })();
+        cache.inflightSolutions.set(bucketKey, pending);
       }
+      bucket = (await pending) ?? undefined;
     }
 
     if (bucket) {

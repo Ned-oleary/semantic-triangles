@@ -1,5 +1,5 @@
-import { SemanticTrianglesGame } from "@/components/SemanticTrianglesGame";
+import { TuppleGame } from "@/components/TuppleGame";
 
 export default function Home() {
-  return <SemanticTrianglesGame />;
+  return <TuppleGame />;
 }

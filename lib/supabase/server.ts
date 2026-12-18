@@ -8,8 +8,8 @@ import {
 } from "./config";
 
 const globalForSupabase = globalThis as unknown as {
-  __semanticTrianglesSupabaseAdmin?: SupabaseClient | null;
-  __semanticTrianglesSupabaseAdminKey?: string;
+  __tuppleSupabaseAdmin?: SupabaseClient | null;
+  __tuppleSupabaseAdminKey?: string;
 };
 
 /**
@@ -25,10 +25,10 @@ export function getSupabaseAdmin(): SupabaseClient | null {
 
   const cacheKey = `${url}|${key.slice(0, 12)}`;
   if (
-    globalForSupabase.__semanticTrianglesSupabaseAdmin &&
-    globalForSupabase.__semanticTrianglesSupabaseAdminKey === cacheKey
+    globalForSupabase.__tuppleSupabaseAdmin &&
+    globalForSupabase.__tuppleSupabaseAdminKey === cacheKey
   ) {
-    return globalForSupabase.__semanticTrianglesSupabaseAdmin;
+    return globalForSupabase.__tuppleSupabaseAdmin;
   }
 
   const client = createClient(url, key, {
@@ -37,8 +37,8 @@ export function getSupabaseAdmin(): SupabaseClient | null {
       persistSession: false,
     },
   });
-  globalForSupabase.__semanticTrianglesSupabaseAdmin = client;
-  globalForSupabase.__semanticTrianglesSupabaseAdminKey = cacheKey;
+  globalForSupabase.__tuppleSupabaseAdmin = client;
+  globalForSupabase.__tuppleSupabaseAdminKey = cacheKey;
   return client;
 }
 

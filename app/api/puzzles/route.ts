@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   getAvailableEmbeddingModels,
+  getDailyDayNumber,
   getEmbeddingStore,
   parseModelId,
 } from "@/lib/embeddings/store";
@@ -60,7 +61,26 @@ export async function GET(request: NextRequest) {
   }
 
   if (wantsDaily || dayParam !== null) {
-    const parsedDay = dayParam !== null ? Number(dayParam) : undefined;
+    let parsedDay: number | undefined;
+    if (dayParam !== null) {
+      parsedDay = Number(dayParam);
+      if (!Number.isInteger(parsedDay) || parsedDay < 1) {
+        return NextResponse.json(
+          { error: "day must be a positive integer." },
+          { status: 400 }
+        );
+      }
+      const todayDay = getDailyDayNumber();
+      const allowFuture =
+        process.env.NODE_ENV !== "production" &&
+        params.get("allowFuture") === "1";
+      if (!allowFuture && parsedDay > todayDay) {
+        return NextResponse.json(
+          { error: "That puzzle hasn’t come out yet." },
+          { status: 404 }
+        );
+      }
+    }
     const puzzle = enrichPuzzle(store, await loadDailyPuzzle(store, parsedDay));
     return NextResponse.json({
       puzzle,

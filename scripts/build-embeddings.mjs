@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * One-time master English lexicon embedding pipeline for Semantic Triangles.
+ * One-time master English lexicon embedding pipeline for Tupple.
  *
  * 1. Builds a ~116k clean lowercase English lexicon from local system
  *    dictionaries + WordNet + curated starter words.

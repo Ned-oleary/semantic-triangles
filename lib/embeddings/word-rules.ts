@@ -78,21 +78,21 @@ class WordRulesIndex {
   }
 }
 
-const RULES_VERSION = 2;
+const RULES_VERSION = 3;
 
 const globalForRules = globalThis as unknown as {
-  __semanticTrianglesWordRules?: WordRulesIndex;
-  __semanticTrianglesWordRulesVersion?: number;
+  __tuppleWordRules?: WordRulesIndex;
+  __tuppleWordRulesVersion?: number;
 };
 
 export function getWordRules(): WordRulesIndex {
   if (
-    !globalForRules.__semanticTrianglesWordRules ||
-    globalForRules.__semanticTrianglesWordRulesVersion !== RULES_VERSION
+    !globalForRules.__tuppleWordRules ||
+    globalForRules.__tuppleWordRulesVersion !== RULES_VERSION
   ) {
     const tsvPath = path.join(process.cwd(), "data", "word-rules.tsv");
-    globalForRules.__semanticTrianglesWordRules = new WordRulesIndex(tsvPath);
-    globalForRules.__semanticTrianglesWordRulesVersion = RULES_VERSION;
+    globalForRules.__tuppleWordRules = new WordRulesIndex(tsvPath);
+    globalForRules.__tuppleWordRulesVersion = RULES_VERSION;
   }
-  return globalForRules.__semanticTrianglesWordRules;
+  return globalForRules.__tuppleWordRules;
 }

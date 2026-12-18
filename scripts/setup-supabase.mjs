@@ -3,14 +3,14 @@
  * One-shot Supabase provisioning & setup via the Supabase Management API.
  *
  * Given a single SUPABASE_ACCESS_TOKEN (`sbp_...`) in .env.local or env:
- *   1. Finds or creates a Supabase project (default: "semantic-triangles")
+ *   1. Finds or creates a Supabase project (default: "tupple")
  *   2. Waits until Postgres & API gateway are ACTIVE_HEALTHY
  *   3. Runs supabase/migrations/001_initial_schema.sql via the Management API
  *   4. Fetches Project URL + Publishable/Anon key + Service Role key and writes
  *      them to .env.local (mode 600, preserving existing keys like OPENAI_API_KEY)
  *   5. Seeds all 365 daily puzzles + 365 precomputed 3-round solutions
  *
- * Usage: npm run db:setup [-- --name semantic-triangles --region us-west-1 --ref existingRef]
+ * Usage: npm run db:setup [-- --name tupple --region us-west-1 --ref existingRef]
  */
 
 import crypto from "node:crypto";
@@ -94,7 +94,7 @@ const readArg = (flag, fallback) => {
   const i = args.indexOf(flag);
   return i !== -1 && args[i + 1] ? args[i + 1] : fallback;
 };
-const projectName = readArg("--name", "semantic-triangles");
+const projectName = readArg("--name", "tupple");
 const region = readArg("--region", "us-west-1");
 const requestedRef = readArg("--ref", null);
 

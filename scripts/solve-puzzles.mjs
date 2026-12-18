@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Multi-core 3-round beam-search solver for Semantic Triangles daily puzzles.
+ * Multi-core 3-round beam-search solver for Tupple daily puzzles.
  *
  * Searches the full unconstrained common valid singular noun pool (~16.7k nouns,
  * matching boardBounds calibration — zero artificial familiarity cap) to find

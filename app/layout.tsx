@@ -3,8 +3,8 @@ import "@fontsource-variable/dm-sans/standard.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Semantic Triangles",
-  description: "Semantic Triangles — a word association game",
+  title: "Tupple",
+  description: "Tupple — a word association game",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

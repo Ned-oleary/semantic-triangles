@@ -181,23 +181,23 @@ class StarterEmbeddingStore implements EmbeddingStore {
   }
 }
 
-const STORE_SCHEMA_VERSION = 11;
+const STORE_SCHEMA_VERSION = 12;
 
 // Keep loaded binary stores cached on globalThis across Next.js dev HMR
 const globalForStores = globalThis as unknown as {
-  __semanticTrianglesStores?: Map<EmbeddingModelId, EmbeddingStore>;
-  __semanticTrianglesStoresVersion?: number;
+  __tuppleStores?: Map<EmbeddingModelId, EmbeddingStore>;
+  __tuppleStoresVersion?: number;
 };
 
 function getStoreMap(): Map<EmbeddingModelId, EmbeddingStore> {
   if (
-    !globalForStores.__semanticTrianglesStores ||
-    globalForStores.__semanticTrianglesStoresVersion !== STORE_SCHEMA_VERSION
+    !globalForStores.__tuppleStores ||
+    globalForStores.__tuppleStoresVersion !== STORE_SCHEMA_VERSION
   ) {
-    globalForStores.__semanticTrianglesStores = new Map();
-    globalForStores.__semanticTrianglesStoresVersion = STORE_SCHEMA_VERSION;
+    globalForStores.__tuppleStores = new Map();
+    globalForStores.__tuppleStoresVersion = STORE_SCHEMA_VERSION;
   }
-  return globalForStores.__semanticTrianglesStores;
+  return globalForStores.__tuppleStores;
 }
 
 export function getAvailableEmbeddingModels(): AvailableModelInfo[] {
@@ -353,11 +353,12 @@ export function getDailyPuzzle(
 
 export function getCuratedPuzzles(store?: EmbeddingStore): PuzzleDefinition[] {
   const bank = getDailyPuzzleBank(store);
-  const todayIdx = (getDailyDayNumber() - 1) % bank.length;
-  const windowSize = Math.min(10, bank.length);
+  const todayDay = getDailyDayNumber();
+  const windowSize = Math.min(10, todayDay, bank.length);
   const result: PuzzleDefinition[] = [];
   for (let i = 0; i < windowSize; i++) {
-    result.push(bank[(todayIdx + i) % bank.length]);
+    const day = todayDay - i;
+    result.push(bank[(day - 1) % bank.length]);
   }
   return result;
 }

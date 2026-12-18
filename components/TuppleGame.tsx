@@ -97,7 +97,13 @@ function issueMessage(issue: WordValidationIssue): ReactNode {
 }
 
 /** Plays one puzzle: today's, or an earlier one when `day` is given. */
-export function SemanticTrianglesGame({ day }: { day?: number }) {
+function createAttemptId(): string {
+  return typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+    ? crypto.randomUUID()
+    : "";
+}
+
+export function TuppleGame({ day }: { day?: number }) {
   const [activePuzzle, setActivePuzzle] = useState<EnrichedPuzzle | null>(null);
   const [modelId, setModelId] = useState<EmbeddingModelId>("numberbatch");
   const [loading, setLoading] = useState(true);
@@ -135,6 +141,7 @@ export function SemanticTrianglesGame({ day }: { day?: number }) {
   const [share, setShare] = useState<ShareState>("idle");
 
   const request = useRef<AbortController | null>(null);
+  const attemptIdRef = useRef<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const board = useRef<HTMLDivElement | null>(null);
   /** Where the typed word sat in the field, so its label can start from there. */
@@ -196,6 +203,7 @@ export function SemanticTrianglesGame({ day }: { day?: number }) {
   const resetGame = useCallback(() => {
     request.current?.abort();
     setSubmitting(false);
+    attemptIdRef.current = null;
     setCompletedRounds([]);
     setPhase("input");
     setRoundPyramids([]);
@@ -302,6 +310,10 @@ export function SemanticTrianglesGame({ day }: { day?: number }) {
   const puzzleDayNumber = activePuzzle?.dayNumber;
   useEffect(() => {
     if (!finished || !puzzleId) return;
+    if (!attemptIdRef.current) {
+      attemptIdRef.current = createAttemptId();
+    }
+    const attemptId = attemptIdRef.current;
     saveScore(puzzleId, totalGameScore);
     const controller = new AbortController();
     fetch("/api/postgame", {
@@ -310,6 +322,7 @@ export function SemanticTrianglesGame({ day }: { day?: number }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         model: modelId,
+        attemptId: attemptId || undefined,
         puzzleId,
         dayNumber: puzzleDayNumber,
         anonSessionId: getAnonSessionId(),
@@ -532,7 +545,7 @@ export function SemanticTrianglesGame({ day }: { day?: number }) {
   const handleShareResult = async () => {
     if (!activePuzzle || scoredCompletedRounds.length !== 3) return;
     const lines = [
-      `Semantic Triangles${activePuzzle.dayNumber ? `, puzzle ${activePuzzle.dayNumber}` : ""}`,
+      `Tupple${activePuzzle.dayNumber ? `, puzzle ${activePuzzle.dayNumber}` : ""}`,
       possible
         ? `${totalGameScore} out of a possible ${possible}`
         : `${totalGameScore} points`,

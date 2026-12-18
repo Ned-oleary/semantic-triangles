@@ -42,14 +42,24 @@ export interface PuzzleStats {
   maxScore: number;
 }
 
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function sameWordSet(a: WordTuple, b: WordTuple): boolean {
+  const sa = [...a].sort();
+  const sb = [...b].sort();
+  return sa[0] === sb[0] && sa[1] === sb[1] && sa[2] === sb[2];
+}
+
 /**
  * Re-validates and re-scores a completed 3-round game server-side, then writes
- * it to Supabase `public.game_submissions`. No-op if Supabase admin is not
- * configured yet.
+ * it idempotently to Supabase `public.game_submissions`. No-op if Supabase admin
+ * is not configured yet.
  */
 export async function recordGameSubmission(params: {
   store: EmbeddingStore;
   modelId: EmbeddingModelId;
+  attemptId?: string;
   puzzleId?: string;
   dayNumber?: number;
   anonSessionId?: string;
@@ -86,6 +96,14 @@ export async function recordGameSubmission(params: {
       priorUsed
     );
     if (!validation.valid) {
+      return { persisted: false };
+    }
+
+    // Verify round chaining: Round N prompts must match Round N-1 guesses
+    if (
+      i > 0 &&
+      !sameWordSet(validation.normalizedPrompts, roundSnapshots[i - 1].guesses)
+    ) {
       return { persisted: false };
     }
 
@@ -148,24 +166,34 @@ export async function recordGameSubmission(params: {
       ? params.puzzleId
       : null;
 
+  const safeAttemptId =
+    params.attemptId && UUID_RE.test(params.attemptId)
+      ? params.attemptId
+      : undefined;
+
+  const row = {
+    ...(safeAttemptId ? { id: safeAttemptId } : {}),
+    puzzle_id: puzzleId,
+    day_number: params.dayNumber ?? null,
+    user_id: userId,
+    anon_session_id: params.anonSessionId?.slice(0, 64) ?? null,
+    model_id: params.modelId,
+    scoring_key: getScoringKey(config),
+    seed_prompts: roundSnapshots[0].prompts,
+    total_score: totalScore,
+    round_scores: roundScores,
+    rounds: roundSnapshots,
+    best_possible_score: params.bestPossibleScore ?? null,
+  };
+
   try {
-    const { data, error } = await admin
-      .from("game_submissions")
-      .insert({
-        puzzle_id: puzzleId,
-        day_number: params.dayNumber ?? null,
-        user_id: userId,
-        anon_session_id: params.anonSessionId?.slice(0, 64) ?? null,
-        model_id: params.modelId,
-        scoring_key: getScoringKey(config),
-        seed_prompts: roundSnapshots[0].prompts,
-        total_score: totalScore,
-        round_scores: roundScores,
-        rounds: roundSnapshots,
-        best_possible_score: params.bestPossibleScore ?? null,
-      })
-      .select("id")
-      .single();
+    const query = safeAttemptId
+      ? admin
+          .from("game_submissions")
+          .upsert(row, { onConflict: "id", ignoreDuplicates: true })
+      : admin.from("game_submissions").insert(row);
+
+    const { data, error } = await query.select("id").maybeSingle();
 
     if (error) {
       console.error("[supabase] Failed to insert game_submission:", error.message);
@@ -174,7 +202,7 @@ export async function recordGameSubmission(params: {
 
     return {
       persisted: true,
-      submissionId: (data as { id?: string } | null)?.id,
+      submissionId: (data as { id?: string } | null)?.id ?? safeAttemptId,
       totalScore,
     };
   } catch (err) {

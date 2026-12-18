@@ -615,7 +615,7 @@ export function evaluateSinglePyramid(
 }
 
 /**
- * Computes exact n-dimensional geometry for one round of Semantic Triangles:
+ * Computes exact n-dimensional geometry for one round of Tupple:
  * - The base triangle formed by the 3 prompt words
  * - The 3 triangular pyramids formed by each guess over the base triangle
  * - The new guess triangle formed by the 3 guesses in full n-D embedding space
