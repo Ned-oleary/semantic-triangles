@@ -2,14 +2,15 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
-/** Every dialog is the same size. Anything longer scrolls inside it. */
 export function Dialog({
   title,
   onClose,
+  className,
   children,
 }: {
   title: string;
   onClose: () => void;
+  className?: string;
   children: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -20,7 +21,7 @@ export function Dialog({
   return (
     <dialog
       ref={dialog}
-      className="atlas-dialog"
+      className={className ? `atlas-dialog ${className}` : "atlas-dialog"}
       aria-labelledby={id}
       onClose={onClose}
       onClick={(e) => {

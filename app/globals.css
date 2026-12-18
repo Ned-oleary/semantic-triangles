@@ -960,7 +960,7 @@ button:enabled {
   padding-top: 44px;
 }
 
-/* ---------- Dialogs: one fixed size, anything longer scrolls inside ---------- */
+/* ---------- Dialogs ---------- */
 
 .atlas-dialog {
   margin: auto;
@@ -1427,7 +1427,7 @@ button:enabled {
   }
 }
 
-/* ---------- Quiet Google Auth control ---------- */
+/* ---------- Sign-in and account ---------- */
 
 .auth-link {
   max-width: 120px;
@@ -1440,40 +1440,72 @@ button:enabled {
 .auth-link:hover {
   color: var(--ink);
 }
-.auth-panel {
-  display: grid;
-  gap: 20px;
-  padding-top: 6px;
+.auth-dialog {
+  --inset: clamp(20px, 7vw, 36px);
+  width: min(408px, 100vw - 32px);
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 20px 64px -16px rgb(20 24 36 / 28%);
+  text-align: center;
+  /* The trigger sits inside the single-line navigation. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: 400;
 }
-.auth-identity {
-  display: grid;
-  gap: 2px;
+.auth-dialog::backdrop {
+  background: rgb(20 24 36 / 32%);
 }
-.auth-identity strong {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--ink);
+.auth-dialog header {
+  justify-content: center;
+  padding: 32px var(--inset) 0;
 }
-.auth-identity span {
+.auth-dialog h2::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  background: url("/icon.svg") center / contain no-repeat;
+}
+.auth-dialog header button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  margin: 0;
+  color: var(--quiet);
+}
+.auth-dialog .dialog-body {
+  flex: none;
+  overflow: visible;
+  padding: 10px var(--inset) var(--inset);
+}
+.auth-dialog .dialog-body::after {
+  content: none;
+}
+.auth-email {
   font-size: 14px;
   color: var(--quiet);
+  margin-bottom: 16px;
 }
 .auth-copy {
   color: var(--quiet);
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: balance;
 }
-.auth-actions {
+.auth-action {
   display: flex;
-  padding-top: 4px;
-}
-.auth-google {
-  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
-  height: 52px;
-  padding: 0 24px;
-  border: 1.5px solid var(--rule);
+  margin-top: 26px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px;
+  border: 1px solid #aab1bd;
   border-radius: 999px;
   color: var(--ink);
   background: white;
@@ -1484,18 +1516,31 @@ button:enabled {
     background-color 150ms,
     transform 80ms ease-out;
 }
-.auth-google:hover {
+.auth-action svg {
+  flex: none;
+}
+.auth-action:enabled:hover {
   border-color: var(--ink);
   background: #f8f9fb;
 }
-.auth-google:active {
+.auth-action:enabled:active {
   transform: scale(0.98);
 }
-.auth-google:disabled {
+.auth-action:disabled {
   opacity: 0.6;
+  cursor: wait;
 }
 .auth-error {
+  margin-top: 16px;
   color: #b42318;
   font-size: 14px;
   line-height: 1.4;
+}
+@media (max-height: 380px) {
+  .auth-dialog header {
+    padding: 20px 52px 0;
+  }
+  .auth-dialog h2::before {
+    display: none;
+  }
 }

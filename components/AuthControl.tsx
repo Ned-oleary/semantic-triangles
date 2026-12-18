@@ -29,13 +29,13 @@ function GoogleMark() {
   );
 }
 
-function userLabel(user: User): string {
+function displayName(user: User): string {
   const full =
     (typeof user.user_metadata?.full_name === "string" &&
       user.user_metadata.full_name) ||
     (typeof user.user_metadata?.name === "string" && user.user_metadata.name) ||
     "";
-  if (full.trim()) return full.trim().split(/\s+/)[0];
+  if (full.trim()) return full.trim();
   if (user.email) return user.email.split("@")[0];
   return "Account";
 }
@@ -132,25 +132,25 @@ export function AuthControl({ onClosed }: { onClosed?: () => void }) {
     onClosed?.();
   };
 
-  const count = Math.max(savedCount, Object.keys(readScores()).length);
-
   return (
     <>
       <button
         type="button"
         className="auth-link"
+        aria-haspopup="dialog"
         onClick={() => {
           setError(null);
           setSavedCount(Object.keys(readScores()).length);
           setOpen(true);
         }}
       >
-        {user ? userLabel(user) : "Sign in"}
+        {user ? displayName(user).split(/\s+/)[0] : "Sign in"}
       </button>
 
       {open && (
         <Dialog
-          title={user ? "Account" : "Sign in"}
+          className="auth-dialog"
+          title={user ? displayName(user) : "Sign in to Tupple"}
           onClose={() => {
             setOpen(false);
             setBusy(false);
@@ -158,55 +158,44 @@ export function AuthControl({ onClosed }: { onClosed?: () => void }) {
           }}
         >
           {user ? (
-            <div className="auth-panel">
-              <p className="auth-identity">
-                <strong>
-                  {(typeof user.user_metadata?.full_name === "string" &&
-                    user.user_metadata.full_name) ||
-                    userLabel(user)}
-                </strong>
-                {user.email && <span>{user.email}</span>}
-              </p>
+            <>
+              {user.email && <p className="auth-email">{user.email}</p>}
               <p className="auth-copy">
-                {count === 0
-                  ? "Your completed games will be saved to this Google account across devices."
-                  : `${count} ${count === 1 ? "puzzle" : "puzzles"} saved to your account.`}
+                {savedCount === 0
+                  ? "Your scores will sync across devices as you finish puzzles."
+                  : `${savedCount} ${savedCount === 1 ? "puzzle" : "puzzles"} saved to your account.`}
               </p>
-              <div className="auth-actions">
-                <button
-                  type="button"
-                  className="pill-other"
-                  disabled={busy}
-                  onClick={handleSignOut}
-                >
-                  {busy ? "Signing out…" : "Sign out"}
-                </button>
-              </div>
-            </div>
+              <button
+                type="button"
+                className="auth-action"
+                disabled={busy}
+                onClick={handleSignOut}
+              >
+                {busy ? "Signing out…" : "Sign out"}
+              </button>
+            </>
           ) : (
-            <div className="auth-panel">
+            <>
               <p className="auth-copy">
-                Sign in with Google to save your completed games and keep your
-                scores synced across devices. Any puzzles you’ve already played
-                in this browser will come with you.
+                {savedCount
+                  ? "Sync the scores you’ve saved here across all your devices."
+                  : "Save your puzzle scores and keep them in sync across devices."}
               </p>
-              <div className="auth-actions">
-                <button
-                  type="button"
-                  className="auth-google"
-                  disabled={busy}
-                  onClick={handleGoogleSignIn}
-                >
-                  <GoogleMark />
-                  <span>{busy ? "Opening Google…" : "Continue with Google"}</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                className="auth-action"
+                disabled={busy}
+                onClick={handleGoogleSignIn}
+              >
+                <GoogleMark />
+                <span>{busy ? "Opening Google…" : "Continue with Google"}</span>
+              </button>
               {error && (
                 <p className="auth-error" role="alert">
                   {error}
                 </p>
               )}
-            </div>
+            </>
           )}
         </Dialog>
       )}
