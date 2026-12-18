@@ -7,6 +7,7 @@ import { getCurrentUserId } from "@/lib/supabase/server";
 import {
   getPuzzleStats,
   getRecentSubmissions,
+  getUserBestScores,
   recordGameSubmission,
   type SubmissionRoundInput,
 } from "@/lib/supabase/submissions-repo";
@@ -31,18 +32,20 @@ export async function GET(request: NextRequest) {
   const puzzleId = params.get("puzzleId");
   const limitParam = Number(params.get("limit") ?? "30");
 
-  const [submissions, stats] = await Promise.all([
+  const [submissions, bestScores, stats] = await Promise.all([
     getRecentSubmissions({
       userId,
       anonSessionId: userId ? null : anonSessionId,
       limit: Number.isFinite(limitParam) ? limitParam : 30,
     }),
+    userId ? getUserBestScores(userId) : Promise.resolve({}),
     puzzleId ? getPuzzleStats(puzzleId) : Promise.resolve(null),
   ]);
 
   return NextResponse.json({
     authenticated: Boolean(userId),
     submissions,
+    bestScores,
     ...(stats ? { stats } : {}),
   });
 }

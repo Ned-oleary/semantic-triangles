@@ -1426,3 +1426,76 @@ button:enabled {
     padding-block: 12px 16px;
   }
 }
+
+/* ---------- Quiet Google Auth control ---------- */
+
+.auth-link {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--quiet);
+  font-weight: 500;
+  transition: color 150ms;
+}
+.auth-link:hover {
+  color: var(--ink);
+}
+.auth-panel {
+  display: grid;
+  gap: 20px;
+  padding-top: 6px;
+}
+.auth-identity {
+  display: grid;
+  gap: 2px;
+}
+.auth-identity strong {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.auth-identity span {
+  font-size: 14px;
+  color: var(--quiet);
+}
+.auth-copy {
+  color: var(--quiet);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.auth-actions {
+  display: flex;
+  padding-top: 4px;
+}
+.auth-google {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 24px;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink);
+  background: white;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    border-color 150ms,
+    background-color 150ms,
+    transform 80ms ease-out;
+}
+.auth-google:hover {
+  border-color: var(--ink);
+  background: #f8f9fb;
+}
+.auth-google:active {
+  transform: scale(0.98);
+}
+.auth-google:disabled {
+  opacity: 0.6;
+}
+.auth-error {
+  color: #b42318;
+  font-size: 14px;
+  line-height: 1.4;
+}

@@ -330,3 +330,62 @@ export async function getPuzzleStats(
     maxScore: Number(data.max_score),
   };
 }
+
+/**
+ * Attaches prior anonymous browser submissions and guess events to the newly
+ * signed-in user so players never lose games played before signing in.
+ */
+export async function claimAnonymousSubmissions(
+  userId: string,
+  anonSessionId: string
+): Promise<number> {
+  const admin = getSupabaseAdmin();
+  if (!admin || !userId || !anonSessionId) return 0;
+
+  const safeSession = anonSessionId.slice(0, 64);
+  const { data, error } = await admin
+    .from("game_submissions")
+    .update({ user_id: userId })
+    .eq("anon_session_id", safeSession)
+    .is("user_id", null)
+    .select("id");
+
+  // Best-effort claim on guess telemetry too
+  void admin
+    .from("guess_events")
+    .update({ user_id: userId })
+    .eq("anon_session_id", safeSession)
+    .is("user_id", null);
+
+  if (error || !Array.isArray(data)) return 0;
+  return data.length;
+}
+
+/**
+ * Returns the highest saved score per puzzle_id for a signed-in user
+ * (used to sync completed puzzles across devices).
+ */
+export async function getUserBestScores(
+  userId: string
+): Promise<Record<string, number>> {
+  const admin = getSupabaseAdmin();
+  if (!admin || !userId) return {};
+
+  const { data, error } = await admin
+    .from("game_submissions")
+    .select("puzzle_id, total_score")
+    .eq("user_id", userId)
+    .not("puzzle_id", "is", null);
+
+  if (error || !Array.isArray(data)) return {};
+  const best: Record<string, number> = {};
+  for (const row of data) {
+    const id = row.puzzle_id as string | null;
+    const score = Number(row.total_score);
+    if (!id || !Number.isFinite(score)) continue;
+    if (best[id] === undefined || score > best[id]) {
+      best[id] = score;
+    }
+  }
+  return best;
+}

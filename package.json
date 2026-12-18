@@ -14,7 +14,8 @@
     "generate:puzzles": "node scripts/generate-puzzles.mjs",
     "solve:puzzles": "node scripts/solve-puzzles.mjs",
     "db:setup": "node scripts/setup-supabase.mjs",
-    "db:seed": "node scripts/seed-supabase.mjs"
+    "db:seed": "node scripts/seed-supabase.mjs",
+    "auth:google": "node scripts/configure-google-auth.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",

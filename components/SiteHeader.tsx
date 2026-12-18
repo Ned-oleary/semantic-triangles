@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { AuthControl } from "./AuthControl";
 import { Rules } from "./Dialog";
 
 /**
@@ -39,6 +40,7 @@ export function SiteHeader({
         <Link href="/puzzles" aria-current={current === "puzzles" ? "page" : undefined}>
           Puzzles
         </Link>
+        <AuthControl onClosed={onHelpClosed} />
         <button type="button" className="help-link" onClick={() => setHelp(true)}>
           How to play
         </button>

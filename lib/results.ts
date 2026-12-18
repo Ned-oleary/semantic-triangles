@@ -56,7 +56,33 @@ export function saveScore(puzzleId: string, score: number) {
     if (scores[puzzleId] !== undefined && scores[puzzleId] >= score) return;
     scores[puzzleId] = score;
     window.localStorage.setItem(KEY, JSON.stringify(scores));
+    window.dispatchEvent(new Event("tupple:scores-updated"));
   } catch {
     // Nothing to do: the list of puzzles just won't show this score.
   }
+}
+
+/**
+ * Merges cloud-saved best scores into localStorage (keeping the highest score
+ * per puzzle) and notifies open views such as the archive list.
+ */
+export function mergeScores(remote: SavedScores): SavedScores {
+  const local = readScores();
+  let changed = false;
+  for (const [id, score] of Object.entries(remote)) {
+    if (typeof score !== "number" || !Number.isFinite(score)) continue;
+    if (local[id] === undefined || score > local[id]) {
+      local[id] = score;
+      changed = true;
+    }
+  }
+  if (changed) {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(local));
+      window.dispatchEvent(new Event("tupple:scores-updated"));
+    } catch {
+      // ignore storage errors
+    }
+  }
+  return local;
 }

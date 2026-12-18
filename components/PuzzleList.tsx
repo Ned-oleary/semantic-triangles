@@ -93,6 +93,14 @@ export function PuzzleList() {
   const [shown, setShown] = useState(FIRST_PAGE);
 
   useEffect(() => {
+    const onScoresUpdated = () => setScores(readScores());
+    window.addEventListener("tupple:scores-updated", onScoresUpdated);
+    return () => {
+      window.removeEventListener("tupple:scores-updated", onScoresUpdated);
+    };
+  }, []);
+
+  useEffect(() => {
     const controller = new AbortController();
     // ?asOf= is passed through so the page can be previewed for a later day.
     const asOf = new URLSearchParams(window.location.search).get("asOf");
