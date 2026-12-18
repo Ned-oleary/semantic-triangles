@@ -3,6 +3,7 @@ import path from "node:path";
 import {
   computeSpreadTierFromBenchmark,
   gradeDistance,
+  proximity,
   type BoardCalibration,
   readPyramidMetricValue,
   type GuessTriangleBenchmark,
@@ -12,6 +13,12 @@ import {
   type SquishMetricKey,
   type TriangleMetrics,
 } from "../geometry";
+import {
+  DEFAULT_SCORING_CONFIG,
+  DISPERSION_METRIC_INFO,
+  type ScoringConfig,
+} from "../scoring";
+import type { OptimalRoundPlay } from "./solver";
 
 /**
  * Universal absolute calibration anchors per embedding model.
@@ -692,6 +699,352 @@ export class BinaryEmbeddingStore implements EmbeddingStore {
         best = w;
       }
     }
+    return best;
+  }
+
+  /**
+   * Finds the exact highest-scoring valid 3-word play from a given base
+   * triangle across all valid singular common nouns, respecting blocked words
+   * and derivational root locks from both prompts and prior rounds.
+   */
+  solveOptimalRound(
+    prompts: WordTuple,
+    priorUsedWords: string[] = [],
+    config: ScoringConfig = DEFAULT_SCORING_CONFIG,
+    roundNumber: 1 | 2 | 3 = 1
+  ): OptimalRoundPlay | null {
+    const normPrompts = prompts.map((w) => this.normalizeWord(w)) as WordTuple;
+    const pVecsRaw = normPrompts.map((w) => this.getVector(w));
+    if (pVecsRaw.some((v) => v === null)) return null;
+
+    const D = this.dimensions;
+    const pVecs = (pVecsRaw as number[][]).map((v) => Float32Array.from(v));
+
+    const { absolute: absBounds, relative: boardBounds } =
+      this.benchmarkBase(normPrompts);
+    const metric = config.squishMetric;
+    const absM = absBounds[metric];
+    const boardM = boardBounds[metric];
+    const absWeight = Math.max(0, Math.min(1, config.absoluteWeight));
+
+    const areaBounds =
+      this.modelId === "openai"
+        ? UNIVERSAL_MODEL_BOUNDS.openai.area
+        : UNIVERSAL_MODEL_BOUNDS.numberbatch.area;
+    const lowAreaAnchor = areaBounds.p10;
+    const highAreaAnchor = areaBounds.p90 * 1.06;
+
+    const C = new Float32Array(D);
+    for (let d = 0; d < D; d++) {
+      C[d] = (pVecs[0][d] + pVecs[1][d] + pVecs[2][d]) / 3;
+    }
+    const dotF = (a: Float32Array, b: Float32Array) => {
+      let s = 0;
+      for (let d = 0; d < D; d++) s += a[d] * b[d];
+      return s;
+    };
+    const cNormSq = dotF(C, C);
+
+    // Build base plane orthonormal basis only when needed for height/triangleDistance
+    let e1: Float32Array | null = null;
+    let e2: Float32Array | null = null;
+    let cDotE1 = 0;
+    let cDotE2 = 0;
+    if (metric === "perpendicularHeight" || metric === "triangleDistance") {
+      const u = new Float32Array(D);
+      for (let d = 0; d < D; d++) u[d] = pVecs[1][d] - pVecs[0][d];
+      const uNorm = Math.sqrt(dotF(u, u)) || 1;
+      e1 = new Float32Array(D);
+      for (let d = 0; d < D; d++) e1[d] = u[d] / uNorm;
+
+      const v = new Float32Array(D);
+      for (let d = 0; d < D; d++) v[d] = pVecs[2][d] - pVecs[0][d];
+      const vDotE1 = dotF(v, e1);
+      const vOrtho = new Float32Array(D);
+      for (let d = 0; d < D; d++) vOrtho[d] = v[d] - vDotE1 * e1[d];
+      const vNorm = Math.sqrt(dotF(vOrtho, vOrtho)) || 1;
+      e2 = new Float32Array(D);
+      for (let d = 0; d < D; d++) e2[d] = vOrtho[d] / vNorm;
+
+      cDotE1 = dotF(C, e1);
+      cDotE2 = dotF(C, e2);
+    }
+
+    const rules = getWordRules();
+    const lockedWords = new Set<string>([
+      ...normPrompts,
+      ...priorUsedWords.map((w) => this.normalizeWord(w)),
+    ]);
+    const lockedRoots = new Set<string>(
+      Array.from(lockedWords).map((w) => rules.getRootKey(w))
+    );
+
+    interface Cand {
+      wordIdx: number;
+      word: string;
+      root: string;
+      raw: number;
+      n: number;
+    }
+
+    const allCands: Cand[] = [];
+    for (let k = 0; k < this.commonIndices.length; k++) {
+      const wi = this.commonIndices[k];
+      const w = this.words[wi];
+      if (
+        lockedWords.has(w) ||
+        this.blockedWords.has(w) ||
+        !rules.isValidSingularNoun(w)
+      ) {
+        continue;
+      }
+      const root = rules.getRootKey(w);
+      if (lockedRoots.has(root)) continue;
+
+      const off = 16 + wi * this.recordBytes;
+      const sc = this.buffer.readFloatLE(off) / 127;
+      let d0 = 0;
+      let d1 = 0;
+      let d2 = 0;
+      let de1 = 0;
+      let de2 = 0;
+      if (e1 && e2) {
+        for (let d = 0; d < D; d++) {
+          const q = this.buffer.readInt8(off + 4 + d);
+          d0 += q * pVecs[0][d];
+          d1 += q * pVecs[1][d];
+          d2 += q * pVecs[2][d];
+          de1 += q * e1[d];
+          de2 += q * e2[d];
+        }
+        de1 *= sc;
+        de2 *= sc;
+      } else {
+        for (let d = 0; d < D; d++) {
+          const q = this.buffer.readInt8(off + 4 + d);
+          d0 += q * pVecs[0][d];
+          d1 += q * pVecs[1][d];
+          d2 += q * pVecs[2][d];
+        }
+      }
+      d0 *= sc;
+      d1 *= sc;
+      d2 *= sc;
+
+      const dist0 = Math.sqrt(Math.max(0, 2 - 2 * d0));
+      const dist1 = Math.sqrt(Math.max(0, 2 - 2 * d1));
+      const dist2 = Math.sqrt(Math.max(0, 2 - 2 * d2));
+      const maxD = Math.max(dist0, dist1, dist2);
+      const meanD = (dist0 + dist1 + dist2) / 3;
+      const relNormSq = 1 + cNormSq - 2 * ((d0 + d1 + d2) / 3);
+      const centD = Math.sqrt(Math.max(0, relNormSq));
+
+      let raw: number;
+      if (metric === "centroidMaxBlend") {
+        raw = 0.5 * centD + 0.5 * maxD;
+      } else if (metric === "centroidDistance") {
+        raw = centD;
+      } else if (metric === "maxPromptDistance") {
+        raw = maxD;
+      } else if (metric === "meanPromptDistance") {
+        raw = meanD;
+      } else {
+        const px = de1 - cDotE1;
+        const py = de2 - cDotE2;
+        const h = Math.sqrt(Math.max(0, relNormSq - px * px - py * py));
+        raw = metric === "perpendicularHeight" ? h : (h + centD) / 2;
+      }
+
+      const n =
+        absWeight * proximity(raw, absM) +
+        (1 - absWeight) * proximity(raw, boardM);
+      if (n <= 0) continue;
+      allCands.push({ wordIdx: wi, word: w, root, raw, n });
+    }
+
+    if (allCands.length < 3) return null;
+    allCands.sort((a, b) => b.n - a.n);
+
+    // Keep best candidate per root family? Actually two different words in the same root
+    // can never appear together, and keeping up to 2 per root lets a wider word from a root compete
+    // while keeping total candidate count super tight!
+    const rootSeen = new Map<string, number>();
+    const pool: Cand[] = [];
+    for (const c of allCands) {
+      const prev = rootSeen.get(c.root) ?? 0;
+      if (prev >= 2) continue;
+      rootSeen.set(c.root, prev + 1);
+      pool.push(c);
+      if (pool.length >= 360) break;
+    }
+
+    const ws = Math.max(0.1, config.squishWeight);
+    const wd = Math.max(0.1, config.dispersionWeight);
+    const totalW = ws + wd;
+    const roundMult = config.roundMultipliers[roundNumber - 1] ?? 1.0;
+
+    const combineScore = (
+      squishNorm: number,
+      dispNorm: number,
+      rawSquish: number,
+      rawDisp: number
+    ): number => {
+      let baseFloat = 0;
+      if (config.combinationMode === "product") {
+        baseFloat = 100 * Math.pow(squishNorm, ws) * Math.pow(dispNorm, wd);
+      } else if (config.combinationMode === "geometric") {
+        const s = Math.max(0.001, squishNorm);
+        const d = Math.max(0.001, dispNorm);
+        baseFloat =
+          100 * Math.pow(s, ws / totalW) * Math.pow(d, wd / totalW);
+        if (squishNorm === 0 || dispNorm === 0) {
+          baseFloat = Math.min(baseFloat, 5);
+        }
+      } else if (config.combinationMode === "weightedSum") {
+        baseFloat = 100 * ((ws * squishNorm + wd * dispNorm) / totalW);
+      } else {
+        const safeSquish = Math.max(0.2, rawSquish);
+        const scaledDisp =
+          config.dispersionMetric === "triangleArea"
+            ? Math.sqrt(Math.max(0, rawDisp)) * 1.45
+            : rawDisp;
+        const ratio =
+          Math.pow(Math.max(0.01, scaledDisp), wd / (totalW / 2)) /
+          Math.pow(safeSquish, ws / (totalW / 2));
+        baseFloat = Math.min(120, ratio * 52);
+      }
+      return baseFloat * roundMult;
+    };
+
+    const dispInfo = DISPERSION_METRIC_INFO[config.dispersionMetric];
+    const evalDispersion = (
+      dab: number,
+      dac: number,
+      dbc: number
+    ): { area: number; rawDisp: number; dispNorm: number } => {
+      const uu = Math.max(0, 2 - 2 * dab);
+      const vv = Math.max(0, 2 - 2 * dac);
+      const uv = 1 - dab - dac + dbc;
+      const area = 0.5 * Math.sqrt(Math.max(0, uu * vv - uv * uv));
+      if (config.dispersionMetric === "triangleArea") {
+        const lin = Math.max(
+          0,
+          Math.min(
+            1,
+            (area - lowAreaAnchor) / Math.max(0.05, highAreaAnchor - lowAreaAnchor)
+          )
+        );
+        return { area, rawDisp: area, dispNorm: Math.pow(lin, 1.25) };
+      }
+      const e0 = Math.sqrt(uu);
+      const e1d = Math.sqrt(vv);
+      const e2d = Math.sqrt(Math.max(0, 2 - 2 * dbc));
+      const rawDisp =
+        config.dispersionMetric === "minPairwiseDistance"
+          ? Math.min(e0, e1d, e2d)
+          : (e0 + e1d + e2d) / 3;
+      const lin = Math.max(
+        0,
+        Math.min(1, (rawDisp - dispInfo.worst) / (dispInfo.best - dispInfo.worst))
+      );
+      return { area, rawDisp, dispNorm: Math.pow(lin, 1.25) };
+    };
+
+    const searchSubset = (limit: number) => {
+      const M = Math.min(limit, pool.length);
+      const vecs = new Float32Array(M * D);
+      for (let i = 0; i < M; i++) {
+        const off = 16 + pool[i].wordIdx * this.recordBytes;
+        const sc = this.buffer.readFloatLE(off) / 127;
+        const base = i * D;
+        for (let d = 0; d < D; d++) {
+          vecs[base + d] = this.buffer.readInt8(off + 4 + d) * sc;
+        }
+      }
+      const dots = new Float32Array(M * M);
+      for (let i = 0; i < M; i++) {
+        dots[i * M + i] = 1;
+        const bi = i * D;
+        for (let j = i + 1; j < M; j++) {
+          const bj = j * D;
+          let s = 0;
+          for (let d = 0; d < D; d++) s += vecs[bi + d] * vecs[bj + d];
+          dots[i * M + j] = s;
+          dots[j * M + i] = s;
+        }
+      }
+
+      const canPruneBySquish = config.combinationMode === "product";
+      let bestScore = -1;
+      let best: OptimalRoundPlay | null = null;
+
+      for (let i = 0; i < M - 2; i++) {
+        const ci = pool[i];
+        if (canPruneBySquish) {
+          const maxSq = Math.cbrt(ci.n * pool[i + 1].n * pool[i + 2].n);
+          if (100 * Math.pow(maxSq, ws) * roundMult <= bestScore) break;
+        }
+        for (let j = i + 1; j < M - 1; j++) {
+          const cj = pool[j];
+          if (cj.root === ci.root) continue;
+          const nij = ci.n * cj.n;
+          if (canPruneBySquish) {
+            const maxSq = Math.cbrt(nij * pool[j + 1].n);
+            if (100 * Math.pow(maxSq, ws) * roundMult <= bestScore) break;
+          }
+          const dij = dots[i * M + j];
+          for (let k = j + 1; k < M; k++) {
+            const ck = pool[k];
+            if (ck.root === ci.root || ck.root === cj.root) continue;
+            const sq = Math.cbrt(nij * ck.n);
+            if (canPruneBySquish && 100 * Math.pow(sq, ws) * roundMult <= bestScore) {
+              break;
+            }
+            const { area, rawDisp, dispNorm } = evalDispersion(
+              dij,
+              dots[i * M + k],
+              dots[j * M + k]
+            );
+            const rawSquish = (ci.raw + cj.raw + ck.raw) / 3;
+            const exactScore = combineScore(sq, dispNorm, rawSquish, rawDisp);
+            if (exactScore > bestScore) {
+              bestScore = exactScore;
+              best = {
+                prompts: normPrompts,
+                guesses: [ci.word, cj.word, ck.word],
+                exactScore: Number(exactScore.toFixed(2)),
+                score: Math.round(exactScore),
+                squishScore: Math.round(sq * 100),
+                dispersionScore: Math.round(dispNorm * 100),
+                perPyramidSquish: [
+                  Math.round(ci.n * 100),
+                  Math.round(cj.n * 100),
+                  Math.round(ck.n * 100),
+                ],
+                area: Number(area.toFixed(4)),
+                boardBest: Number(boardM.best.toFixed(4)),
+              };
+            }
+          }
+        }
+      }
+      return best;
+    };
+
+    // Fast pass on top 120 to get tight lower bound, then expand to provable exact cutoff
+    let best = searchSubset(120);
+    if (best && config.combinationMode === "product" && pool.length > 120) {
+      const denom = Math.max(1e-6, pool[0].n * pool[1].n);
+      const minSqNeeded = Math.pow(best.exactScore / (100 * roundMult), 1 / ws);
+      const minNNeeded = Math.pow(minSqNeeded, 3) / denom;
+      let cutoff = pool.findIndex((c) => c.n < minNNeeded);
+      if (cutoff === -1) cutoff = pool.length;
+      if (cutoff > 120) {
+        const exact = searchSubset(cutoff);
+        if (exact && exact.exactScore > best.exactScore) best = exact;
+      }
+    }
+
     return best;
   }
 }

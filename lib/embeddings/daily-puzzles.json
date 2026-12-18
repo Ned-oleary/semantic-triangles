@@ -1,0 +1,5117 @@
+{
+  "version": 1,
+  "epochDate": "2026-12-18",
+  "count": 365,
+  "puzzles": [
+    {
+      "id": "daily-001",
+      "dayNumber": 1,
+      "title": "Triad #1",
+      "difficulty": "easy",
+      "prompts": [
+        "ocean",
+        "ship",
+        "whale"
+      ],
+      "optR1": 62.2,
+      "bestMaxD": 1.1349,
+      "bridges": 132
+    },
+    {
+      "id": "daily-002",
+      "dayNumber": 2,
+      "title": "Triad #2",
+      "difficulty": "easy",
+      "prompts": [
+        "castle",
+        "sword",
+        "dragon"
+      ],
+      "optR1": 63.7,
+      "bestMaxD": 1.2278,
+      "bridges": 24
+    },
+    {
+      "id": "daily-003",
+      "dayNumber": 3,
+      "title": "Triad #3",
+      "difficulty": "medium",
+      "prompts": [
+        "volcano",
+        "storm",
+        "mountain"
+      ],
+      "optR1": 66.5,
+      "bestMaxD": 1.2575,
+      "bridges": 11
+    },
+    {
+      "id": "daily-004",
+      "dayNumber": 4,
+      "title": "Triad #4",
+      "difficulty": "medium",
+      "prompts": [
+        "honey",
+        "orchard",
+        "summer"
+      ],
+      "optR1": 66.5,
+      "bestMaxD": 1.2629,
+      "bridges": 5
+    },
+    {
+      "id": "daily-005",
+      "dayNumber": 5,
+      "title": "Triad #5",
+      "difficulty": "hard",
+      "prompts": [
+        "moon",
+        "melody",
+        "owl"
+      ],
+      "optR1": 65.6,
+      "bestMaxD": 1.2964,
+      "bridges": 2
+    },
+    {
+      "id": "daily-006",
+      "dayNumber": 6,
+      "title": "Triad #6",
+      "difficulty": "easy",
+      "prompts": [
+        "defeat",
+        "winner",
+        "finale"
+      ],
+      "optR1": 60.5,
+      "bestMaxD": 1.1409,
+      "bridges": 33
+    },
+    {
+      "id": "daily-007",
+      "dayNumber": 7,
+      "title": "Triad #7",
+      "difficulty": "medium",
+      "prompts": [
+        "island",
+        "pineapple",
+        "paradise"
+      ],
+      "optR1": 61.9,
+      "bestMaxD": 1.2055,
+      "bridges": 19
+    },
+    {
+      "id": "daily-008",
+      "dayNumber": 8,
+      "title": "Triad #8",
+      "difficulty": "medium",
+      "prompts": [
+        "beacon",
+        "monitor",
+        "alarm"
+      ],
+      "optR1": 65.4,
+      "bestMaxD": 1.2001,
+      "bridges": 30
+    },
+    {
+      "id": "daily-009",
+      "dayNumber": 9,
+      "title": "Triad #9",
+      "difficulty": "easy",
+      "prompts": [
+        "overtime",
+        "labor",
+        "employer"
+      ],
+      "optR1": 60.9,
+      "bestMaxD": 1.1615,
+      "bridges": 40
+    },
+    {
+      "id": "daily-010",
+      "dayNumber": 10,
+      "title": "Triad #10",
+      "difficulty": "medium",
+      "prompts": [
+        "bolt",
+        "bumper",
+        "exterior"
+      ],
+      "optR1": 63.7,
+      "bestMaxD": 1.2225,
+      "bridges": 30
+    },
+    {
+      "id": "daily-011",
+      "dayNumber": 11,
+      "title": "Triad #11",
+      "difficulty": "hard",
+      "prompts": [
+        "crew",
+        "studio",
+        "editor"
+      ],
+      "optR1": 65.9,
+      "bestMaxD": 1.2753,
+      "bridges": 3
+    },
+    {
+      "id": "daily-012",
+      "dayNumber": 12,
+      "title": "Triad #12",
+      "difficulty": "hard",
+      "prompts": [
+        "swine",
+        "soup",
+        "turtle"
+      ],
+      "optR1": 63.8,
+      "bestMaxD": 1.2343,
+      "bridges": 11
+    },
+    {
+      "id": "daily-013",
+      "dayNumber": 13,
+      "title": "Triad #13",
+      "difficulty": "easy",
+      "prompts": [
+        "waltz",
+        "orchestra",
+        "boogie"
+      ],
+      "optR1": 61.5,
+      "bestMaxD": 1.1439,
+      "bridges": 128
+    },
+    {
+      "id": "daily-014",
+      "dayNumber": 14,
+      "title": "Triad #14",
+      "difficulty": "medium",
+      "prompts": [
+        "flower",
+        "bride",
+        "cake"
+      ],
+      "optR1": 64.8,
+      "bestMaxD": 1.2144,
+      "bridges": 13
+    },
+    {
+      "id": "daily-015",
+      "dayNumber": 15,
+      "title": "Triad #15",
+      "difficulty": "medium",
+      "prompts": [
+        "lair",
+        "monster",
+        "spider"
+      ],
+      "optR1": 65.9,
+      "bestMaxD": 1.2276,
+      "bridges": 31
+    },
+    {
+      "id": "daily-016",
+      "dayNumber": 16,
+      "title": "Triad #16",
+      "difficulty": "easy",
+      "prompts": [
+        "immigrant",
+        "consulate",
+        "passport"
+      ],
+      "optR1": 59.2,
+      "bestMaxD": 1.1637,
+      "bridges": 19
+    },
+    {
+      "id": "daily-017",
+      "dayNumber": 17,
+      "title": "Triad #17",
+      "difficulty": "medium",
+      "prompts": [
+        "brush",
+        "syringe",
+        "rinse"
+      ],
+      "optR1": 63.7,
+      "bestMaxD": 1.1719,
+      "bridges": 24
+    },
+    {
+      "id": "daily-018",
+      "dayNumber": 18,
+      "title": "Triad #18",
+      "difficulty": "hard",
+      "prompts": [
+        "resident",
+        "resort",
+        "staff"
+      ],
+      "optR1": 62.4,
+      "bestMaxD": 1.2528,
+      "bridges": 9
+    },
+    {
+      "id": "daily-019",
+      "dayNumber": 19,
+      "title": "Triad #19",
+      "difficulty": "hard",
+      "prompts": [
+        "hull",
+        "crab",
+        "armor"
+      ],
+      "optR1": 64.9,
+      "bestMaxD": 1.2811,
+      "bridges": 2
+    },
+    {
+      "id": "daily-020",
+      "dayNumber": 20,
+      "title": "Triad #20",
+      "difficulty": "easy",
+      "prompts": [
+        "knot",
+        "strap",
+        "ribbon"
+      ],
+      "optR1": 61.2,
+      "bestMaxD": 1.0862,
+      "bridges": 132
+    },
+    {
+      "id": "daily-021",
+      "dayNumber": 21,
+      "title": "Triad #21",
+      "difficulty": "medium",
+      "prompts": [
+        "ceremony",
+        "notary",
+        "covenant"
+      ],
+      "optR1": 65.8,
+      "bestMaxD": 1.2493,
+      "bridges": 11
+    },
+    {
+      "id": "daily-022",
+      "dayNumber": 22,
+      "title": "Triad #22",
+      "difficulty": "medium",
+      "prompts": [
+        "elephant",
+        "lotus",
+        "dragon"
+      ],
+      "optR1": 67.4,
+      "bestMaxD": 1.2157,
+      "bridges": 22
+    },
+    {
+      "id": "daily-023",
+      "dayNumber": 23,
+      "title": "Triad #23",
+      "difficulty": "easy",
+      "prompts": [
+        "basin",
+        "flood",
+        "river"
+      ],
+      "optR1": 59.6,
+      "bestMaxD": 1.1072,
+      "bridges": 94
+    },
+    {
+      "id": "daily-024",
+      "dayNumber": 24,
+      "title": "Triad #24",
+      "difficulty": "medium",
+      "prompts": [
+        "cardboard",
+        "canvas",
+        "print"
+      ],
+      "optR1": 66.1,
+      "bestMaxD": 1.1859,
+      "bridges": 40
+    },
+    {
+      "id": "daily-025",
+      "dayNumber": 25,
+      "title": "Triad #25",
+      "difficulty": "hard",
+      "prompts": [
+        "entry",
+        "barrier",
+        "outpost"
+      ],
+      "optR1": 65.9,
+      "bestMaxD": 1.2532,
+      "bridges": 5
+    },
+    {
+      "id": "daily-026",
+      "dayNumber": 26,
+      "title": "Triad #26",
+      "difficulty": "hard",
+      "prompts": [
+        "border",
+        "republic",
+        "mainland"
+      ],
+      "optR1": 59.4,
+      "bestMaxD": 1.244,
+      "bridges": 6
+    },
+    {
+      "id": "daily-027",
+      "dayNumber": 27,
+      "title": "Triad #27",
+      "difficulty": "easy",
+      "prompts": [
+        "wagon",
+        "herd",
+        "horseback"
+      ],
+      "optR1": 60.5,
+      "bestMaxD": 1.1336,
+      "bridges": 67
+    },
+    {
+      "id": "daily-028",
+      "dayNumber": 28,
+      "title": "Triad #28",
+      "difficulty": "medium",
+      "prompts": [
+        "jungle",
+        "predator",
+        "turtle"
+      ],
+      "optR1": 68.1,
+      "bestMaxD": 1.201,
+      "bridges": 25
+    },
+    {
+      "id": "daily-029",
+      "dayNumber": 29,
+      "title": "Triad #29",
+      "difficulty": "medium",
+      "prompts": [
+        "checkpoint",
+        "threshold",
+        "bridge"
+      ],
+      "optR1": 62.2,
+      "bestMaxD": 1.2016,
+      "bridges": 22
+    },
+    {
+      "id": "daily-030",
+      "dayNumber": 30,
+      "title": "Triad #30",
+      "difficulty": "easy",
+      "prompts": [
+        "lair",
+        "tomb",
+        "underworld"
+      ],
+      "optR1": 65.3,
+      "bestMaxD": 1.2147,
+      "bridges": 22
+    },
+    {
+      "id": "daily-031",
+      "dayNumber": 31,
+      "title": "Triad #31",
+      "difficulty": "medium",
+      "prompts": [
+        "lake",
+        "frog",
+        "slime"
+      ],
+      "optR1": 58.3,
+      "bestMaxD": 1.1938,
+      "bridges": 18
+    },
+    {
+      "id": "daily-032",
+      "dayNumber": 32,
+      "title": "Triad #32",
+      "difficulty": "hard",
+      "prompts": [
+        "bank",
+        "wallet",
+        "password"
+      ],
+      "optR1": 63.3,
+      "bestMaxD": 1.2647,
+      "bridges": 7
+    },
+    {
+      "id": "daily-033",
+      "dayNumber": 33,
+      "title": "Triad #33",
+      "difficulty": "hard",
+      "prompts": [
+        "weapon",
+        "cutter",
+        "shaft"
+      ],
+      "optR1": 65.5,
+      "bestMaxD": 1.2335,
+      "bridges": 17
+    },
+    {
+      "id": "daily-034",
+      "dayNumber": 34,
+      "title": "Triad #34",
+      "difficulty": "easy",
+      "prompts": [
+        "hitch",
+        "knot",
+        "rope"
+      ],
+      "optR1": 58.8,
+      "bestMaxD": 1.1575,
+      "bridges": 81
+    },
+    {
+      "id": "daily-035",
+      "dayNumber": 35,
+      "title": "Triad #35",
+      "difficulty": "medium",
+      "prompts": [
+        "pride",
+        "medal",
+        "rank"
+      ],
+      "optR1": 59.1,
+      "bestMaxD": 1.2014,
+      "bridges": 21
+    },
+    {
+      "id": "daily-036",
+      "dayNumber": 36,
+      "title": "Triad #36",
+      "difficulty": "medium",
+      "prompts": [
+        "office",
+        "sheriff",
+        "town"
+      ],
+      "optR1": 58.7,
+      "bestMaxD": 1.2041,
+      "bridges": 15
+    },
+    {
+      "id": "daily-037",
+      "dayNumber": 37,
+      "title": "Triad #37",
+      "difficulty": "easy",
+      "prompts": [
+        "derby",
+        "showdown",
+        "race"
+      ],
+      "optR1": 63,
+      "bestMaxD": 1.1504,
+      "bridges": 54
+    },
+    {
+      "id": "daily-038",
+      "dayNumber": 38,
+      "title": "Triad #38",
+      "difficulty": "medium",
+      "prompts": [
+        "rubble",
+        "fire",
+        "rocket"
+      ],
+      "optR1": 71.7,
+      "bestMaxD": 1.2181,
+      "bridges": 15
+    },
+    {
+      "id": "daily-039",
+      "dayNumber": 39,
+      "title": "Triad #39",
+      "difficulty": "hard",
+      "prompts": [
+        "horoscope",
+        "lottery",
+        "jinx"
+      ],
+      "optR1": 66.5,
+      "bestMaxD": 1.2226,
+      "bridges": 14
+    },
+    {
+      "id": "daily-040",
+      "dayNumber": 40,
+      "title": "Triad #40",
+      "difficulty": "hard",
+      "prompts": [
+        "barrel",
+        "screw",
+        "hole"
+      ],
+      "optR1": 60.7,
+      "bestMaxD": 1.2047,
+      "bridges": 28
+    },
+    {
+      "id": "daily-041",
+      "dayNumber": 41,
+      "title": "Triad #41",
+      "difficulty": "easy",
+      "prompts": [
+        "scenery",
+        "portrait",
+        "wallpaper"
+      ],
+      "optR1": 58.3,
+      "bestMaxD": 1.1857,
+      "bridges": 35
+    },
+    {
+      "id": "daily-042",
+      "dayNumber": 42,
+      "title": "Triad #42",
+      "difficulty": "medium",
+      "prompts": [
+        "mushroom",
+        "lizard",
+        "bunny"
+      ],
+      "optR1": 62.2,
+      "bestMaxD": 1.2347,
+      "bridges": 16
+    },
+    {
+      "id": "daily-043",
+      "dayNumber": 43,
+      "title": "Triad #43",
+      "difficulty": "medium",
+      "prompts": [
+        "heater",
+        "petrol",
+        "charger"
+      ],
+      "optR1": 66.8,
+      "bestMaxD": 1.1878,
+      "bridges": 33
+    },
+    {
+      "id": "daily-044",
+      "dayNumber": 44,
+      "title": "Triad #44",
+      "difficulty": "easy",
+      "prompts": [
+        "syrup",
+        "water",
+        "bottle"
+      ],
+      "optR1": 60.5,
+      "bestMaxD": 1.1337,
+      "bridges": 80
+    },
+    {
+      "id": "daily-045",
+      "dayNumber": 45,
+      "title": "Triad #45",
+      "difficulty": "medium",
+      "prompts": [
+        "skunk",
+        "slime",
+        "hamster"
+      ],
+      "optR1": 65,
+      "bestMaxD": 1.2157,
+      "bridges": 19
+    },
+    {
+      "id": "daily-046",
+      "dayNumber": 46,
+      "title": "Triad #46",
+      "difficulty": "hard",
+      "prompts": [
+        "peacock",
+        "lotus",
+        "jungle"
+      ],
+      "optR1": 62.8,
+      "bestMaxD": 1.2342,
+      "bridges": 10
+    },
+    {
+      "id": "daily-047",
+      "dayNumber": 47,
+      "title": "Triad #47",
+      "difficulty": "hard",
+      "prompts": [
+        "apocalypse",
+        "psycho",
+        "horror"
+      ],
+      "optR1": 67.6,
+      "bestMaxD": 1.2279,
+      "bridges": 16
+    },
+    {
+      "id": "daily-048",
+      "dayNumber": 48,
+      "title": "Triad #48",
+      "difficulty": "easy",
+      "prompts": [
+        "shark",
+        "reef",
+        "boat"
+      ],
+      "optR1": 63.1,
+      "bestMaxD": 1.1098,
+      "bridges": 143
+    },
+    {
+      "id": "daily-049",
+      "dayNumber": 49,
+      "title": "Triad #49",
+      "difficulty": "medium",
+      "prompts": [
+        "fossil",
+        "energy",
+        "aluminum"
+      ],
+      "optR1": 61.4,
+      "bestMaxD": 1.1976,
+      "bridges": 21
+    },
+    {
+      "id": "daily-050",
+      "dayNumber": 50,
+      "title": "Triad #50",
+      "difficulty": "medium",
+      "prompts": [
+        "outpost",
+        "haven",
+        "nest"
+      ],
+      "optR1": 62.4,
+      "bestMaxD": 1.1833,
+      "bridges": 27
+    },
+    {
+      "id": "daily-051",
+      "dayNumber": 51,
+      "title": "Triad #51",
+      "difficulty": "easy",
+      "prompts": [
+        "courthouse",
+        "clerk",
+        "county"
+      ],
+      "optR1": 69.4,
+      "bestMaxD": 1.169,
+      "bridges": 40
+    },
+    {
+      "id": "daily-052",
+      "dayNumber": 52,
+      "title": "Triad #52",
+      "difficulty": "medium",
+      "prompts": [
+        "token",
+        "bearer",
+        "amulet"
+      ],
+      "optR1": 61.9,
+      "bestMaxD": 1.248,
+      "bridges": 16
+    },
+    {
+      "id": "daily-053",
+      "dayNumber": 53,
+      "title": "Triad #53",
+      "difficulty": "hard",
+      "prompts": [
+        "flyer",
+        "suitcase",
+        "carrier"
+      ],
+      "optR1": 67.7,
+      "bestMaxD": 1.2312,
+      "bridges": 15
+    },
+    {
+      "id": "daily-054",
+      "dayNumber": 54,
+      "title": "Triad #54",
+      "difficulty": "hard",
+      "prompts": [
+        "balloon",
+        "methane",
+        "orbit"
+      ],
+      "optR1": 60.9,
+      "bestMaxD": 1.2212,
+      "bridges": 9
+    },
+    {
+      "id": "daily-055",
+      "dayNumber": 55,
+      "title": "Triad #55",
+      "difficulty": "easy",
+      "prompts": [
+        "loser",
+        "finale",
+        "outcome"
+      ],
+      "optR1": 62.9,
+      "bestMaxD": 1.1794,
+      "bridges": 19
+    },
+    {
+      "id": "daily-056",
+      "dayNumber": 56,
+      "title": "Triad #56",
+      "difficulty": "medium",
+      "prompts": [
+        "textbook",
+        "scholar",
+        "library"
+      ],
+      "optR1": 67,
+      "bestMaxD": 1.1978,
+      "bridges": 33
+    },
+    {
+      "id": "daily-057",
+      "dayNumber": 57,
+      "title": "Triad #57",
+      "difficulty": "medium",
+      "prompts": [
+        "broker",
+        "exchange",
+        "import"
+      ],
+      "optR1": 64.2,
+      "bestMaxD": 1.2003,
+      "bridges": 16
+    },
+    {
+      "id": "daily-058",
+      "dayNumber": 58,
+      "title": "Triad #58",
+      "difficulty": "easy",
+      "prompts": [
+        "gardener",
+        "greenhouse",
+        "lawn"
+      ],
+      "optR1": 61.8,
+      "bestMaxD": 1.1223,
+      "bridges": 92
+    },
+    {
+      "id": "daily-059",
+      "dayNumber": 59,
+      "title": "Triad #59",
+      "difficulty": "medium",
+      "prompts": [
+        "underworld",
+        "universe",
+        "goddess"
+      ],
+      "optR1": 65.4,
+      "bestMaxD": 1.2365,
+      "bridges": 12
+    },
+    {
+      "id": "daily-060",
+      "dayNumber": 60,
+      "title": "Triad #60",
+      "difficulty": "hard",
+      "prompts": [
+        "crop",
+        "pear",
+        "garden"
+      ],
+      "optR1": 63.4,
+      "bestMaxD": 1.1967,
+      "bridges": 40
+    },
+    {
+      "id": "daily-061",
+      "dayNumber": 61,
+      "title": "Triad #61",
+      "difficulty": "hard",
+      "prompts": [
+        "ceremony",
+        "applause",
+        "choir"
+      ],
+      "optR1": 69.6,
+      "bestMaxD": 1.2154,
+      "bridges": 16
+    },
+    {
+      "id": "daily-062",
+      "dayNumber": 62,
+      "title": "Triad #62",
+      "difficulty": "easy",
+      "prompts": [
+        "sect",
+        "priest",
+        "shrine"
+      ],
+      "optR1": 59.9,
+      "bestMaxD": 1.1213,
+      "bridges": 108
+    },
+    {
+      "id": "daily-063",
+      "dayNumber": 63,
+      "title": "Triad #63",
+      "difficulty": "medium",
+      "prompts": [
+        "venom",
+        "demon",
+        "shark"
+      ],
+      "optR1": 61.2,
+      "bestMaxD": 1.2401,
+      "bridges": 16
+    },
+    {
+      "id": "daily-064",
+      "dayNumber": 64,
+      "title": "Triad #64",
+      "difficulty": "medium",
+      "prompts": [
+        "playground",
+        "softball",
+        "turf"
+      ],
+      "optR1": 64.5,
+      "bestMaxD": 1.2094,
+      "bridges": 20
+    },
+    {
+      "id": "daily-065",
+      "dayNumber": 65,
+      "title": "Triad #65",
+      "difficulty": "easy",
+      "prompts": [
+        "prosecutor",
+        "jail",
+        "county"
+      ],
+      "optR1": 64.3,
+      "bestMaxD": 1.1963,
+      "bridges": 24
+    },
+    {
+      "id": "daily-066",
+      "dayNumber": 66,
+      "title": "Triad #66",
+      "difficulty": "medium",
+      "prompts": [
+        "syringe",
+        "hole",
+        "poke"
+      ],
+      "optR1": 66.2,
+      "bestMaxD": 1.227,
+      "bridges": 16
+    },
+    {
+      "id": "daily-067",
+      "dayNumber": 67,
+      "title": "Triad #67",
+      "difficulty": "hard",
+      "prompts": [
+        "ashtray",
+        "gunpowder",
+        "spark"
+      ],
+      "optR1": 63.3,
+      "bestMaxD": 1.2287,
+      "bridges": 29
+    },
+    {
+      "id": "daily-068",
+      "dayNumber": 68,
+      "title": "Triad #68",
+      "difficulty": "hard",
+      "prompts": [
+        "pressure",
+        "rhythm",
+        "tide"
+      ],
+      "optR1": 61.7,
+      "bestMaxD": 1.2641,
+      "bridges": 5
+    },
+    {
+      "id": "daily-069",
+      "dayNumber": 69,
+      "title": "Triad #69",
+      "difficulty": "easy",
+      "prompts": [
+        "hamburger",
+        "eater",
+        "restaurant"
+      ],
+      "optR1": 60.1,
+      "bestMaxD": 1.1252,
+      "bridges": 98
+    },
+    {
+      "id": "daily-070",
+      "dayNumber": 70,
+      "title": "Triad #70",
+      "difficulty": "medium",
+      "prompts": [
+        "textbook",
+        "shelf",
+        "librarian"
+      ],
+      "optR1": 59.1,
+      "bestMaxD": 1.1721,
+      "bridges": 22
+    },
+    {
+      "id": "daily-071",
+      "dayNumber": 71,
+      "title": "Triad #71",
+      "difficulty": "medium",
+      "prompts": [
+        "cardboard",
+        "cushion",
+        "coaster"
+      ],
+      "optR1": 68,
+      "bestMaxD": 1.2321,
+      "bridges": 18
+    },
+    {
+      "id": "daily-072",
+      "dayNumber": 72,
+      "title": "Triad #72",
+      "difficulty": "easy",
+      "prompts": [
+        "showdown",
+        "challenger",
+        "rumble"
+      ],
+      "optR1": 63.7,
+      "bestMaxD": 1.1778,
+      "bridges": 33
+    },
+    {
+      "id": "daily-073",
+      "dayNumber": 73,
+      "title": "Triad #73",
+      "difficulty": "medium",
+      "prompts": [
+        "hydrogen",
+        "greenhouse",
+        "energy"
+      ],
+      "optR1": 61.3,
+      "bestMaxD": 1.2088,
+      "bridges": 14
+    },
+    {
+      "id": "daily-074",
+      "dayNumber": 74,
+      "title": "Triad #74",
+      "difficulty": "hard",
+      "prompts": [
+        "picnic",
+        "fountain",
+        "gardener"
+      ],
+      "optR1": 59.5,
+      "bestMaxD": 1.2352,
+      "bridges": 11
+    },
+    {
+      "id": "daily-075",
+      "dayNumber": 75,
+      "title": "Triad #75",
+      "difficulty": "hard",
+      "prompts": [
+        "whiz",
+        "smack",
+        "dynamite"
+      ],
+      "optR1": 59.1,
+      "bestMaxD": 1.2818,
+      "bridges": 2
+    },
+    {
+      "id": "daily-076",
+      "dayNumber": 76,
+      "title": "Triad #76",
+      "difficulty": "easy",
+      "prompts": [
+        "avalanche",
+        "glacier",
+        "blizzard"
+      ],
+      "optR1": 61.7,
+      "bestMaxD": 1.0895,
+      "bridges": 56
+    },
+    {
+      "id": "daily-077",
+      "dayNumber": 77,
+      "title": "Triad #77",
+      "difficulty": "medium",
+      "prompts": [
+        "soda",
+        "shampoo",
+        "oatmeal"
+      ],
+      "optR1": 70.3,
+      "bestMaxD": 1.2255,
+      "bridges": 21
+    },
+    {
+      "id": "daily-078",
+      "dayNumber": 78,
+      "title": "Triad #78",
+      "difficulty": "medium",
+      "prompts": [
+        "poster",
+        "artist",
+        "statue"
+      ],
+      "optR1": 65.8,
+      "bestMaxD": 1.1536,
+      "bridges": 33
+    },
+    {
+      "id": "daily-079",
+      "dayNumber": 79,
+      "title": "Triad #79",
+      "difficulty": "easy",
+      "prompts": [
+        "hatchet",
+        "blade",
+        "cutter"
+      ],
+      "optR1": 58.4,
+      "bestMaxD": 1.0705,
+      "bridges": 95
+    },
+    {
+      "id": "daily-080",
+      "dayNumber": 80,
+      "title": "Triad #80",
+      "difficulty": "medium",
+      "prompts": [
+        "colony",
+        "island",
+        "paradise"
+      ],
+      "optR1": 63.8,
+      "bestMaxD": 1.2309,
+      "bridges": 25
+    },
+    {
+      "id": "daily-081",
+      "dayNumber": 81,
+      "title": "Triad #81",
+      "difficulty": "hard",
+      "prompts": [
+        "tack",
+        "needle",
+        "collar"
+      ],
+      "optR1": 62.1,
+      "bestMaxD": 1.2194,
+      "bridges": 19
+    },
+    {
+      "id": "daily-082",
+      "dayNumber": 82,
+      "title": "Triad #82",
+      "difficulty": "hard",
+      "prompts": [
+        "trailer",
+        "opener",
+        "weekend"
+      ],
+      "optR1": 65.6,
+      "bestMaxD": 1.2888,
+      "bridges": 2
+    },
+    {
+      "id": "daily-083",
+      "dayNumber": 83,
+      "title": "Triad #83",
+      "difficulty": "easy",
+      "prompts": [
+        "smoke",
+        "ashtray",
+        "charcoal"
+      ],
+      "optR1": 66.3,
+      "bestMaxD": 1.1517,
+      "bridges": 61
+    },
+    {
+      "id": "daily-084",
+      "dayNumber": 84,
+      "title": "Triad #84",
+      "difficulty": "medium",
+      "prompts": [
+        "counselor",
+        "agency",
+        "embassy"
+      ],
+      "optR1": 61.2,
+      "bestMaxD": 1.2067,
+      "bridges": 29
+    },
+    {
+      "id": "daily-085",
+      "dayNumber": 85,
+      "title": "Triad #85",
+      "difficulty": "medium",
+      "prompts": [
+        "recorder",
+        "reporter",
+        "yearbook"
+      ],
+      "optR1": 66.9,
+      "bestMaxD": 1.26,
+      "bridges": 6
+    },
+    {
+      "id": "daily-086",
+      "dayNumber": 86,
+      "title": "Triad #86",
+      "difficulty": "easy",
+      "prompts": [
+        "ribbon",
+        "tape",
+        "paper"
+      ],
+      "optR1": 65,
+      "bestMaxD": 1.1676,
+      "bridges": 44
+    },
+    {
+      "id": "daily-087",
+      "dayNumber": 87,
+      "title": "Triad #87",
+      "difficulty": "medium",
+      "prompts": [
+        "runner",
+        "pace",
+        "pedal"
+      ],
+      "optR1": 71.3,
+      "bestMaxD": 1.2127,
+      "bridges": 22
+    },
+    {
+      "id": "daily-088",
+      "dayNumber": 88,
+      "title": "Triad #88",
+      "difficulty": "hard",
+      "prompts": [
+        "portrait",
+        "birthday",
+        "sticker"
+      ],
+      "optR1": 66.8,
+      "bestMaxD": 1.2232,
+      "bridges": 8
+    },
+    {
+      "id": "daily-089",
+      "dayNumber": 89,
+      "title": "Triad #89",
+      "difficulty": "hard",
+      "prompts": [
+        "bedside",
+        "microscope",
+        "glass"
+      ],
+      "optR1": 63.3,
+      "bestMaxD": 1.2846,
+      "bridges": 2
+    },
+    {
+      "id": "daily-090",
+      "dayNumber": 90,
+      "title": "Triad #90",
+      "difficulty": "easy",
+      "prompts": [
+        "unicorn",
+        "rhino",
+        "horn"
+      ],
+      "optR1": 62.3,
+      "bestMaxD": 1.1819,
+      "bridges": 49
+    },
+    {
+      "id": "daily-091",
+      "dayNumber": 91,
+      "title": "Triad #91",
+      "difficulty": "medium",
+      "prompts": [
+        "ketchup",
+        "spoon",
+        "waiter"
+      ],
+      "optR1": 65.4,
+      "bestMaxD": 1.2165,
+      "bridges": 31
+    },
+    {
+      "id": "daily-092",
+      "dayNumber": 92,
+      "title": "Triad #92",
+      "difficulty": "medium",
+      "prompts": [
+        "holly",
+        "earl",
+        "derrick"
+      ],
+      "optR1": 63.4,
+      "bestMaxD": 1.1587,
+      "bridges": 42
+    },
+    {
+      "id": "daily-093",
+      "dayNumber": 93,
+      "title": "Triad #93",
+      "difficulty": "easy",
+      "prompts": [
+        "beach",
+        "swimmer",
+        "shark"
+      ],
+      "optR1": 62.4,
+      "bestMaxD": 1.1533,
+      "bridges": 81
+    },
+    {
+      "id": "daily-094",
+      "dayNumber": 94,
+      "title": "Triad #94",
+      "difficulty": "medium",
+      "prompts": [
+        "player",
+        "music",
+        "cassette"
+      ],
+      "optR1": 64.2,
+      "bestMaxD": 1.2078,
+      "bridges": 25
+    },
+    {
+      "id": "daily-095",
+      "dayNumber": 95,
+      "title": "Triad #95",
+      "difficulty": "hard",
+      "prompts": [
+        "radio",
+        "archive",
+        "source"
+      ],
+      "optR1": 63.6,
+      "bestMaxD": 1.2605,
+      "bridges": 6
+    },
+    {
+      "id": "daily-096",
+      "dayNumber": 96,
+      "title": "Triad #96",
+      "difficulty": "hard",
+      "prompts": [
+        "ploy",
+        "radar",
+        "hideout"
+      ],
+      "optR1": 60.4,
+      "bestMaxD": 1.2322,
+      "bridges": 4
+    },
+    {
+      "id": "daily-097",
+      "dayNumber": 97,
+      "title": "Triad #97",
+      "difficulty": "easy",
+      "prompts": [
+        "classroom",
+        "grade",
+        "semester"
+      ],
+      "optR1": 58.2,
+      "bestMaxD": 1.0965,
+      "bridges": 67
+    },
+    {
+      "id": "daily-098",
+      "dayNumber": 98,
+      "title": "Triad #98",
+      "difficulty": "medium",
+      "prompts": [
+        "reactor",
+        "fossil",
+        "energy"
+      ],
+      "optR1": 61.1,
+      "bestMaxD": 1.1976,
+      "bridges": 20
+    },
+    {
+      "id": "daily-099",
+      "dayNumber": 99,
+      "title": "Triad #99",
+      "difficulty": "medium",
+      "prompts": [
+        "signal",
+        "doorbell",
+        "mute"
+      ],
+      "optR1": 65.2,
+      "bestMaxD": 1.1939,
+      "bridges": 43
+    },
+    {
+      "id": "daily-100",
+      "dayNumber": 100,
+      "title": "Triad #100",
+      "difficulty": "easy",
+      "prompts": [
+        "mail",
+        "dispatcher",
+        "transport"
+      ],
+      "optR1": 68.3,
+      "bestMaxD": 1.1724,
+      "bridges": 32
+    },
+    {
+      "id": "daily-101",
+      "dayNumber": 101,
+      "title": "Triad #101",
+      "difficulty": "medium",
+      "prompts": [
+        "sticker",
+        "sketch",
+        "blank"
+      ],
+      "optR1": 64.5,
+      "bestMaxD": 1.2191,
+      "bridges": 27
+    },
+    {
+      "id": "daily-102",
+      "dayNumber": 102,
+      "title": "Triad #102",
+      "difficulty": "hard",
+      "prompts": [
+        "slob",
+        "eats",
+        "grease"
+      ],
+      "optR1": 64.4,
+      "bestMaxD": 1.251,
+      "bridges": 9
+    },
+    {
+      "id": "daily-103",
+      "dayNumber": 103,
+      "title": "Triad #103",
+      "difficulty": "hard",
+      "prompts": [
+        "doctor",
+        "microscope",
+        "pulse"
+      ],
+      "optR1": 61.5,
+      "bestMaxD": 1.2621,
+      "bridges": 4
+    },
+    {
+      "id": "daily-104",
+      "dayNumber": 104,
+      "title": "Triad #104",
+      "difficulty": "easy",
+      "prompts": [
+        "bout",
+        "opponent",
+        "contest"
+      ],
+      "optR1": 59.4,
+      "bestMaxD": 1.1004,
+      "bridges": 56
+    },
+    {
+      "id": "daily-105",
+      "dayNumber": 105,
+      "title": "Triad #105",
+      "difficulty": "medium",
+      "prompts": [
+        "weasel",
+        "beaver",
+        "hare"
+      ],
+      "optR1": 63.7,
+      "bestMaxD": 1.1729,
+      "bridges": 51
+    },
+    {
+      "id": "daily-106",
+      "dayNumber": 106,
+      "title": "Triad #106",
+      "difficulty": "medium",
+      "prompts": [
+        "puppet",
+        "madman",
+        "monkey"
+      ],
+      "optR1": 71.9,
+      "bestMaxD": 1.2348,
+      "bridges": 13
+    },
+    {
+      "id": "daily-107",
+      "dayNumber": 107,
+      "title": "Triad #107",
+      "difficulty": "easy",
+      "prompts": [
+        "cameraman",
+        "film",
+        "videotape"
+      ],
+      "optR1": 61.2,
+      "bestMaxD": 1.0714,
+      "bridges": 38
+    },
+    {
+      "id": "daily-108",
+      "dayNumber": 108,
+      "title": "Triad #108",
+      "difficulty": "medium",
+      "prompts": [
+        "cosmos",
+        "colony",
+        "metropolis"
+      ],
+      "optR1": 62,
+      "bestMaxD": 1.2537,
+      "bridges": 5
+    },
+    {
+      "id": "daily-109",
+      "dayNumber": 109,
+      "title": "Triad #109",
+      "difficulty": "hard",
+      "prompts": [
+        "vendor",
+        "database",
+        "lotus"
+      ],
+      "optR1": 61.9,
+      "bestMaxD": 1.2847,
+      "bridges": 2
+    },
+    {
+      "id": "daily-110",
+      "dayNumber": 110,
+      "title": "Triad #110",
+      "difficulty": "hard",
+      "prompts": [
+        "timer",
+        "track",
+        "tone"
+      ],
+      "optR1": 66.5,
+      "bestMaxD": 1.255,
+      "bridges": 7
+    },
+    {
+      "id": "daily-111",
+      "dayNumber": 111,
+      "title": "Triad #111",
+      "difficulty": "easy",
+      "prompts": [
+        "bonfire",
+        "lighter",
+        "cigarette"
+      ],
+      "optR1": 69.4,
+      "bestMaxD": 1.1718,
+      "bridges": 57
+    },
+    {
+      "id": "daily-112",
+      "dayNumber": 112,
+      "title": "Triad #112",
+      "difficulty": "medium",
+      "prompts": [
+        "growl",
+        "doggie",
+        "chew"
+      ],
+      "optR1": 63.1,
+      "bestMaxD": 1.2011,
+      "bridges": 21
+    },
+    {
+      "id": "daily-113",
+      "dayNumber": 113,
+      "title": "Triad #113",
+      "difficulty": "medium",
+      "prompts": [
+        "consumer",
+        "company",
+        "franchise"
+      ],
+      "optR1": 67.3,
+      "bestMaxD": 1.1668,
+      "bridges": 46
+    },
+    {
+      "id": "daily-114",
+      "dayNumber": 114,
+      "title": "Triad #114",
+      "difficulty": "easy",
+      "prompts": [
+        "holy",
+        "hallelujah",
+        "miracle"
+      ],
+      "optR1": 64.9,
+      "bestMaxD": 1.1526,
+      "bridges": 42
+    },
+    {
+      "id": "daily-115",
+      "dayNumber": 115,
+      "title": "Triad #115",
+      "difficulty": "medium",
+      "prompts": [
+        "tuck",
+        "smack",
+        "stab"
+      ],
+      "optR1": 62.8,
+      "bestMaxD": 1.227,
+      "bridges": 14
+    },
+    {
+      "id": "daily-116",
+      "dayNumber": 116,
+      "title": "Triad #116",
+      "difficulty": "hard",
+      "prompts": [
+        "giraffe",
+        "fossil",
+        "leather"
+      ],
+      "optR1": 61.5,
+      "bestMaxD": 1.2169,
+      "bridges": 10
+    },
+    {
+      "id": "daily-117",
+      "dayNumber": 117,
+      "title": "Triad #117",
+      "difficulty": "hard",
+      "prompts": [
+        "sheet",
+        "cereal",
+        "wood"
+      ],
+      "optR1": 64.7,
+      "bestMaxD": 1.2434,
+      "bridges": 5
+    },
+    {
+      "id": "daily-118",
+      "dayNumber": 118,
+      "title": "Triad #118",
+      "difficulty": "easy",
+      "prompts": [
+        "holly",
+        "dale",
+        "derrick"
+      ],
+      "optR1": 64.7,
+      "bestMaxD": 1.1373,
+      "bridges": 67
+    },
+    {
+      "id": "daily-119",
+      "dayNumber": 119,
+      "title": "Triad #119",
+      "difficulty": "medium",
+      "prompts": [
+        "edge",
+        "gateway",
+        "threshold"
+      ],
+      "optR1": 63.1,
+      "bestMaxD": 1.2238,
+      "bridges": 14
+    },
+    {
+      "id": "daily-120",
+      "dayNumber": 120,
+      "title": "Triad #120",
+      "difficulty": "medium",
+      "prompts": [
+        "foreigner",
+        "consulate",
+        "homeland"
+      ],
+      "optR1": 62.5,
+      "bestMaxD": 1.1924,
+      "bridges": 19
+    },
+    {
+      "id": "daily-121",
+      "dayNumber": 121,
+      "title": "Triad #121",
+      "difficulty": "easy",
+      "prompts": [
+        "hose",
+        "leak",
+        "water"
+      ],
+      "optR1": 66.6,
+      "bestMaxD": 1.1113,
+      "bridges": 96
+    },
+    {
+      "id": "daily-122",
+      "dayNumber": 122,
+      "title": "Triad #122",
+      "difficulty": "medium",
+      "prompts": [
+        "committee",
+        "bulletin",
+        "examiner"
+      ],
+      "optR1": 63.7,
+      "bestMaxD": 1.227,
+      "bridges": 18
+    },
+    {
+      "id": "daily-123",
+      "dayNumber": 123,
+      "title": "Triad #123",
+      "difficulty": "hard",
+      "prompts": [
+        "surrender",
+        "permit",
+        "mandatory"
+      ],
+      "optR1": 61.9,
+      "bestMaxD": 1.2238,
+      "bridges": 13
+    },
+    {
+      "id": "daily-124",
+      "dayNumber": 124,
+      "title": "Triad #124",
+      "difficulty": "hard",
+      "prompts": [
+        "painter",
+        "salon",
+        "cinema"
+      ],
+      "optR1": 62.3,
+      "bestMaxD": 1.2618,
+      "bridges": 6
+    },
+    {
+      "id": "daily-125",
+      "dayNumber": 125,
+      "title": "Triad #125",
+      "difficulty": "easy",
+      "prompts": [
+        "marina",
+        "fish",
+        "diver"
+      ],
+      "optR1": 60.1,
+      "bestMaxD": 1.125,
+      "bridges": 112
+    },
+    {
+      "id": "daily-126",
+      "dayNumber": 126,
+      "title": "Triad #126",
+      "difficulty": "medium",
+      "prompts": [
+        "predator",
+        "alligator",
+        "tortoise"
+      ],
+      "optR1": 62.8,
+      "bestMaxD": 1.1712,
+      "bridges": 87
+    },
+    {
+      "id": "daily-127",
+      "dayNumber": 127,
+      "title": "Triad #127",
+      "difficulty": "medium",
+      "prompts": [
+        "spice",
+        "rice",
+        "blueberry"
+      ],
+      "optR1": 64.3,
+      "bestMaxD": 1.1789,
+      "bridges": 150
+    },
+    {
+      "id": "daily-128",
+      "dayNumber": 128,
+      "title": "Triad #128",
+      "difficulty": "easy",
+      "prompts": [
+        "reed",
+        "finch",
+        "weaver"
+      ],
+      "optR1": 60.5,
+      "bestMaxD": 1.1269,
+      "bridges": 101
+    },
+    {
+      "id": "daily-129",
+      "dayNumber": 129,
+      "title": "Triad #129",
+      "difficulty": "medium",
+      "prompts": [
+        "drum",
+        "bash",
+        "boogie"
+      ],
+      "optR1": 67.2,
+      "bestMaxD": 1.2053,
+      "bridges": 23
+    },
+    {
+      "id": "daily-130",
+      "dayNumber": 130,
+      "title": "Triad #130",
+      "difficulty": "hard",
+      "prompts": [
+        "alien",
+        "virus",
+        "species"
+      ],
+      "optR1": 60.4,
+      "bestMaxD": 1.2429,
+      "bridges": 7
+    },
+    {
+      "id": "daily-131",
+      "dayNumber": 131,
+      "title": "Triad #131",
+      "difficulty": "hard",
+      "prompts": [
+        "reward",
+        "cashier",
+        "ticket"
+      ],
+      "optR1": 63.5,
+      "bestMaxD": 1.2221,
+      "bridges": 19
+    },
+    {
+      "id": "daily-132",
+      "dayNumber": 132,
+      "title": "Triad #132",
+      "difficulty": "easy",
+      "prompts": [
+        "deposit",
+        "credit",
+        "payday"
+      ],
+      "optR1": 63.1,
+      "bestMaxD": 1.0912,
+      "bridges": 78
+    },
+    {
+      "id": "daily-133",
+      "dayNumber": 133,
+      "title": "Triad #133",
+      "difficulty": "medium",
+      "prompts": [
+        "fern",
+        "belle",
+        "jade"
+      ],
+      "optR1": 65,
+      "bestMaxD": 1.2061,
+      "bridges": 26
+    },
+    {
+      "id": "daily-134",
+      "dayNumber": 134,
+      "title": "Triad #134",
+      "difficulty": "medium",
+      "prompts": [
+        "downtown",
+        "disco",
+        "palace"
+      ],
+      "optR1": 63.3,
+      "bestMaxD": 1.2153,
+      "bridges": 20
+    },
+    {
+      "id": "daily-135",
+      "dayNumber": 135,
+      "title": "Triad #135",
+      "difficulty": "easy",
+      "prompts": [
+        "frequency",
+        "signal",
+        "wave"
+      ],
+      "optR1": 58.1,
+      "bestMaxD": 1.1453,
+      "bridges": 34
+    },
+    {
+      "id": "daily-136",
+      "dayNumber": 136,
+      "title": "Triad #136",
+      "difficulty": "medium",
+      "prompts": [
+        "mountain",
+        "country",
+        "jungle"
+      ],
+      "optR1": 59.4,
+      "bestMaxD": 1.2219,
+      "bridges": 13
+    },
+    {
+      "id": "daily-137",
+      "dayNumber": 137,
+      "title": "Triad #137",
+      "difficulty": "hard",
+      "prompts": [
+        "race",
+        "loop",
+        "pedal"
+      ],
+      "optR1": 62.8,
+      "bestMaxD": 1.2657,
+      "bridges": 6
+    },
+    {
+      "id": "daily-138",
+      "dayNumber": 138,
+      "title": "Triad #138",
+      "difficulty": "hard",
+      "prompts": [
+        "snow",
+        "whale",
+        "mink"
+      ],
+      "optR1": 62.3,
+      "bestMaxD": 1.2184,
+      "bridges": 9
+    },
+    {
+      "id": "daily-139",
+      "dayNumber": 139,
+      "title": "Triad #139",
+      "difficulty": "easy",
+      "prompts": [
+        "pollen",
+        "nectar",
+        "moth"
+      ],
+      "optR1": 60.7,
+      "bestMaxD": 1.1749,
+      "bridges": 30
+    },
+    {
+      "id": "daily-140",
+      "dayNumber": 140,
+      "title": "Triad #140",
+      "difficulty": "medium",
+      "prompts": [
+        "douche",
+        "rinse",
+        "foam"
+      ],
+      "optR1": 68.2,
+      "bestMaxD": 1.2003,
+      "bridges": 47
+    },
+    {
+      "id": "daily-141",
+      "dayNumber": 141,
+      "title": "Triad #141",
+      "difficulty": "medium",
+      "prompts": [
+        "knob",
+        "twist",
+        "bolt"
+      ],
+      "optR1": 61.6,
+      "bestMaxD": 1.1786,
+      "bridges": 57
+    },
+    {
+      "id": "daily-142",
+      "dayNumber": 142,
+      "title": "Triad #142",
+      "difficulty": "easy",
+      "prompts": [
+        "sherry",
+        "bobby",
+        "heather"
+      ],
+      "optR1": 60,
+      "bestMaxD": 1.1066,
+      "bridges": 60
+    },
+    {
+      "id": "daily-143",
+      "dayNumber": 143,
+      "title": "Triad #143",
+      "difficulty": "medium",
+      "prompts": [
+        "constructor",
+        "digger",
+        "machinery"
+      ],
+      "optR1": 65.2,
+      "bestMaxD": 1.2163,
+      "bridges": 23
+    },
+    {
+      "id": "daily-144",
+      "dayNumber": 144,
+      "title": "Triad #144",
+      "difficulty": "hard",
+      "prompts": [
+        "wounded",
+        "homeless",
+        "wheelchair"
+      ],
+      "optR1": 60.7,
+      "bestMaxD": 1.2376,
+      "bridges": 3
+    },
+    {
+      "id": "daily-145",
+      "dayNumber": 145,
+      "title": "Triad #145",
+      "difficulty": "hard",
+      "prompts": [
+        "farce",
+        "dummy",
+        "dolly"
+      ],
+      "optR1": 58.5,
+      "bestMaxD": 1.255,
+      "bridges": 4
+    },
+    {
+      "id": "daily-146",
+      "dayNumber": 146,
+      "title": "Triad #146",
+      "difficulty": "easy",
+      "prompts": [
+        "bong",
+        "booze",
+        "marijuana"
+      ],
+      "optR1": 64.6,
+      "bestMaxD": 1.1752,
+      "bridges": 36
+    },
+    {
+      "id": "daily-147",
+      "dayNumber": 147,
+      "title": "Triad #147",
+      "difficulty": "medium",
+      "prompts": [
+        "capitalist",
+        "propaganda",
+        "regime"
+      ],
+      "optR1": 59.6,
+      "bestMaxD": 1.189,
+      "bridges": 17
+    },
+    {
+      "id": "daily-148",
+      "dayNumber": 148,
+      "title": "Triad #148",
+      "difficulty": "medium",
+      "prompts": [
+        "daisy",
+        "cotton",
+        "strawberry"
+      ],
+      "optR1": 65.4,
+      "bestMaxD": 1.2176,
+      "bridges": 20
+    },
+    {
+      "id": "daily-149",
+      "dayNumber": 149,
+      "title": "Triad #149",
+      "difficulty": "easy",
+      "prompts": [
+        "paper",
+        "printer",
+        "pencil"
+      ],
+      "optR1": 67,
+      "bestMaxD": 1.1298,
+      "bridges": 78
+    },
+    {
+      "id": "daily-150",
+      "dayNumber": 150,
+      "title": "Triad #150",
+      "difficulty": "medium",
+      "prompts": [
+        "squirt",
+        "lemonade",
+        "pond"
+      ],
+      "optR1": 60.5,
+      "bestMaxD": 1.1965,
+      "bridges": 18
+    },
+    {
+      "id": "daily-151",
+      "dayNumber": 151,
+      "title": "Triad #151",
+      "difficulty": "hard",
+      "prompts": [
+        "brook",
+        "jasper",
+        "blossom"
+      ],
+      "optR1": 63.1,
+      "bestMaxD": 1.2353,
+      "bridges": 21
+    },
+    {
+      "id": "daily-152",
+      "dayNumber": 152,
+      "title": "Triad #152",
+      "difficulty": "hard",
+      "prompts": [
+        "flush",
+        "blade",
+        "drawer"
+      ],
+      "optR1": 63,
+      "bestMaxD": 1.2526,
+      "bridges": 4
+    },
+    {
+      "id": "daily-153",
+      "dayNumber": 153,
+      "title": "Triad #153",
+      "difficulty": "easy",
+      "prompts": [
+        "vanilla",
+        "syrup",
+        "nectar"
+      ],
+      "optR1": 60.3,
+      "bestMaxD": 1.1095,
+      "bridges": 163
+    },
+    {
+      "id": "daily-154",
+      "dayNumber": 154,
+      "title": "Triad #154",
+      "difficulty": "medium",
+      "prompts": [
+        "foam",
+        "swab",
+        "drip"
+      ],
+      "optR1": 65.1,
+      "bestMaxD": 1.2202,
+      "bridges": 23
+    },
+    {
+      "id": "daily-155",
+      "dayNumber": 155,
+      "title": "Triad #155",
+      "difficulty": "medium",
+      "prompts": [
+        "snail",
+        "bunny",
+        "mushroom"
+      ],
+      "optR1": 60.8,
+      "bestMaxD": 1.215,
+      "bridges": 18
+    },
+    {
+      "id": "daily-156",
+      "dayNumber": 156,
+      "title": "Triad #156",
+      "difficulty": "easy",
+      "prompts": [
+        "wheat",
+        "farmer",
+        "livestock"
+      ],
+      "optR1": 62.9,
+      "bestMaxD": 1.0888,
+      "bridges": 90
+    },
+    {
+      "id": "daily-157",
+      "dayNumber": 157,
+      "title": "Triad #157",
+      "difficulty": "medium",
+      "prompts": [
+        "carol",
+        "heath",
+        "earl"
+      ],
+      "optR1": 66.8,
+      "bestMaxD": 1.2161,
+      "bridges": 24
+    },
+    {
+      "id": "daily-158",
+      "dayNumber": 158,
+      "title": "Triad #158",
+      "difficulty": "hard",
+      "prompts": [
+        "bully",
+        "gang",
+        "rumble"
+      ],
+      "optR1": 59.6,
+      "bestMaxD": 1.285,
+      "bridges": 2
+    },
+    {
+      "id": "daily-159",
+      "dayNumber": 159,
+      "title": "Triad #159",
+      "difficulty": "hard",
+      "prompts": [
+        "fury",
+        "spear",
+        "slayer"
+      ],
+      "optR1": 66.9,
+      "bestMaxD": 1.2154,
+      "bridges": 7
+    },
+    {
+      "id": "daily-160",
+      "dayNumber": 160,
+      "title": "Triad #160",
+      "difficulty": "easy",
+      "prompts": [
+        "seminar",
+        "luncheon",
+        "recital"
+      ],
+      "optR1": 60.1,
+      "bestMaxD": 1.1405,
+      "bridges": 64
+    },
+    {
+      "id": "daily-161",
+      "dayNumber": 161,
+      "title": "Triad #161",
+      "difficulty": "medium",
+      "prompts": [
+        "champion",
+        "finale",
+        "contest"
+      ],
+      "optR1": 58.3,
+      "bestMaxD": 1.1346,
+      "bridges": 43
+    },
+    {
+      "id": "daily-162",
+      "dayNumber": 162,
+      "title": "Triad #162",
+      "difficulty": "medium",
+      "prompts": [
+        "honey",
+        "mama",
+        "aloha"
+      ],
+      "optR1": 65.7,
+      "bestMaxD": 1.2164,
+      "bridges": 17
+    },
+    {
+      "id": "daily-163",
+      "dayNumber": 163,
+      "title": "Triad #163",
+      "difficulty": "easy",
+      "prompts": [
+        "rope",
+        "chain",
+        "ribbon"
+      ],
+      "optR1": 58.3,
+      "bestMaxD": 1.1543,
+      "bridges": 74
+    },
+    {
+      "id": "daily-164",
+      "dayNumber": 164,
+      "title": "Triad #164",
+      "difficulty": "medium",
+      "prompts": [
+        "manager",
+        "company",
+        "office"
+      ],
+      "optR1": 69.6,
+      "bestMaxD": 1.2089,
+      "bridges": 28
+    },
+    {
+      "id": "daily-165",
+      "dayNumber": 165,
+      "title": "Triad #165",
+      "difficulty": "hard",
+      "prompts": [
+        "vineyard",
+        "willow",
+        "hamlet"
+      ],
+      "optR1": 61.5,
+      "bestMaxD": 1.2195,
+      "bridges": 21
+    },
+    {
+      "id": "daily-166",
+      "dayNumber": 166,
+      "title": "Triad #166",
+      "difficulty": "hard",
+      "prompts": [
+        "server",
+        "machine",
+        "copy"
+      ],
+      "optR1": 61.8,
+      "bestMaxD": 1.2695,
+      "bridges": 3
+    },
+    {
+      "id": "daily-167",
+      "dayNumber": 167,
+      "title": "Triad #167",
+      "difficulty": "easy",
+      "prompts": [
+        "sally",
+        "patsy",
+        "holly"
+      ],
+      "optR1": 60.4,
+      "bestMaxD": 1.1289,
+      "bridges": 61
+    },
+    {
+      "id": "daily-168",
+      "dayNumber": 168,
+      "title": "Triad #168",
+      "difficulty": "medium",
+      "prompts": [
+        "flush",
+        "douche",
+        "spray"
+      ],
+      "optR1": 60.9,
+      "bestMaxD": 1.1901,
+      "bridges": 49
+    },
+    {
+      "id": "daily-169",
+      "dayNumber": 169,
+      "title": "Triad #169",
+      "difficulty": "medium",
+      "prompts": [
+        "driveway",
+        "cemetery",
+        "glen"
+      ],
+      "optR1": 64.8,
+      "bestMaxD": 1.2122,
+      "bridges": 48
+    },
+    {
+      "id": "daily-170",
+      "dayNumber": 170,
+      "title": "Triad #170",
+      "difficulty": "easy",
+      "prompts": [
+        "ginger",
+        "tart",
+        "pickle"
+      ],
+      "optR1": 69.9,
+      "bestMaxD": 1.111,
+      "bridges": 229
+    },
+    {
+      "id": "daily-171",
+      "dayNumber": 171,
+      "title": "Triad #171",
+      "difficulty": "medium",
+      "prompts": [
+        "ranch",
+        "lake",
+        "moose"
+      ],
+      "optR1": 64.5,
+      "bestMaxD": 1.1881,
+      "bridges": 30
+    },
+    {
+      "id": "daily-172",
+      "dayNumber": 172,
+      "title": "Triad #172",
+      "difficulty": "hard",
+      "prompts": [
+        "fighter",
+        "spear",
+        "clan"
+      ],
+      "optR1": 59.1,
+      "bestMaxD": 1.2621,
+      "bridges": 9
+    },
+    {
+      "id": "daily-173",
+      "dayNumber": 173,
+      "title": "Triad #173",
+      "difficulty": "hard",
+      "prompts": [
+        "narrative",
+        "horror",
+        "climax"
+      ],
+      "optR1": 61.6,
+      "bestMaxD": 1.203,
+      "bridges": 15
+    },
+    {
+      "id": "daily-174",
+      "dayNumber": 174,
+      "title": "Triad #174",
+      "difficulty": "easy",
+      "prompts": [
+        "smoke",
+        "bong",
+        "booze"
+      ],
+      "optR1": 63.8,
+      "bestMaxD": 1.1872,
+      "bridges": 32
+    },
+    {
+      "id": "daily-175",
+      "dayNumber": 175,
+      "title": "Triad #175",
+      "difficulty": "medium",
+      "prompts": [
+        "slime",
+        "squid",
+        "snail"
+      ],
+      "optR1": 66.1,
+      "bestMaxD": 1.2023,
+      "bridges": 43
+    },
+    {
+      "id": "daily-176",
+      "dayNumber": 176,
+      "title": "Triad #176",
+      "difficulty": "medium",
+      "prompts": [
+        "password",
+        "scanner",
+        "screen"
+      ],
+      "optR1": 61.5,
+      "bestMaxD": 1.251,
+      "bridges": 8
+    },
+    {
+      "id": "daily-177",
+      "dayNumber": 177,
+      "title": "Triad #177",
+      "difficulty": "easy",
+      "prompts": [
+        "stab",
+        "whack",
+        "poke"
+      ],
+      "optR1": 65.7,
+      "bestMaxD": 1.1598,
+      "bridges": 62
+    },
+    {
+      "id": "daily-178",
+      "dayNumber": 178,
+      "title": "Triad #178",
+      "difficulty": "medium",
+      "prompts": [
+        "lottery",
+        "horoscope",
+        "fortune"
+      ],
+      "optR1": 64.7,
+      "bestMaxD": 1.2191,
+      "bridges": 15
+    },
+    {
+      "id": "daily-179",
+      "dayNumber": 179,
+      "title": "Triad #179",
+      "difficulty": "hard",
+      "prompts": [
+        "apocalypse",
+        "planet",
+        "universal"
+      ],
+      "optR1": 62.5,
+      "bestMaxD": 1.2623,
+      "bridges": 3
+    },
+    {
+      "id": "daily-180",
+      "dayNumber": 180,
+      "title": "Triad #180",
+      "difficulty": "hard",
+      "prompts": [
+        "sunlight",
+        "dioxide",
+        "comet"
+      ],
+      "optR1": 67.5,
+      "bestMaxD": 1.2393,
+      "bridges": 12
+    },
+    {
+      "id": "daily-181",
+      "dayNumber": 181,
+      "title": "Triad #181",
+      "difficulty": "easy",
+      "prompts": [
+        "server",
+        "website",
+        "network"
+      ],
+      "optR1": 65.6,
+      "bestMaxD": 1.2003,
+      "bridges": 25
+    },
+    {
+      "id": "daily-182",
+      "dayNumber": 182,
+      "title": "Triad #182",
+      "difficulty": "medium",
+      "prompts": [
+        "sally",
+        "hazel",
+        "sweetheart"
+      ],
+      "optR1": 65,
+      "bestMaxD": 1.2163,
+      "bridges": 16
+    },
+    {
+      "id": "daily-183",
+      "dayNumber": 183,
+      "title": "Triad #183",
+      "difficulty": "medium",
+      "prompts": [
+        "public",
+        "courtyard",
+        "campus"
+      ],
+      "optR1": 65.2,
+      "bestMaxD": 1.2198,
+      "bridges": 11
+    },
+    {
+      "id": "daily-184",
+      "dayNumber": 184,
+      "title": "Triad #184",
+      "difficulty": "easy",
+      "prompts": [
+        "crab",
+        "whale",
+        "pier"
+      ],
+      "optR1": 61.1,
+      "bestMaxD": 1.1213,
+      "bridges": 127
+    },
+    {
+      "id": "daily-185",
+      "dayNumber": 185,
+      "title": "Triad #185",
+      "difficulty": "medium",
+      "prompts": [
+        "scene",
+        "gallery",
+        "cabaret"
+      ],
+      "optR1": 65.2,
+      "bestMaxD": 1.2137,
+      "bridges": 17
+    },
+    {
+      "id": "daily-186",
+      "dayNumber": 186,
+      "title": "Triad #186",
+      "difficulty": "hard",
+      "prompts": [
+        "artwork",
+        "tower",
+        "marble"
+      ],
+      "optR1": 60.7,
+      "bestMaxD": 1.2416,
+      "bridges": 8
+    },
+    {
+      "id": "daily-187",
+      "dayNumber": 187,
+      "title": "Triad #187",
+      "difficulty": "hard",
+      "prompts": [
+        "iris",
+        "chip",
+        "beacon"
+      ],
+      "optR1": 65.4,
+      "bestMaxD": 1.2701,
+      "bridges": 3
+    },
+    {
+      "id": "daily-188",
+      "dayNumber": 188,
+      "title": "Triad #188",
+      "difficulty": "easy",
+      "prompts": [
+        "episode",
+        "saga",
+        "series"
+      ],
+      "optR1": 65.4,
+      "bestMaxD": 1.1978,
+      "bridges": 46
+    },
+    {
+      "id": "daily-189",
+      "dayNumber": 189,
+      "title": "Triad #189",
+      "difficulty": "medium",
+      "prompts": [
+        "battery",
+        "apple",
+        "computer"
+      ],
+      "optR1": 60.9,
+      "bestMaxD": 1.2268,
+      "bridges": 18
+    },
+    {
+      "id": "daily-190",
+      "dayNumber": 190,
+      "title": "Triad #190",
+      "difficulty": "medium",
+      "prompts": [
+        "donkey",
+        "monkey",
+        "fucker"
+      ],
+      "optR1": 67.3,
+      "bestMaxD": 1.2348,
+      "bridges": 17
+    },
+    {
+      "id": "daily-191",
+      "dayNumber": 191,
+      "title": "Triad #191",
+      "difficulty": "easy",
+      "prompts": [
+        "receiver",
+        "audio",
+        "listener"
+      ],
+      "optR1": 61.2,
+      "bestMaxD": 1.1326,
+      "bridges": 58
+    },
+    {
+      "id": "daily-192",
+      "dayNumber": 192,
+      "title": "Triad #192",
+      "difficulty": "medium",
+      "prompts": [
+        "generator",
+        "flow",
+        "input"
+      ],
+      "optR1": 68.4,
+      "bestMaxD": 1.2481,
+      "bridges": 13
+    },
+    {
+      "id": "daily-193",
+      "dayNumber": 193,
+      "title": "Triad #193",
+      "difficulty": "hard",
+      "prompts": [
+        "crest",
+        "grove",
+        "lily"
+      ],
+      "optR1": 65.2,
+      "bestMaxD": 1.2173,
+      "bridges": 24
+    },
+    {
+      "id": "daily-194",
+      "dayNumber": 194,
+      "title": "Triad #194",
+      "difficulty": "hard",
+      "prompts": [
+        "intruder",
+        "network",
+        "worm"
+      ],
+      "optR1": 62.9,
+      "bestMaxD": 1.2691,
+      "bridges": 4
+    },
+    {
+      "id": "daily-195",
+      "dayNumber": 195,
+      "title": "Triad #195",
+      "difficulty": "easy",
+      "prompts": [
+        "catalog",
+        "bookstore",
+        "seller"
+      ],
+      "optR1": 67.4,
+      "bestMaxD": 1.1171,
+      "bridges": 51
+    },
+    {
+      "id": "daily-196",
+      "dayNumber": 196,
+      "title": "Triad #196",
+      "difficulty": "medium",
+      "prompts": [
+        "partridge",
+        "flock",
+        "bullock"
+      ],
+      "optR1": 64.8,
+      "bestMaxD": 1.2213,
+      "bridges": 23
+    },
+    {
+      "id": "daily-197",
+      "dayNumber": 197,
+      "title": "Triad #197",
+      "difficulty": "medium",
+      "prompts": [
+        "slap",
+        "piss",
+        "squirt"
+      ],
+      "optR1": 68.6,
+      "bestMaxD": 1.2167,
+      "bridges": 12
+    },
+    {
+      "id": "daily-198",
+      "dayNumber": 198,
+      "title": "Triad #198",
+      "difficulty": "easy",
+      "prompts": [
+        "calendar",
+        "annual",
+        "weekly"
+      ],
+      "optR1": 64.6,
+      "bestMaxD": 1.1427,
+      "bridges": 38
+    },
+    {
+      "id": "daily-199",
+      "dayNumber": 199,
+      "title": "Triad #199",
+      "difficulty": "medium",
+      "prompts": [
+        "titan",
+        "genesis",
+        "alpha"
+      ],
+      "optR1": 61.6,
+      "bestMaxD": 1.2189,
+      "bridges": 16
+    },
+    {
+      "id": "daily-200",
+      "dayNumber": 200,
+      "title": "Triad #200",
+      "difficulty": "hard",
+      "prompts": [
+        "grenade",
+        "claw",
+        "archer"
+      ],
+      "optR1": 59.8,
+      "bestMaxD": 1.2221,
+      "bridges": 12
+    },
+    {
+      "id": "daily-201",
+      "dayNumber": 201,
+      "title": "Triad #201",
+      "difficulty": "hard",
+      "prompts": [
+        "marble",
+        "gallery",
+        "memorial"
+      ],
+      "optR1": 60.6,
+      "bestMaxD": 1.1942,
+      "bridges": 13
+    },
+    {
+      "id": "daily-202",
+      "dayNumber": 202,
+      "title": "Triad #202",
+      "difficulty": "easy",
+      "prompts": [
+        "factory",
+        "producer",
+        "company"
+      ],
+      "optR1": 64.8,
+      "bestMaxD": 1.1338,
+      "bridges": 41
+    },
+    {
+      "id": "daily-203",
+      "dayNumber": 203,
+      "title": "Triad #203",
+      "difficulty": "medium",
+      "prompts": [
+        "hatchet",
+        "stone",
+        "steel"
+      ],
+      "optR1": 68,
+      "bestMaxD": 1.24,
+      "bridges": 15
+    },
+    {
+      "id": "daily-204",
+      "dayNumber": 204,
+      "title": "Triad #204",
+      "difficulty": "medium",
+      "prompts": [
+        "buff",
+        "rinse",
+        "smear"
+      ],
+      "optR1": 63.7,
+      "bestMaxD": 1.2165,
+      "bridges": 25
+    },
+    {
+      "id": "daily-205",
+      "dayNumber": 205,
+      "title": "Triad #205",
+      "difficulty": "easy",
+      "prompts": [
+        "spectrum",
+        "antenna",
+        "signal"
+      ],
+      "optR1": 60.6,
+      "bestMaxD": 1.1643,
+      "bridges": 61
+    },
+    {
+      "id": "daily-206",
+      "dayNumber": 206,
+      "title": "Triad #206",
+      "difficulty": "medium",
+      "prompts": [
+        "musician",
+        "star",
+        "icon"
+      ],
+      "optR1": 61.5,
+      "bestMaxD": 1.248,
+      "bridges": 11
+    },
+    {
+      "id": "daily-207",
+      "dayNumber": 207,
+      "title": "Triad #207",
+      "difficulty": "hard",
+      "prompts": [
+        "doll",
+        "dwarf",
+        "pony"
+      ],
+      "optR1": 73.5,
+      "bestMaxD": 1.2394,
+      "bridges": 19
+    },
+    {
+      "id": "daily-208",
+      "dayNumber": 208,
+      "title": "Triad #208",
+      "difficulty": "hard",
+      "prompts": [
+        "lizard",
+        "canyon",
+        "flora"
+      ],
+      "optR1": 65.6,
+      "bestMaxD": 1.2514,
+      "bridges": 6
+    },
+    {
+      "id": "daily-209",
+      "dayNumber": 209,
+      "title": "Triad #209",
+      "difficulty": "easy",
+      "prompts": [
+        "lily",
+        "glen",
+        "sally"
+      ],
+      "optR1": 64.3,
+      "bestMaxD": 1.1939,
+      "bridges": 44
+    },
+    {
+      "id": "daily-210",
+      "dayNumber": 210,
+      "title": "Triad #210",
+      "difficulty": "medium",
+      "prompts": [
+        "printer",
+        "battery",
+        "hardware"
+      ],
+      "optR1": 65.7,
+      "bestMaxD": 1.2114,
+      "bridges": 22
+    },
+    {
+      "id": "daily-211",
+      "dayNumber": 211,
+      "title": "Triad #211",
+      "difficulty": "medium",
+      "prompts": [
+        "parcel",
+        "clause",
+        "tenant"
+      ],
+      "optR1": 58.5,
+      "bestMaxD": 1.2386,
+      "bridges": 16
+    },
+    {
+      "id": "daily-212",
+      "dayNumber": 212,
+      "title": "Triad #212",
+      "difficulty": "easy",
+      "prompts": [
+        "telephone",
+        "radio",
+        "network"
+      ],
+      "optR1": 63.4,
+      "bestMaxD": 1.1209,
+      "bridges": 46
+    },
+    {
+      "id": "daily-213",
+      "dayNumber": 213,
+      "title": "Triad #213",
+      "difficulty": "medium",
+      "prompts": [
+        "predator",
+        "trout",
+        "insect"
+      ],
+      "optR1": 68.5,
+      "bestMaxD": 1.2254,
+      "bridges": 29
+    },
+    {
+      "id": "daily-214",
+      "dayNumber": 214,
+      "title": "Triad #214",
+      "difficulty": "hard",
+      "prompts": [
+        "clan",
+        "house",
+        "spouse"
+      ],
+      "optR1": 59.6,
+      "bestMaxD": 1.2848,
+      "bridges": 2
+    },
+    {
+      "id": "daily-215",
+      "dayNumber": 215,
+      "title": "Triad #215",
+      "difficulty": "hard",
+      "prompts": [
+        "diet",
+        "aspirin",
+        "saline"
+      ],
+      "optR1": 66,
+      "bestMaxD": 1.2136,
+      "bridges": 18
+    },
+    {
+      "id": "daily-216",
+      "dayNumber": 216,
+      "title": "Triad #216",
+      "difficulty": "easy",
+      "prompts": [
+        "speaker",
+        "audio",
+        "intercom"
+      ],
+      "optR1": 61.3,
+      "bestMaxD": 1.0751,
+      "bridges": 74
+    },
+    {
+      "id": "daily-217",
+      "dayNumber": 217,
+      "title": "Triad #217",
+      "difficulty": "medium",
+      "prompts": [
+        "wave",
+        "generator",
+        "frequency"
+      ],
+      "optR1": 62.6,
+      "bestMaxD": 1.2108,
+      "bridges": 21
+    },
+    {
+      "id": "daily-218",
+      "dayNumber": 218,
+      "title": "Triad #218",
+      "difficulty": "medium",
+      "prompts": [
+        "bunker",
+        "commandant",
+        "colony"
+      ],
+      "optR1": 58.8,
+      "bestMaxD": 1.2287,
+      "bridges": 12
+    },
+    {
+      "id": "daily-219",
+      "dayNumber": 219,
+      "title": "Triad #219",
+      "difficulty": "easy",
+      "prompts": [
+        "secretary",
+        "office",
+        "ministry"
+      ],
+      "optR1": 68.4,
+      "bestMaxD": 1.1099,
+      "bridges": 84
+    },
+    {
+      "id": "daily-220",
+      "dayNumber": 220,
+      "title": "Triad #220",
+      "difficulty": "medium",
+      "prompts": [
+        "mermaid",
+        "penguin",
+        "costume"
+      ],
+      "optR1": 69.3,
+      "bestMaxD": 1.2555,
+      "bridges": 10
+    },
+    {
+      "id": "daily-221",
+      "dayNumber": 221,
+      "title": "Triad #221",
+      "difficulty": "hard",
+      "prompts": [
+        "brand",
+        "shirt",
+        "neon"
+      ],
+      "optR1": 62,
+      "bestMaxD": 1.2554,
+      "bridges": 5
+    },
+    {
+      "id": "daily-222",
+      "dayNumber": 222,
+      "title": "Triad #222",
+      "difficulty": "hard",
+      "prompts": [
+        "loser",
+        "round",
+        "checkmate"
+      ],
+      "optR1": 63.3,
+      "bestMaxD": 1.2383,
+      "bridges": 8
+    },
+    {
+      "id": "daily-223",
+      "dayNumber": 223,
+      "title": "Triad #223",
+      "difficulty": "easy",
+      "prompts": [
+        "classroom",
+        "instructor",
+        "lecture"
+      ],
+      "optR1": 61.9,
+      "bestMaxD": 1.1313,
+      "bridges": 60
+    },
+    {
+      "id": "daily-224",
+      "dayNumber": 224,
+      "title": "Triad #224",
+      "difficulty": "medium",
+      "prompts": [
+        "vinegar",
+        "water",
+        "syringe"
+      ],
+      "optR1": 67.8,
+      "bestMaxD": 1.1691,
+      "bridges": 41
+    },
+    {
+      "id": "daily-225",
+      "dayNumber": 225,
+      "title": "Triad #225",
+      "difficulty": "medium",
+      "prompts": [
+        "airfield",
+        "turf",
+        "terrain"
+      ],
+      "optR1": 65.1,
+      "bestMaxD": 1.1925,
+      "bridges": 28
+    },
+    {
+      "id": "daily-226",
+      "dayNumber": 226,
+      "title": "Triad #226",
+      "difficulty": "easy",
+      "prompts": [
+        "telegram",
+        "messenger",
+        "mailbox"
+      ],
+      "optR1": 60.9,
+      "bestMaxD": 1.0983,
+      "bridges": 48
+    },
+    {
+      "id": "daily-227",
+      "dayNumber": 227,
+      "title": "Triad #227",
+      "difficulty": "medium",
+      "prompts": [
+        "redhead",
+        "lemon",
+        "mustard"
+      ],
+      "optR1": 63.7,
+      "bestMaxD": 1.2138,
+      "bridges": 25
+    },
+    {
+      "id": "daily-228",
+      "dayNumber": 228,
+      "title": "Triad #228",
+      "difficulty": "hard",
+      "prompts": [
+        "seat",
+        "party",
+        "panel"
+      ],
+      "optR1": 67.5,
+      "bestMaxD": 1.233,
+      "bridges": 8
+    },
+    {
+      "id": "daily-229",
+      "dayNumber": 229,
+      "title": "Triad #229",
+      "difficulty": "hard",
+      "prompts": [
+        "rainbow",
+        "lighthouse",
+        "phantom"
+      ],
+      "optR1": 60.7,
+      "bestMaxD": 1.2529,
+      "bridges": 7
+    },
+    {
+      "id": "daily-230",
+      "dayNumber": 230,
+      "title": "Triad #230",
+      "difficulty": "easy",
+      "prompts": [
+        "ward",
+        "council",
+        "district"
+      ],
+      "optR1": 61.4,
+      "bestMaxD": 1.0904,
+      "bridges": 54
+    },
+    {
+      "id": "daily-231",
+      "dayNumber": 231,
+      "title": "Triad #231",
+      "difficulty": "medium",
+      "prompts": [
+        "magnum",
+        "jaguar",
+        "commando"
+      ],
+      "optR1": 60.2,
+      "bestMaxD": 1.2055,
+      "bridges": 13
+    },
+    {
+      "id": "daily-232",
+      "dayNumber": 232,
+      "title": "Triad #232",
+      "difficulty": "medium",
+      "prompts": [
+        "flow",
+        "hose",
+        "pressure"
+      ],
+      "optR1": 59.6,
+      "bestMaxD": 1.1819,
+      "bridges": 31
+    },
+    {
+      "id": "daily-233",
+      "dayNumber": 233,
+      "title": "Triad #233",
+      "difficulty": "easy",
+      "prompts": [
+        "forest",
+        "manor",
+        "brook"
+      ],
+      "optR1": 61.1,
+      "bestMaxD": 1.1382,
+      "bridges": 74
+    },
+    {
+      "id": "daily-234",
+      "dayNumber": 234,
+      "title": "Triad #234",
+      "difficulty": "medium",
+      "prompts": [
+        "grocery",
+        "soup",
+        "cereal"
+      ],
+      "optR1": 62.8,
+      "bestMaxD": 1.1581,
+      "bridges": 76
+    },
+    {
+      "id": "daily-235",
+      "dayNumber": 235,
+      "title": "Triad #235",
+      "difficulty": "hard",
+      "prompts": [
+        "cape",
+        "protector",
+        "veil"
+      ],
+      "optR1": 60.2,
+      "bestMaxD": 1.2256,
+      "bridges": 14
+    },
+    {
+      "id": "daily-236",
+      "dayNumber": 236,
+      "title": "Triad #236",
+      "difficulty": "hard",
+      "prompts": [
+        "caller",
+        "restroom",
+        "staff"
+      ],
+      "optR1": 68.2,
+      "bestMaxD": 1.2579,
+      "bridges": 9
+    },
+    {
+      "id": "daily-237",
+      "dayNumber": 237,
+      "title": "Triad #237",
+      "difficulty": "easy",
+      "prompts": [
+        "showdown",
+        "bout",
+        "defeat"
+      ],
+      "optR1": 65.6,
+      "bestMaxD": 1.1123,
+      "bridges": 56
+    },
+    {
+      "id": "daily-238",
+      "dayNumber": 238,
+      "title": "Triad #238",
+      "difficulty": "medium",
+      "prompts": [
+        "elephant",
+        "circus",
+        "pussycat"
+      ],
+      "optR1": 63.9,
+      "bestMaxD": 1.2283,
+      "bridges": 13
+    },
+    {
+      "id": "daily-239",
+      "dayNumber": 239,
+      "title": "Triad #239",
+      "difficulty": "medium",
+      "prompts": [
+        "sheet",
+        "font",
+        "paste"
+      ],
+      "optR1": 67.3,
+      "bestMaxD": 1.202,
+      "bridges": 30
+    },
+    {
+      "id": "daily-240",
+      "dayNumber": 240,
+      "title": "Triad #240",
+      "difficulty": "easy",
+      "prompts": [
+        "chump",
+        "bullshit",
+        "sham"
+      ],
+      "optR1": 66.9,
+      "bestMaxD": 1.1638,
+      "bridges": 47
+    },
+    {
+      "id": "daily-241",
+      "dayNumber": 241,
+      "title": "Triad #241",
+      "difficulty": "medium",
+      "prompts": [
+        "neon",
+        "marker",
+        "symbol"
+      ],
+      "optR1": 62.1,
+      "bestMaxD": 1.2279,
+      "bridges": 17
+    },
+    {
+      "id": "daily-242",
+      "dayNumber": 242,
+      "title": "Triad #242",
+      "difficulty": "hard",
+      "prompts": [
+        "wildlife",
+        "exterior",
+        "painter"
+      ],
+      "optR1": 63.1,
+      "bestMaxD": 1.2772,
+      "bridges": 3
+    },
+    {
+      "id": "daily-243",
+      "dayNumber": 243,
+      "title": "Triad #243",
+      "difficulty": "hard",
+      "prompts": [
+        "reward",
+        "card",
+        "poster"
+      ],
+      "optR1": 66.2,
+      "bestMaxD": 1.2512,
+      "bridges": 11
+    },
+    {
+      "id": "daily-244",
+      "dayNumber": 244,
+      "title": "Triad #244",
+      "difficulty": "easy",
+      "prompts": [
+        "gutter",
+        "rubbish",
+        "vermin"
+      ],
+      "optR1": 59.2,
+      "bestMaxD": 1.1783,
+      "bridges": 39
+    },
+    {
+      "id": "daily-245",
+      "dayNumber": 245,
+      "title": "Triad #245",
+      "difficulty": "medium",
+      "prompts": [
+        "wonderland",
+        "freak",
+        "surprise"
+      ],
+      "optR1": 63.3,
+      "bestMaxD": 1.2487,
+      "bridges": 11
+    },
+    {
+      "id": "daily-246",
+      "dayNumber": 246,
+      "title": "Triad #246",
+      "difficulty": "medium",
+      "prompts": [
+        "heater",
+        "outdoors",
+        "sunlight"
+      ],
+      "optR1": 70.1,
+      "bestMaxD": 1.2158,
+      "bridges": 29
+    },
+    {
+      "id": "daily-247",
+      "dayNumber": 247,
+      "title": "Triad #247",
+      "difficulty": "easy",
+      "prompts": [
+        "fireplace",
+        "heat",
+        "radiator"
+      ],
+      "optR1": 59.1,
+      "bestMaxD": 1.0403,
+      "bridges": 63
+    },
+    {
+      "id": "daily-248",
+      "dayNumber": 248,
+      "title": "Triad #248",
+      "difficulty": "medium",
+      "prompts": [
+        "juice",
+        "canteen",
+        "cereal"
+      ],
+      "optR1": 63.9,
+      "bestMaxD": 1.1789,
+      "bridges": 30
+    },
+    {
+      "id": "daily-249",
+      "dayNumber": 249,
+      "title": "Triad #249",
+      "difficulty": "hard",
+      "prompts": [
+        "dial",
+        "user",
+        "chat"
+      ],
+      "optR1": 66.3,
+      "bestMaxD": 1.2491,
+      "bridges": 11
+    },
+    {
+      "id": "daily-250",
+      "dayNumber": 250,
+      "title": "Triad #250",
+      "difficulty": "hard",
+      "prompts": [
+        "brochure",
+        "wallpaper",
+        "tape"
+      ],
+      "optR1": 69.8,
+      "bestMaxD": 1.1885,
+      "bridges": 16
+    },
+    {
+      "id": "daily-251",
+      "dayNumber": 251,
+      "title": "Triad #251",
+      "difficulty": "easy",
+      "prompts": [
+        "hive",
+        "insect",
+        "pollen"
+      ],
+      "optR1": 60.1,
+      "bestMaxD": 1.1615,
+      "bridges": 46
+    },
+    {
+      "id": "daily-252",
+      "dayNumber": 252,
+      "title": "Triad #252",
+      "difficulty": "medium",
+      "prompts": [
+        "industry",
+        "engineer",
+        "hardware"
+      ],
+      "optR1": 64.8,
+      "bestMaxD": 1.1996,
+      "bridges": 22
+    },
+    {
+      "id": "daily-253",
+      "dayNumber": 253,
+      "title": "Triad #253",
+      "difficulty": "medium",
+      "prompts": [
+        "snake",
+        "cyanide",
+        "bullet"
+      ],
+      "optR1": 66,
+      "bestMaxD": 1.2545,
+      "bridges": 5
+    },
+    {
+      "id": "daily-254",
+      "dayNumber": 254,
+      "title": "Triad #254",
+      "difficulty": "easy",
+      "prompts": [
+        "bonnet",
+        "rear",
+        "mustang"
+      ],
+      "optR1": 60.9,
+      "bestMaxD": 1.1346,
+      "bridges": 83
+    },
+    {
+      "id": "daily-255",
+      "dayNumber": 255,
+      "title": "Triad #255",
+      "difficulty": "medium",
+      "prompts": [
+        "mutant",
+        "copy",
+        "virus"
+      ],
+      "optR1": 60.5,
+      "bestMaxD": 1.2252,
+      "bridges": 5
+    },
+    {
+      "id": "daily-256",
+      "dayNumber": 256,
+      "title": "Triad #256",
+      "difficulty": "hard",
+      "prompts": [
+        "server",
+        "bakery",
+        "inventory"
+      ],
+      "optR1": 70.7,
+      "bestMaxD": 1.2483,
+      "bridges": 9
+    },
+    {
+      "id": "daily-257",
+      "dayNumber": 257,
+      "title": "Triad #257",
+      "difficulty": "hard",
+      "prompts": [
+        "billy",
+        "berry",
+        "fern"
+      ],
+      "optR1": 66,
+      "bestMaxD": 1.2467,
+      "bridges": 10
+    },
+    {
+      "id": "daily-258",
+      "dayNumber": 258,
+      "title": "Triad #258",
+      "difficulty": "easy",
+      "prompts": [
+        "wildlife",
+        "tiger",
+        "crocodile"
+      ],
+      "optR1": 62.3,
+      "bestMaxD": 1.1522,
+      "bridges": 74
+    },
+    {
+      "id": "daily-259",
+      "dayNumber": 259,
+      "title": "Triad #259",
+      "difficulty": "medium",
+      "prompts": [
+        "earl",
+        "daisy",
+        "glen"
+      ],
+      "optR1": 65.9,
+      "bestMaxD": 1.1913,
+      "bridges": 31
+    },
+    {
+      "id": "daily-260",
+      "dayNumber": 260,
+      "title": "Triad #260",
+      "difficulty": "medium",
+      "prompts": [
+        "radiator",
+        "pipeline",
+        "tank"
+      ],
+      "optR1": 60.6,
+      "bestMaxD": 1.1723,
+      "bridges": 48
+    },
+    {
+      "id": "daily-261",
+      "dayNumber": 261,
+      "title": "Triad #261",
+      "difficulty": "easy",
+      "prompts": [
+        "scissors",
+        "blade",
+        "claw"
+      ],
+      "optR1": 66.2,
+      "bestMaxD": 1.1777,
+      "bridges": 76
+    },
+    {
+      "id": "daily-262",
+      "dayNumber": 262,
+      "title": "Triad #262",
+      "difficulty": "medium",
+      "prompts": [
+        "reed",
+        "bobby",
+        "dale"
+      ],
+      "optR1": 62.3,
+      "bestMaxD": 1.214,
+      "bridges": 28
+    },
+    {
+      "id": "daily-263",
+      "dayNumber": 263,
+      "title": "Triad #263",
+      "difficulty": "hard",
+      "prompts": [
+        "tail",
+        "veal",
+        "heel"
+      ],
+      "optR1": 57.7,
+      "bestMaxD": 1.2406,
+      "bridges": 12
+    },
+    {
+      "id": "daily-264",
+      "dayNumber": 264,
+      "title": "Triad #264",
+      "difficulty": "hard",
+      "prompts": [
+        "entry",
+        "garden",
+        "keeper"
+      ],
+      "optR1": 65.4,
+      "bestMaxD": 1.2864,
+      "bridges": 2
+    },
+    {
+      "id": "daily-265",
+      "dayNumber": 265,
+      "title": "Triad #265",
+      "difficulty": "easy",
+      "prompts": [
+        "fireball",
+        "rocket",
+        "torpedo"
+      ],
+      "optR1": 62.7,
+      "bestMaxD": 1.1109,
+      "bridges": 91
+    },
+    {
+      "id": "daily-266",
+      "dayNumber": 266,
+      "title": "Triad #266",
+      "difficulty": "medium",
+      "prompts": [
+        "beck",
+        "forest",
+        "moss"
+      ],
+      "optR1": 58.6,
+      "bestMaxD": 1.2098,
+      "bridges": 25
+    },
+    {
+      "id": "daily-267",
+      "dayNumber": 267,
+      "title": "Triad #267",
+      "difficulty": "medium",
+      "prompts": [
+        "notary",
+        "oath",
+        "tribunal"
+      ],
+      "optR1": 67.6,
+      "bestMaxD": 1.1928,
+      "bridges": 40
+    },
+    {
+      "id": "daily-268",
+      "dayNumber": 268,
+      "title": "Triad #268",
+      "difficulty": "easy",
+      "prompts": [
+        "governor",
+        "cabinet",
+        "presidency"
+      ],
+      "optR1": 61.8,
+      "bestMaxD": 1.1567,
+      "bridges": 59
+    },
+    {
+      "id": "daily-269",
+      "dayNumber": 269,
+      "title": "Triad #269",
+      "difficulty": "medium",
+      "prompts": [
+        "tempo",
+        "mood",
+        "dialect"
+      ],
+      "optR1": 60.8,
+      "bestMaxD": 1.2442,
+      "bridges": 10
+    },
+    {
+      "id": "daily-270",
+      "dayNumber": 270,
+      "title": "Triad #270",
+      "difficulty": "hard",
+      "prompts": [
+        "brunch",
+        "cinema",
+        "downtown"
+      ],
+      "optR1": 62.2,
+      "bestMaxD": 1.2335,
+      "bridges": 15
+    },
+    {
+      "id": "daily-271",
+      "dayNumber": 271,
+      "title": "Triad #271",
+      "difficulty": "hard",
+      "prompts": [
+        "ambassador",
+        "speech",
+        "campaign"
+      ],
+      "optR1": 67,
+      "bestMaxD": 1.2472,
+      "bridges": 7
+    },
+    {
+      "id": "daily-272",
+      "dayNumber": 272,
+      "title": "Triad #272",
+      "difficulty": "easy",
+      "prompts": [
+        "sticker",
+        "badge",
+        "banner"
+      ],
+      "optR1": 59.7,
+      "bestMaxD": 1.086,
+      "bridges": 56
+    },
+    {
+      "id": "daily-273",
+      "dayNumber": 273,
+      "title": "Triad #273",
+      "difficulty": "medium",
+      "prompts": [
+        "marsh",
+        "grove",
+        "berry"
+      ],
+      "optR1": 70.5,
+      "bestMaxD": 1.1941,
+      "bridges": 49
+    },
+    {
+      "id": "daily-274",
+      "dayNumber": 274,
+      "title": "Triad #274",
+      "difficulty": "medium",
+      "prompts": [
+        "jade",
+        "panda",
+        "palace"
+      ],
+      "optR1": 66.2,
+      "bestMaxD": 1.2596,
+      "bridges": 7
+    },
+    {
+      "id": "daily-275",
+      "dayNumber": 275,
+      "title": "Triad #275",
+      "difficulty": "easy",
+      "prompts": [
+        "cattle",
+        "corn",
+        "milk"
+      ],
+      "optR1": 59.7,
+      "bestMaxD": 1.1528,
+      "bridges": 70
+    },
+    {
+      "id": "daily-276",
+      "dayNumber": 276,
+      "title": "Triad #276",
+      "difficulty": "medium",
+      "prompts": [
+        "souvenir",
+        "visitor",
+        "brochure"
+      ],
+      "optR1": 69.6,
+      "bestMaxD": 1.2365,
+      "bridges": 9
+    },
+    {
+      "id": "daily-277",
+      "dayNumber": 277,
+      "title": "Triad #277",
+      "difficulty": "hard",
+      "prompts": [
+        "vehicle",
+        "emergency",
+        "victim"
+      ],
+      "optR1": 62,
+      "bestMaxD": 1.2485,
+      "bridges": 7
+    },
+    {
+      "id": "daily-278",
+      "dayNumber": 278,
+      "title": "Triad #278",
+      "difficulty": "hard",
+      "prompts": [
+        "scandal",
+        "snoop",
+        "twitter"
+      ],
+      "optR1": 62.5,
+      "bestMaxD": 1.2554,
+      "bridges": 6
+    },
+    {
+      "id": "daily-279",
+      "dayNumber": 279,
+      "title": "Triad #279",
+      "difficulty": "easy",
+      "prompts": [
+        "smoke",
+        "alcohol",
+        "dope"
+      ],
+      "optR1": 63.4,
+      "bestMaxD": 1.134,
+      "bridges": 32
+    },
+    {
+      "id": "daily-280",
+      "dayNumber": 280,
+      "title": "Triad #280",
+      "difficulty": "medium",
+      "prompts": [
+        "magician",
+        "pony",
+        "doll"
+      ],
+      "optR1": 66.9,
+      "bestMaxD": 1.2254,
+      "bridges": 18
+    },
+    {
+      "id": "daily-281",
+      "dayNumber": 281,
+      "title": "Triad #281",
+      "difficulty": "medium",
+      "prompts": [
+        "tower",
+        "outpost",
+        "beacon"
+      ],
+      "optR1": 65.3,
+      "bestMaxD": 1.2196,
+      "bridges": 15
+    },
+    {
+      "id": "daily-282",
+      "dayNumber": 282,
+      "title": "Triad #282",
+      "difficulty": "easy",
+      "prompts": [
+        "scene",
+        "troupe",
+        "drama"
+      ],
+      "optR1": 60.5,
+      "bestMaxD": 1.1725,
+      "bridges": 41
+    },
+    {
+      "id": "daily-283",
+      "dayNumber": 283,
+      "title": "Triad #283",
+      "difficulty": "medium",
+      "prompts": [
+        "trailer",
+        "subtitle",
+        "projector"
+      ],
+      "optR1": 60.4,
+      "bestMaxD": 1.2103,
+      "bridges": 11
+    },
+    {
+      "id": "daily-284",
+      "dayNumber": 284,
+      "title": "Triad #284",
+      "difficulty": "hard",
+      "prompts": [
+        "monk",
+        "mosque",
+        "dynasty"
+      ],
+      "optR1": 62.8,
+      "bestMaxD": 1.2524,
+      "bridges": 5
+    },
+    {
+      "id": "daily-285",
+      "dayNumber": 285,
+      "title": "Triad #285",
+      "difficulty": "hard",
+      "prompts": [
+        "chess",
+        "fighter",
+        "ally"
+      ],
+      "optR1": 63.6,
+      "bestMaxD": 1.269,
+      "bridges": 7
+    },
+    {
+      "id": "daily-286",
+      "dayNumber": 286,
+      "title": "Triad #286",
+      "difficulty": "easy",
+      "prompts": [
+        "comeback",
+        "rally",
+        "recovery"
+      ],
+      "optR1": 63.4,
+      "bestMaxD": 1.213,
+      "bridges": 22
+    },
+    {
+      "id": "daily-287",
+      "dayNumber": 287,
+      "title": "Triad #287",
+      "difficulty": "medium",
+      "prompts": [
+        "quarry",
+        "chapel",
+        "site"
+      ],
+      "optR1": 66.6,
+      "bestMaxD": 1.2086,
+      "bridges": 25
+    },
+    {
+      "id": "daily-288",
+      "dayNumber": 288,
+      "title": "Triad #288",
+      "difficulty": "medium",
+      "prompts": [
+        "sigh",
+        "growl",
+        "anger"
+      ],
+      "optR1": 66.8,
+      "bestMaxD": 1.2083,
+      "bridges": 27
+    },
+    {
+      "id": "daily-289",
+      "dayNumber": 289,
+      "title": "Triad #289",
+      "difficulty": "easy",
+      "prompts": [
+        "coke",
+        "bong",
+        "cigarette"
+      ],
+      "optR1": 63.9,
+      "bestMaxD": 1.1653,
+      "bridges": 55
+    },
+    {
+      "id": "daily-290",
+      "dayNumber": 290,
+      "title": "Triad #290",
+      "difficulty": "medium",
+      "prompts": [
+        "portal",
+        "info",
+        "visitor"
+      ],
+      "optR1": 62.2,
+      "bestMaxD": 1.2137,
+      "bridges": 13
+    },
+    {
+      "id": "daily-291",
+      "dayNumber": 291,
+      "title": "Triad #291",
+      "difficulty": "hard",
+      "prompts": [
+        "lamb",
+        "grocery",
+        "almond"
+      ],
+      "optR1": 69.8,
+      "bestMaxD": 1.2223,
+      "bridges": 25
+    },
+    {
+      "id": "daily-292",
+      "dayNumber": 292,
+      "title": "Triad #292",
+      "difficulty": "hard",
+      "prompts": [
+        "paradise",
+        "fairy",
+        "lullaby"
+      ],
+      "optR1": 67.1,
+      "bestMaxD": 1.2368,
+      "bridges": 8
+    },
+    {
+      "id": "daily-293",
+      "dayNumber": 293,
+      "title": "Triad #293",
+      "difficulty": "easy",
+      "prompts": [
+        "classroom",
+        "seminar",
+        "instructor"
+      ],
+      "optR1": 64.6,
+      "bestMaxD": 1.1124,
+      "bridges": 58
+    },
+    {
+      "id": "daily-294",
+      "dayNumber": 294,
+      "title": "Triad #294",
+      "difficulty": "medium",
+      "prompts": [
+        "bowl",
+        "victory",
+        "medal"
+      ],
+      "optR1": 59.6,
+      "bestMaxD": 1.1949,
+      "bridges": 11
+    },
+    {
+      "id": "daily-295",
+      "dayNumber": 295,
+      "title": "Triad #295",
+      "difficulty": "medium",
+      "prompts": [
+        "empire",
+        "ambassador",
+        "country"
+      ],
+      "optR1": 61.4,
+      "bestMaxD": 1.2194,
+      "bridges": 10
+    },
+    {
+      "id": "daily-296",
+      "dayNumber": 296,
+      "title": "Triad #296",
+      "difficulty": "easy",
+      "prompts": [
+        "misfortune",
+        "accidental",
+        "casualty"
+      ],
+      "optR1": 61.1,
+      "bestMaxD": 1.1537,
+      "bridges": 43
+    },
+    {
+      "id": "daily-297",
+      "dayNumber": 297,
+      "title": "Triad #297",
+      "difficulty": "medium",
+      "prompts": [
+        "beta",
+        "particle",
+        "nova"
+      ],
+      "optR1": 59.4,
+      "bestMaxD": 1.2351,
+      "bridges": 11
+    },
+    {
+      "id": "daily-298",
+      "dayNumber": 298,
+      "title": "Triad #298",
+      "difficulty": "hard",
+      "prompts": [
+        "vent",
+        "screw",
+        "bulb"
+      ],
+      "optR1": 61.2,
+      "bestMaxD": 1.209,
+      "bridges": 29
+    },
+    {
+      "id": "daily-299",
+      "dayNumber": 299,
+      "title": "Triad #299",
+      "difficulty": "hard",
+      "prompts": [
+        "precinct",
+        "airport",
+        "cinema"
+      ],
+      "optR1": 64.5,
+      "bestMaxD": 1.2479,
+      "bridges": 3
+    },
+    {
+      "id": "daily-300",
+      "dayNumber": 300,
+      "title": "Triad #300",
+      "difficulty": "easy",
+      "prompts": [
+        "paste",
+        "ingredient",
+        "syrup"
+      ],
+      "optR1": 59.6,
+      "bestMaxD": 1.1524,
+      "bridges": 196
+    },
+    {
+      "id": "daily-301",
+      "dayNumber": 301,
+      "title": "Triad #301",
+      "difficulty": "medium",
+      "prompts": [
+        "physicist",
+        "helium",
+        "universe"
+      ],
+      "optR1": 58.7,
+      "bestMaxD": 1.185,
+      "bridges": 34
+    },
+    {
+      "id": "daily-302",
+      "dayNumber": 302,
+      "title": "Triad #302",
+      "difficulty": "medium",
+      "prompts": [
+        "crust",
+        "dirt",
+        "terrain"
+      ],
+      "optR1": 63.5,
+      "bestMaxD": 1.19,
+      "bridges": 13
+    },
+    {
+      "id": "daily-303",
+      "dayNumber": 303,
+      "title": "Triad #303",
+      "difficulty": "easy",
+      "prompts": [
+        "flow",
+        "flush",
+        "squirt"
+      ],
+      "optR1": 60.7,
+      "bestMaxD": 1.1701,
+      "bridges": 48
+    },
+    {
+      "id": "daily-304",
+      "dayNumber": 304,
+      "title": "Triad #304",
+      "difficulty": "medium",
+      "prompts": [
+        "caravan",
+        "motel",
+        "visitor"
+      ],
+      "optR1": 67.2,
+      "bestMaxD": 1.2143,
+      "bridges": 21
+    },
+    {
+      "id": "daily-305",
+      "dayNumber": 305,
+      "title": "Triad #305",
+      "difficulty": "hard",
+      "prompts": [
+        "mute",
+        "menu",
+        "timer"
+      ],
+      "optR1": 61.6,
+      "bestMaxD": 1.2233,
+      "bridges": 12
+    },
+    {
+      "id": "daily-306",
+      "dayNumber": 306,
+      "title": "Triad #306",
+      "difficulty": "hard",
+      "prompts": [
+        "party",
+        "punk",
+        "rink"
+      ],
+      "optR1": 63.6,
+      "bestMaxD": 1.2858,
+      "bridges": 2
+    },
+    {
+      "id": "daily-307",
+      "dayNumber": 307,
+      "title": "Triad #307",
+      "difficulty": "easy",
+      "prompts": [
+        "radio",
+        "dispatcher",
+        "intercom"
+      ],
+      "optR1": 65.9,
+      "bestMaxD": 1.1684,
+      "bridges": 39
+    },
+    {
+      "id": "daily-308",
+      "dayNumber": 308,
+      "title": "Triad #308",
+      "difficulty": "medium",
+      "prompts": [
+        "grub",
+        "cockroach",
+        "raccoon"
+      ],
+      "optR1": 62.5,
+      "bestMaxD": 1.2116,
+      "bridges": 21
+    },
+    {
+      "id": "daily-309",
+      "dayNumber": 309,
+      "title": "Triad #309",
+      "difficulty": "medium",
+      "prompts": [
+        "miner",
+        "slag",
+        "machinery"
+      ],
+      "optR1": 61.9,
+      "bestMaxD": 1.2388,
+      "bridges": 16
+    },
+    {
+      "id": "daily-310",
+      "dayNumber": 310,
+      "title": "Triad #310",
+      "difficulty": "easy",
+      "prompts": [
+        "goddess",
+        "cult",
+        "altar"
+      ],
+      "optR1": 58.1,
+      "bestMaxD": 1.1189,
+      "bridges": 46
+    },
+    {
+      "id": "daily-311",
+      "dayNumber": 311,
+      "title": "Triad #311",
+      "difficulty": "medium",
+      "prompts": [
+        "wolf",
+        "dragon",
+        "arrow"
+      ],
+      "optR1": 68.6,
+      "bestMaxD": 1.2474,
+      "bridges": 15
+    },
+    {
+      "id": "daily-312",
+      "dayNumber": 312,
+      "title": "Triad #312",
+      "difficulty": "hard",
+      "prompts": [
+        "interface",
+        "source",
+        "oracle"
+      ],
+      "optR1": 60.7,
+      "bestMaxD": 1.2738,
+      "bridges": 4
+    },
+    {
+      "id": "daily-313",
+      "dayNumber": 313,
+      "title": "Triad #313",
+      "difficulty": "hard",
+      "prompts": [
+        "lumber",
+        "nursery",
+        "household"
+      ],
+      "optR1": 68.6,
+      "bestMaxD": 1.2675,
+      "bridges": 5
+    },
+    {
+      "id": "daily-314",
+      "dayNumber": 314,
+      "title": "Triad #314",
+      "difficulty": "easy",
+      "prompts": [
+        "laurel",
+        "brook",
+        "grove"
+      ],
+      "optR1": 64.9,
+      "bestMaxD": 1.1221,
+      "bridges": 115
+    },
+    {
+      "id": "daily-315",
+      "dayNumber": 315,
+      "title": "Triad #315",
+      "difficulty": "medium",
+      "prompts": [
+        "posse",
+        "hound",
+        "rascal"
+      ],
+      "optR1": 62.2,
+      "bestMaxD": 1.2397,
+      "bridges": 6
+    },
+    {
+      "id": "daily-316",
+      "dayNumber": 316,
+      "title": "Triad #316",
+      "difficulty": "medium",
+      "prompts": [
+        "jewel",
+        "violet",
+        "princess"
+      ],
+      "optR1": 65.6,
+      "bestMaxD": 1.2248,
+      "bridges": 13
+    },
+    {
+      "id": "daily-317",
+      "dayNumber": 317,
+      "title": "Triad #317",
+      "difficulty": "easy",
+      "prompts": [
+        "charger",
+        "phone",
+        "wireless"
+      ],
+      "optR1": 64,
+      "bestMaxD": 1.1216,
+      "bridges": 44
+    },
+    {
+      "id": "daily-318",
+      "dayNumber": 318,
+      "title": "Triad #318",
+      "difficulty": "medium",
+      "prompts": [
+        "queen",
+        "knight",
+        "chess"
+      ],
+      "optR1": 63.4,
+      "bestMaxD": 1.2317,
+      "bridges": 15
+    },
+    {
+      "id": "daily-319",
+      "dayNumber": 319,
+      "title": "Triad #319",
+      "difficulty": "hard",
+      "prompts": [
+        "slope",
+        "lever",
+        "upside"
+      ],
+      "optR1": 65.2,
+      "bestMaxD": 1.2495,
+      "bridges": 13
+    },
+    {
+      "id": "daily-320",
+      "dayNumber": 320,
+      "title": "Triad #320",
+      "difficulty": "hard",
+      "prompts": [
+        "coroner",
+        "fate",
+        "birth"
+      ],
+      "optR1": 63.5,
+      "bestMaxD": 1.2734,
+      "bridges": 5
+    },
+    {
+      "id": "daily-321",
+      "dayNumber": 321,
+      "title": "Triad #321",
+      "difficulty": "easy",
+      "prompts": [
+        "drip",
+        "fountain",
+        "spray"
+      ],
+      "optR1": 63.7,
+      "bestMaxD": 1.1365,
+      "bridges": 59
+    },
+    {
+      "id": "daily-322",
+      "dayNumber": 322,
+      "title": "Triad #322",
+      "difficulty": "medium",
+      "prompts": [
+        "deer",
+        "mink",
+        "bunny"
+      ],
+      "optR1": 66,
+      "bestMaxD": 1.1551,
+      "bridges": 79
+    },
+    {
+      "id": "daily-323",
+      "dayNumber": 323,
+      "title": "Triad #323",
+      "difficulty": "medium",
+      "prompts": [
+        "heaven",
+        "goddess",
+        "destiny"
+      ],
+      "optR1": 66.7,
+      "bestMaxD": 1.2288,
+      "bridges": 17
+    },
+    {
+      "id": "daily-324",
+      "dayNumber": 324,
+      "title": "Triad #324",
+      "difficulty": "easy",
+      "prompts": [
+        "race",
+        "downhill",
+        "rider"
+      ],
+      "optR1": 65.8,
+      "bestMaxD": 1.1411,
+      "bridges": 59
+    },
+    {
+      "id": "daily-325",
+      "dayNumber": 325,
+      "title": "Triad #325",
+      "difficulty": "medium",
+      "prompts": [
+        "tack",
+        "tail",
+        "starboard"
+      ],
+      "optR1": 58.5,
+      "bestMaxD": 1.247,
+      "bridges": 12
+    },
+    {
+      "id": "daily-326",
+      "dayNumber": 326,
+      "title": "Triad #326",
+      "difficulty": "medium",
+      "prompts": [
+        "orchid",
+        "panda",
+        "gong"
+      ],
+      "optR1": 63.6,
+      "bestMaxD": 1.2232,
+      "bridges": 10
+    },
+    {
+      "id": "daily-327",
+      "dayNumber": 327,
+      "title": "Triad #327",
+      "difficulty": "medium",
+      "prompts": [
+        "orchard",
+        "valley",
+        "wine"
+      ],
+      "optR1": 62.5,
+      "bestMaxD": 1.2453,
+      "bridges": 9
+    },
+    {
+      "id": "daily-328",
+      "dayNumber": 328,
+      "title": "Triad #328",
+      "difficulty": "easy",
+      "prompts": [
+        "gate",
+        "border",
+        "threshold"
+      ],
+      "optR1": 70.2,
+      "bestMaxD": 1.202,
+      "bridges": 28
+    },
+    {
+      "id": "daily-329",
+      "dayNumber": 329,
+      "title": "Triad #329",
+      "difficulty": "medium",
+      "prompts": [
+        "twilight",
+        "episode",
+        "movie"
+      ],
+      "optR1": 66.2,
+      "bestMaxD": 1.2267,
+      "bridges": 14
+    },
+    {
+      "id": "daily-330",
+      "dayNumber": 330,
+      "title": "Triad #330",
+      "difficulty": "medium",
+      "prompts": [
+        "hammer",
+        "stab",
+        "claw"
+      ],
+      "optR1": 66.6,
+      "bestMaxD": 1.2018,
+      "bridges": 62
+    },
+    {
+      "id": "daily-331",
+      "dayNumber": 331,
+      "title": "Triad #331",
+      "difficulty": "easy",
+      "prompts": [
+        "author",
+        "manuscript",
+        "bookstore"
+      ],
+      "optR1": 62.4,
+      "bestMaxD": 1.0992,
+      "bridges": 51
+    },
+    {
+      "id": "daily-332",
+      "dayNumber": 332,
+      "title": "Triad #332",
+      "difficulty": "medium",
+      "prompts": [
+        "gardener",
+        "dirt",
+        "broom"
+      ],
+      "optR1": 73,
+      "bestMaxD": 1.2136,
+      "bridges": 16
+    },
+    {
+      "id": "daily-333",
+      "dayNumber": 333,
+      "title": "Triad #333",
+      "difficulty": "medium",
+      "prompts": [
+        "opener",
+        "lineup",
+        "rookie"
+      ],
+      "optR1": 67.8,
+      "bestMaxD": 1.181,
+      "bridges": 22
+    },
+    {
+      "id": "daily-334",
+      "dayNumber": 334,
+      "title": "Triad #334",
+      "difficulty": "medium",
+      "prompts": [
+        "jolly",
+        "carol",
+        "sleigh"
+      ],
+      "optR1": 65.8,
+      "bestMaxD": 1.1982,
+      "bridges": 20
+    },
+    {
+      "id": "daily-335",
+      "dayNumber": 335,
+      "title": "Triad #335",
+      "difficulty": "easy",
+      "prompts": [
+        "turtle",
+        "wildlife",
+        "leopard"
+      ],
+      "optR1": 63.6,
+      "bestMaxD": 1.1826,
+      "bridges": 69
+    },
+    {
+      "id": "daily-336",
+      "dayNumber": 336,
+      "title": "Triad #336",
+      "difficulty": "medium",
+      "prompts": [
+        "doorstep",
+        "ledge",
+        "horizon"
+      ],
+      "optR1": 64.8,
+      "bestMaxD": 1.1723,
+      "bridges": 11
+    },
+    {
+      "id": "daily-337",
+      "dayNumber": 337,
+      "title": "Triad #337",
+      "difficulty": "medium",
+      "prompts": [
+        "shaft",
+        "grave",
+        "spade"
+      ],
+      "optR1": 59.6,
+      "bestMaxD": 1.2059,
+      "bridges": 11
+    },
+    {
+      "id": "daily-338",
+      "dayNumber": 338,
+      "title": "Triad #338",
+      "difficulty": "easy",
+      "prompts": [
+        "cardboard",
+        "sheet",
+        "envelope"
+      ],
+      "optR1": 59.6,
+      "bestMaxD": 1.1453,
+      "bridges": 73
+    },
+    {
+      "id": "daily-339",
+      "dayNumber": 339,
+      "title": "Triad #339",
+      "difficulty": "medium",
+      "prompts": [
+        "twitter",
+        "account",
+        "user"
+      ],
+      "optR1": 60.9,
+      "bestMaxD": 1.2125,
+      "bridges": 13
+    },
+    {
+      "id": "daily-340",
+      "dayNumber": 340,
+      "title": "Triad #340",
+      "difficulty": "medium",
+      "prompts": [
+        "printer",
+        "notebook",
+        "microphone"
+      ],
+      "optR1": 69.4,
+      "bestMaxD": 1.2211,
+      "bridges": 27
+    },
+    {
+      "id": "daily-341",
+      "dayNumber": 341,
+      "title": "Triad #341",
+      "difficulty": "medium",
+      "prompts": [
+        "park",
+        "dyke",
+        "heath"
+      ],
+      "optR1": 62.7,
+      "bestMaxD": 1.2032,
+      "bridges": 28
+    },
+    {
+      "id": "daily-342",
+      "dayNumber": 342,
+      "title": "Triad #342",
+      "difficulty": "easy",
+      "prompts": [
+        "reverend",
+        "cemetery",
+        "ceremony"
+      ],
+      "optR1": 62.7,
+      "bestMaxD": 1.1579,
+      "bridges": 56
+    },
+    {
+      "id": "daily-343",
+      "dayNumber": 343,
+      "title": "Triad #343",
+      "difficulty": "medium",
+      "prompts": [
+        "spook",
+        "trap",
+        "deer"
+      ],
+      "optR1": 67.1,
+      "bestMaxD": 1.2575,
+      "bridges": 8
+    },
+    {
+      "id": "daily-344",
+      "dayNumber": 344,
+      "title": "Triad #344",
+      "difficulty": "medium",
+      "prompts": [
+        "costume",
+        "cartoon",
+        "character"
+      ],
+      "optR1": 62.6,
+      "bestMaxD": 1.2303,
+      "bridges": 19
+    },
+    {
+      "id": "daily-345",
+      "dayNumber": 345,
+      "title": "Triad #345",
+      "difficulty": "easy",
+      "prompts": [
+        "vale",
+        "forest",
+        "meadow"
+      ],
+      "optR1": 64.2,
+      "bestMaxD": 1.1437,
+      "bridges": 102
+    },
+    {
+      "id": "daily-346",
+      "dayNumber": 346,
+      "title": "Triad #346",
+      "difficulty": "medium",
+      "prompts": [
+        "reed",
+        "berry",
+        "dale"
+      ],
+      "optR1": 66.4,
+      "bestMaxD": 1.2061,
+      "bridges": 58
+    },
+    {
+      "id": "daily-347",
+      "dayNumber": 347,
+      "title": "Triad #347",
+      "difficulty": "medium",
+      "prompts": [
+        "tomb",
+        "abyss",
+        "lair"
+      ],
+      "optR1": 62.2,
+      "bestMaxD": 1.1649,
+      "bridges": 34
+    },
+    {
+      "id": "daily-348",
+      "dayNumber": 348,
+      "title": "Triad #348",
+      "difficulty": "medium",
+      "prompts": [
+        "parole",
+        "county",
+        "warden"
+      ],
+      "optR1": 59.2,
+      "bestMaxD": 1.2002,
+      "bridges": 24
+    },
+    {
+      "id": "daily-349",
+      "dayNumber": 349,
+      "title": "Triad #349",
+      "difficulty": "easy",
+      "prompts": [
+        "coyote",
+        "buck",
+        "mink"
+      ],
+      "optR1": 59.9,
+      "bestMaxD": 1.1208,
+      "bridges": 79
+    },
+    {
+      "id": "daily-350",
+      "dayNumber": 350,
+      "title": "Triad #350",
+      "difficulty": "medium",
+      "prompts": [
+        "graveyard",
+        "patio",
+        "turf"
+      ],
+      "optR1": 60.7,
+      "bestMaxD": 1.2203,
+      "bridges": 22
+    },
+    {
+      "id": "daily-351",
+      "dayNumber": 351,
+      "title": "Triad #351",
+      "difficulty": "medium",
+      "prompts": [
+        "scarecrow",
+        "circus",
+        "joker"
+      ],
+      "optR1": 60,
+      "bestMaxD": 1.2082,
+      "bridges": 18
+    },
+    {
+      "id": "daily-352",
+      "dayNumber": 352,
+      "title": "Triad #352",
+      "difficulty": "easy",
+      "prompts": [
+        "summer",
+        "warmer",
+        "sunshine"
+      ],
+      "optR1": 65.8,
+      "bestMaxD": 1.186,
+      "bridges": 45
+    },
+    {
+      "id": "daily-353",
+      "dayNumber": 353,
+      "title": "Triad #353",
+      "difficulty": "medium",
+      "prompts": [
+        "notebook",
+        "paper",
+        "author"
+      ],
+      "optR1": 65.4,
+      "bestMaxD": 1.164,
+      "bridges": 38
+    },
+    {
+      "id": "daily-354",
+      "dayNumber": 354,
+      "title": "Triad #354",
+      "difficulty": "medium",
+      "prompts": [
+        "controller",
+        "sensor",
+        "array"
+      ],
+      "optR1": 59.2,
+      "bestMaxD": 1.1916,
+      "bridges": 50
+    },
+    {
+      "id": "daily-355",
+      "dayNumber": 355,
+      "title": "Triad #355",
+      "difficulty": "medium",
+      "prompts": [
+        "hind",
+        "upper",
+        "flank"
+      ],
+      "optR1": 62.6,
+      "bestMaxD": 1.1778,
+      "bridges": 43
+    },
+    {
+      "id": "daily-356",
+      "dayNumber": 356,
+      "title": "Triad #356",
+      "difficulty": "easy",
+      "prompts": [
+        "cabaret",
+        "boogie",
+        "musician"
+      ],
+      "optR1": 70.6,
+      "bestMaxD": 1.1608,
+      "bridges": 77
+    },
+    {
+      "id": "daily-357",
+      "dayNumber": 357,
+      "title": "Triad #357",
+      "difficulty": "medium",
+      "prompts": [
+        "weasel",
+        "reindeer",
+        "beaver"
+      ],
+      "optR1": 58.9,
+      "bestMaxD": 1.1826,
+      "bridges": 47
+    },
+    {
+      "id": "daily-358",
+      "dayNumber": 358,
+      "title": "Triad #358",
+      "difficulty": "medium",
+      "prompts": [
+        "tail",
+        "brush",
+        "clip"
+      ],
+      "optR1": 65.9,
+      "bestMaxD": 1.2485,
+      "bridges": 29
+    },
+    {
+      "id": "daily-359",
+      "dayNumber": 359,
+      "title": "Triad #359",
+      "difficulty": "easy",
+      "prompts": [
+        "exterior",
+        "driveway",
+        "rear"
+      ],
+      "optR1": 67.4,
+      "bestMaxD": 1.1469,
+      "bridges": 70
+    },
+    {
+      "id": "daily-360",
+      "dayNumber": 360,
+      "title": "Triad #360",
+      "difficulty": "easy",
+      "prompts": [
+        "pussycat",
+        "monkey",
+        "raccoon"
+      ],
+      "optR1": 58.2,
+      "bestMaxD": 1.1704,
+      "bridges": 84
+    },
+    {
+      "id": "daily-361",
+      "dayNumber": 361,
+      "title": "Triad #361",
+      "difficulty": "easy",
+      "prompts": [
+        "convoy",
+        "checkpoint",
+        "driver"
+      ],
+      "optR1": 65.8,
+      "bestMaxD": 1.2156,
+      "bridges": 25
+    },
+    {
+      "id": "daily-362",
+      "dayNumber": 362,
+      "title": "Triad #362",
+      "difficulty": "easy",
+      "prompts": [
+        "chef",
+        "pantry",
+        "salad"
+      ],
+      "optR1": 58.5,
+      "bestMaxD": 1.1404,
+      "bridges": 122
+    },
+    {
+      "id": "daily-363",
+      "dayNumber": 363,
+      "title": "Triad #363",
+      "difficulty": "easy",
+      "prompts": [
+        "catalog",
+        "warehouse",
+        "supplier"
+      ],
+      "optR1": 59.4,
+      "bestMaxD": 1.1704,
+      "bridges": 51
+    },
+    {
+      "id": "daily-364",
+      "dayNumber": 364,
+      "title": "Triad #364",
+      "difficulty": "easy",
+      "prompts": [
+        "notebook",
+        "charger",
+        "gadget"
+      ],
+      "optR1": 62.1,
+      "bestMaxD": 1.1793,
+      "bridges": 36
+    },
+    {
+      "id": "daily-365",
+      "dayNumber": 365,
+      "title": "Triad #365",
+      "difficulty": "easy",
+      "prompts": [
+        "brush",
+        "swab",
+        "spray"
+      ],
+      "optR1": 65.8,
+      "bestMaxD": 1.1364,
+      "bridges": 74
+    }
+  ]
+}

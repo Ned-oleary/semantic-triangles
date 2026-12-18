@@ -13,6 +13,7 @@ import {
 } from "../geometry";
 import { SQUISH_METRIC_INFO } from "../scoring";
 import { BinaryEmbeddingStore } from "./binary-store";
+import dailyPuzzlesJson from "./daily-puzzles.json";
 import {
   CURATED_PUZZLES,
   EMBEDDING_DIMENSIONS,
@@ -25,6 +26,7 @@ import type {
   EmbeddingStoreMetadata,
   LexiconWordInfo,
   PuzzleDefinition,
+  PuzzleDifficulty,
   WordTuple,
   WordValidationIssue,
 } from "./types";
@@ -179,7 +181,7 @@ class StarterEmbeddingStore implements EmbeddingStore {
   }
 }
 
-const STORE_SCHEMA_VERSION = 9;
+const STORE_SCHEMA_VERSION = 11;
 
 // Keep loaded binary stores cached on globalThis across Next.js dev HMR
 const globalForStores = globalThis as unknown as {
@@ -284,34 +286,91 @@ export function getEmbeddingStore(
   return created;
 }
 
-export function getCuratedPuzzles(): PuzzleDefinition[] {
-  return CURATED_PUZZLES;
+interface RawDailyPuzzle {
+  id: string;
+  dayNumber: number;
+  title: string;
+  difficulty: string;
+  prompts: string[];
+  optR1?: number;
+  bestMaxD?: number;
+  bridges?: number;
 }
 
-export function getRandomPuzzle(store: EmbeddingStore): PuzzleDefinition {
-  const candidates = store.getPuzzleCandidateWords();
-  const rules = getWordRules();
-  const chosen: string[] = [];
-  const chosenRoots = new Set<string>();
+const DAILY_PUZZLE_EPOCH_MS = Date.parse(
+  `${dailyPuzzlesJson.epochDate}T00:00:00Z`
+);
 
-  let safety = 0;
-  while (chosen.length < 3 && safety < 400) {
-    safety++;
-    const word = candidates[Math.floor(Math.random() * candidates.length)];
-    if (!word || chosen.includes(word) || store.isBlockedWord(word)) continue;
-    if (!rules.isValidSingularNoun(word)) continue;
-    const root = rules.getRootKey(word);
-    if (chosenRoots.has(root)) continue;
-    chosen.push(word);
-    chosenRoots.add(root);
-  }
-
+const DAILY_PUZZLE_BANK: PuzzleDefinition[] = (
+  dailyPuzzlesJson.puzzles as RawDailyPuzzle[]
+).map((p) => {
+  const diff = (
+    p.difficulty === "easy" || p.difficulty === "hard" ? p.difficulty : "medium"
+  ) as PuzzleDifficulty;
+  const label = diff.charAt(0).toUpperCase() + diff.slice(1);
   return {
-    id: `random-${Date.now()}`,
-    title: "Random Triad",
-    description: "Three freshly sampled English nouns.",
-    prompts: chosen as WordTuple,
+    id: p.id,
+    dayNumber: p.dayNumber,
+    title: p.title,
+    difficulty: diff,
+    description: `Daily Triad #${p.dayNumber} · ${label}`,
+    prompts: p.prompts as WordTuple,
+    optR1: p.optR1,
+    bestMaxD: p.bestMaxD,
+    bridges: p.bridges,
   };
+});
+
+export function getDailyPuzzleBank(store?: EmbeddingStore): PuzzleDefinition[] {
+  if (!store) return DAILY_PUZZLE_BANK;
+  const supported = DAILY_PUZZLE_BANK.filter((p) =>
+    p.prompts.every((w) => store.hasWord(w))
+  );
+  return supported.length > 0 ? supported : CURATED_PUZZLES;
+}
+
+export function getDailyDayNumber(now: Date = new Date()): number {
+  const utcMidnight = Date.UTC(
+    now.getUTCFullYear(),
+    now.getUTCMonth(),
+    now.getUTCDate()
+  );
+  const diffDays = Math.floor((utcMidnight - DAILY_PUZZLE_EPOCH_MS) / 86_400_000);
+  return Math.max(1, diffDays + 1);
+}
+
+export function getDailyPuzzle(
+  store: EmbeddingStore,
+  dayNumber?: number
+): PuzzleDefinition {
+  const bank = getDailyPuzzleBank(store);
+  const targetDay =
+    typeof dayNumber === "number" && Number.isFinite(dayNumber) && dayNumber >= 1
+      ? Math.floor(dayNumber)
+      : getDailyDayNumber();
+  return bank[(targetDay - 1) % bank.length];
+}
+
+export function getCuratedPuzzles(store?: EmbeddingStore): PuzzleDefinition[] {
+  const bank = getDailyPuzzleBank(store);
+  const todayIdx = (getDailyDayNumber() - 1) % bank.length;
+  const windowSize = Math.min(10, bank.length);
+  const result: PuzzleDefinition[] = [];
+  for (let i = 0; i < windowSize; i++) {
+    result.push(bank[(todayIdx + i) % bank.length]);
+  }
+  return result;
+}
+
+export function getRandomPuzzle(
+  store: EmbeddingStore,
+  excludeIds: string[] = []
+): PuzzleDefinition {
+  const bank = getDailyPuzzleBank(store);
+  const excluded = new Set(excludeIds.filter(Boolean));
+  const eligible = bank.filter((p) => !excluded.has(p.id));
+  const pool = eligible.length > 0 ? eligible : bank;
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 export function validateRoundSubmission(

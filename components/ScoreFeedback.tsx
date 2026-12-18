@@ -12,10 +12,15 @@ export function Count({
   value,
   delay = 0,
   from = 0,
+  duration = 520,
+  instant = false,
 }: {
   value: number;
   delay?: number;
   from?: number;
+  duration?: number;
+  /** Show the final number straight away, e.g. when the player skips ahead. */
+  instant?: boolean;
 }) {
   // Mount once per award. Config edits update the final number without
   // restarting the celebration.
@@ -32,17 +37,17 @@ export function Count({
     function tick(now: number) {
       const t = motion.matches
         ? 1
-        : Math.min(1, Math.max(0, (now - start) / 520));
+        : Math.min(1, Math.max(0, (now - start) / duration));
       setFraction(1 - (1 - t) ** 3);
       if (t < 1) frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [delay]);
+  }, [delay, duration]);
   return (
     <>
       <span aria-hidden="true">
-        {Math.round(from + fraction * (value - from))}
+        {Math.round(from + (instant ? 1 : fraction) * (value - from))}
       </span>
       <span className="sr-only">{value}</span>
     </>
@@ -163,6 +168,7 @@ export function ScoreMath({
 
   return (
     <div className="score-math">
+      <p className="score-why">{explainRound(geometry, score, config)}</p>
       <dl>
         <div>
           <dt>Close to the prompts</dt>
@@ -185,8 +191,8 @@ export function ScoreMath({
           </dd>
         </div>
       </dl>
-      <details>
-        <summary>How the scores are worked out</summary>
+      <section>
+        <h3>How the scores are worked out</h3>
         {mode === "ratio" ? (
           <p>
             In this scoring mode, we take how far apart your three words are and
@@ -267,7 +273,7 @@ export function ScoreMath({
             {totalScore} points.
           </p>
         )}
-      </details>
+      </section>
     </div>
   );
 }

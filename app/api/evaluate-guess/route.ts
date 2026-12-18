@@ -4,9 +4,12 @@ import { getEmbeddingStore, parseModelId } from "@/lib/embeddings/store";
 import type { WordTuple, WordValidationIssue } from "@/lib/embeddings/types";
 import { getWordRules } from "@/lib/embeddings/word-rules";
 import { evaluateSinglePyramid } from "@/lib/geometry";
+import { recordGuessEvent } from "@/lib/supabase/submissions-repo";
 
 interface EvaluateGuessBody {
   model?: unknown;
+  puzzleId?: unknown;
+  anonSessionId?: unknown;
   prompts?: unknown;
   guess?: unknown;
   slotIndex?: unknown;
@@ -118,12 +121,26 @@ export async function POST(request: NextRequest) {
     }
   }
 
+  const puzzleId = typeof body.puzzleId === "string" ? body.puzzleId : undefined;
+  const anonSessionId =
+    typeof body.anonSessionId === "string" ? body.anonSessionId : undefined;
+
   if (issue) {
     logGuessEvent({
       model: modelId,
       prompts: normalizedPrompts,
       guess: normalizedGuess,
       slotIndex,
+      valid: false,
+      issue,
+    });
+    recordGuessEvent({
+      modelId,
+      puzzleId,
+      anonSessionId,
+      slotIndex,
+      prompts: normalizedPrompts,
+      guess: normalizedGuess,
       valid: false,
       issue,
     });
@@ -160,6 +177,16 @@ export async function POST(request: NextRequest) {
     valid: true,
     pyramid: result.pyramid,
     baseTriangle: result.baseTriangle,
+  });
+  recordGuessEvent({
+    modelId,
+    puzzleId,
+    anonSessionId,
+    slotIndex,
+    prompts: normalizedPrompts,
+    guess: normalizedGuess,
+    valid: true,
+    pyramid: result.pyramid,
   });
 
   return NextResponse.json({

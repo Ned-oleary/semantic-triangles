@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { logRoundEvent } from "@/lib/diagnostics/logger";
+import { loadPrecomputedSolution } from "@/lib/supabase/puzzles-repo";
 import {
   getEmbeddingStore,
   parseModelId,
@@ -15,6 +16,9 @@ import {
 
 interface EvaluateRequestBody {
   model?: unknown;
+  puzzleId?: unknown;
+  seedPrompts?: unknown;
+  includeOptimal?: boolean;
   roundNumber?: number;
   prompts?: unknown;
   guesses?: unknown;
@@ -151,6 +155,28 @@ export async function POST(request: NextRequest) {
     score,
   });
 
+  const bestFromYourBoard = body.includeOptimal
+    ? store.solveOptimalRound?.(
+        validation.normalizedPrompts,
+        priorUsedWords,
+        mergedConfig,
+        roundNumber
+      ) ?? null
+    : undefined;
+
+  const bestGameLine =
+    roundNumber === 3 && body.includeOptimal
+      ? await loadPrecomputedSolution({
+          puzzleId:
+            typeof body.puzzleId === "string" ? body.puzzleId : undefined,
+          prompts: isStringTriple(body.seedPrompts)
+            ? body.seedPrompts
+            : undefined,
+          modelId,
+          config: mergedConfig,
+        })
+      : undefined;
+
   return NextResponse.json({
     valid: true,
     roundNumber,
@@ -158,5 +184,7 @@ export async function POST(request: NextRequest) {
     guesses: validation.normalizedGuesses,
     geometry,
     score,
+    ...(bestFromYourBoard !== undefined ? { bestFromYourBoard } : {}),
+    ...(bestGameLine !== undefined ? { bestGameLine } : {}),
   });
 }

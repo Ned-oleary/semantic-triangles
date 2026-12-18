@@ -78,7 +78,7 @@ class WordRulesIndex {
   }
 }
 
-const RULES_VERSION = 1;
+const RULES_VERSION = 2;
 
 const globalForRules = globalThis as unknown as {
   __semanticTrianglesWordRules?: WordRulesIndex;

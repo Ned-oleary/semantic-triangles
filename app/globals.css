@@ -2,8 +2,9 @@
 
 /*
   Atlas: dark ink on white, one cobalt accent, hairline rules.
-  Cobalt draws the board and the next action. The seven tier colors only ever
-  appear as something the player earned (a pyramid, a corner, a verdict).
+  Cobalt draws the board, the typing cursor and the way to the rules. Everything
+  you press is ink and white. The seven tier colors only ever appear as
+  something the player earned (a pyramid, a corner, a score).
 */
 :root {
   --ink: #141824;
@@ -11,6 +12,8 @@
   --quiet: #646b78;
   --faint: #8d94a1;
   --rule: #d8dce4;
+  --hair: #e4e7ed;
+  --rose: #e11d48;
   --ease: cubic-bezier(0.22, 0.75, 0.24, 1);
 }
 
@@ -24,91 +27,185 @@ body {
 button:enabled {
   cursor: pointer;
 }
-.atlas button {
-  transition: color 160ms ease;
-}
-.atlas button:focus-visible {
+.atlas :is(a, button):focus-visible,
+.atlas-dialog button:focus-visible {
   outline: 2px solid var(--blue);
-  outline-offset: 4px;
-}
-.atlas button:enabled:hover {
-  color: var(--blue);
+  outline-offset: 3px;
 }
 
 /* ---------- Frame ---------- */
 
-.atlas-shell {
-  display: flex;
-}
-.atlas-workbench {
-  width: clamp(360px, 33vw, 550px);
-  height: 100dvh;
-  color: white;
-  position: sticky;
-  top: 0;
-}
 .atlas {
-  flex: 1;
-  min-width: 0;
   max-width: 1440px;
   margin: 0 auto;
   container: atlas / inline-size;
-}
-.atlas-header,
-.atlas-board {
   --header-h: clamp(56px, 8svh, 72px);
-  width: 90%;
-  margin: 0 auto;
 }
 
 /* ---------- Header ---------- */
 
-/* Quiet on purpose: a small mark, where you are, and help. */
-.atlas-header {
+/* Quiet on purpose: a small mark, where you are, the other puzzles, and help. */
+.site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  width: 90%;
   height: var(--header-h);
+  margin: 0 auto;
   padding-top: 10px;
 }
-.atlas-tools {
+.site-logo {
+  display: block;
+  border-radius: 4px;
+}
+.site-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 28px;
   color: var(--quiet);
   font-size: 15px;
   font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
 }
-.atlas-total {
+.site-nav a {
+  transition: color 150ms;
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+.site-nav a[aria-current="page"] {
+  font-weight: 600;
+}
+.help-link {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms;
+}
+.help-link:hover {
+  text-decoration-color: currentColor;
+}
+.site-total {
   display: inline-block;
   font-variant-numeric: tabular-nums;
-  animation: rise 350ms var(--ease);
 }
-.atlas-tools button {
-  padding: 8px;
-  margin-right: -8px;
+
+/* ---------- Buttons: one pill, filled for the next step, outlined otherwise ---------- */
+
+.pill-main,
+.pill-other {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: var(--pill-h, 64px);
+  border-radius: 999px;
+  font-size: var(--pill-font, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  transition:
+    transform 80ms ease-out,
+    border-color 150ms;
+}
+.pill-main:active,
+.pill-other:active {
+  transform: scale(0.97);
+}
+.pill-main {
+  gap: 22px;
+  padding: 0 8px 0 calc(var(--pill-h, 64px) / 2 - 2px);
+  background: var(--ink);
+  color: white;
+  box-shadow: 0 12px 24px -12px rgb(20 24 36 / 55%);
+}
+.pill-main.icon-first {
+  gap: 18px;
+  padding: 0 calc(var(--pill-h, 64px) / 2 - 2px) 0 8px;
+}
+.pill-circle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--pill-h, 64px) - 16px);
+  height: calc(var(--pill-h, 64px) - 16px);
   border-radius: 50%;
+  background: white;
+  color: var(--ink);
+}
+.pill-circle svg,
+.word-send svg,
+.row-go svg {
+  transition: transform 150ms var(--ease);
+}
+.arrow-back {
+  transform: scaleX(-1);
+}
+.pill-main:hover .pill-circle svg,
+.word-send:enabled:hover svg {
+  transform: translateX(3px);
+}
+.pill-main:hover .arrow-back {
+  transform: scaleX(-1) translateX(3px);
+}
+.pill-other {
+  padding: 0 calc(var(--pill-h, 64px) / 2 - 2px);
+  border: 1.5px solid var(--rule);
+  background: white;
+  color: var(--ink);
+}
+.pill-other:hover {
+  border-color: #aab1bd;
+}
+/* A label that changes for a moment without changing the button's width. */
+.swap {
+  display: inline-grid;
+  text-align: left;
+}
+.swap > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.swap > [data-on] {
+  visibility: visible;
+}
+
+/* For things that open a dialog and don't move the game on. */
+.quiet-link {
+  color: var(--quiet);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  text-decoration: underline 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color 150ms;
+}
+.quiet-link:hover {
+  color: var(--ink);
 }
 
 /* ---------- Board: one stage, one dock ---------- */
 
 .atlas-board {
-  --action: 52px;
-  --dock-h: 200px;
+  --dock-h: 176px;
   /* The stage gives up width before the dock leaves the screen. */
   --stage-w: min(
     100%,
     max(704px, (100svh - var(--header-h) - var(--dock-h) - 60px) * 1.9737)
   );
+  width: 90%;
   min-height: calc(100svh - var(--header-h));
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 24px 0 36px;
-}
-.atlas-board[data-final] {
-  --dock-h: 270px;
 }
 .stage-track {
   position: relative;
@@ -136,59 +233,30 @@ button:enabled {
   cursor: grabbing;
 }
 
-/* Words written over the triangle once a round is finished. */
-.stage-notes {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  color: var(--quiet);
-  font-size: clamp(13px, 1.3cqw, 16px);
-  font-weight: 500;
-  line-height: 1.45;
-}
-.stage-notes p {
-  position: absolute;
-}
-.stage-notes b {
-  color: var(--ink);
-  font-weight: 600;
-}
-.ring-note {
-  width: 17%;
-  transform: translateY(-50%);
-}
-.pair-note {
-  left: 50%;
-  width: min(34%, 330px);
-  padding: 2px 6px;
-  background: white;
-  text-align: center;
-  transform: translateX(-50%);
-}
-.stage-notes[data-compact] .ring-note,
-.stage-notes[data-compact] .pair-note {
-  left: 50%;
-  width: 84%;
-  text-align: center;
-  transform: translateX(-50%);
-}
-
-/* A fresh pyramid answers for its tier: a ring for a hit, a flinch for a miss. */
-.apex-halo {
-  fill: none;
+/* A fresh pyramid answers for its score. A great guess: the dot on the peak
+   pops and eight short lines shoot out of it. A guess that scores nothing:
+   one small sideways shudder once the pyramid has sagged back. */
+.apex-pop,
+.apex-rays {
   transform-box: fill-box;
   transform-origin: center;
-  animation: halo 0.8s 0.36s var(--ease) both;
 }
-.slot-stage [data-tier="far"],
-.slot-stage [data-tier="way-off"] {
-  animation: recoil 0.42s 0.44s var(--ease);
+.apex-pop {
+  animation: pop 300ms 600ms var(--ease);
+}
+.apex-rays {
+  opacity: 0;
+  animation: rays 400ms 600ms var(--ease);
+}
+.slot-stage [data-zero] {
+  animation: shudder 250ms 960ms ease-in-out;
 }
 
 /* The guess and its verdict ride on the peak. */
 .peak {
   pointer-events: none;
   position: absolute;
+  z-index: 2;
   width: 30%;
   transform: translate(-50%, -100%);
   text-align: center;
@@ -204,20 +272,17 @@ button:enabled {
   text-overflow: ellipsis;
   white-space: nowrap;
   transition: color 0.4s;
-  animation: rise 0.32s var(--ease);
 }
 /* An earlier guess steps back while the next word is being chosen. */
 .peak[data-quiet] .peak-name {
   color: var(--quiet);
 }
-/* Knock the landmark lines out behind the words. */
 .peak-name,
 .match-value {
   width: fit-content;
   max-width: 100%;
   margin-inline: auto;
   padding-inline: 8px;
-  background: white;
 }
 .match-value {
   display: flex;
@@ -229,466 +294,738 @@ button:enabled {
   font-size: clamp(12px, 1.15cqw, 16px);
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
-  animation: rise 0.4s var(--ease);
-}
-.locked-verdict i {
-  flex: none;
-  width: 0.56em;
-  height: 0.56em;
-  border-radius: 50%;
-  background: var(--accent);
 }
 .verdict {
   font-weight: 500;
   color: var(--quiet);
 }
 .match-value strong {
-  position: relative;
-  display: inline-block;
   font-weight: 700;
   color: var(--accent);
 }
+/* The number counts up while the pyramid rises; the verdict follows it in. */
+.peak[data-fresh] .match-value {
+  animation: fade 120ms both;
+}
+.peak[data-fresh] .verdict {
+  animation: fade 160ms 600ms both;
+}
+.peak[data-mood="great"] .peak-name {
+  animation: bounce 300ms 600ms var(--ease);
+}
+.peak[data-mood="poor"] .peak-name {
+  animation: slump 300ms 600ms ease-out;
+}
 
-/* ---------- Dock: entry, locked word, round review ---------- */
+/* ---------- Dock: the word field, then the round review ---------- */
 
 .atlas-guesses,
 .round-review {
-  --row-h: clamp(68px, 8cqw, 80px);
-  --inset: clamp(10px, 2cqw, 25px);
-  /* The entry follows the active slot; keeps room for typing on phones. */
-  --column: min(100%, max(200px, 100% / 3));
   container-type: inline-size;
   min-height: var(--dock-h);
-  padding-top: 10px;
 }
-.round-review {
-  width: var(--stage-w);
+.atlas-guesses {
+  padding-top: 20px;
 }
-.entry-label,
-.entry-help {
+
+/* Centered under the triangle being guessed for. The word and the line under
+   it share one left edge, and the line never runs wider than the field. */
+.word-entry {
+  --field-w: min(420px, 100%);
+  --field-h: 64px;
   position: relative;
-  color: var(--quiet);
-  font-weight: 500;
-  text-align: center;
+  left: clamp(0px, var(--center) - var(--field-w) / 2, 100% - var(--field-w));
+  width: var(--field-w);
+  display: grid;
+  gap: 12px;
+  transition: opacity 240ms var(--ease);
 }
-.entry-label {
-  left: calc((100% - var(--column)) * var(--slot-progress));
-  width: var(--column);
-  font-size: 15px;
-  line-height: 20px;
+.word-entry[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 120ms;
 }
-/* One sentence saying what to aim for. Centered under the entry, but it never
-   leaves the stage when the entry sits at either end. */
-.entry-help {
-  --help-w: min(100%, 520px);
-  left: clamp(
-    0px,
-    (100% - var(--column)) * var(--slot-progress) + (var(--column) - var(--help-w)) / 2,
-    100% - var(--help-w)
-  );
-  width: var(--help-w);
-  margin-top: 12px;
-  font-size: clamp(15px, 1.5cqw, 17px);
-  line-height: 1.5;
-  animation: rise 0.3s var(--ease);
-}
-.entry-help b {
-  color: var(--ink);
-  font-weight: 600;
-}
-.atlas-row {
-  position: relative;
-  left: calc((100% - var(--column)) * var(--slot-progress));
-  width: calc(var(--column) - 2 * var(--inset));
-  margin-inline: var(--inset);
-  height: var(--row-h);
+.word-field {
   display: flex;
   align-items: center;
-  gap: clamp(8px, 1.2cqw, 14px);
-  font-size: clamp(19px, 2.6cqw, 30px);
-  font-weight: 550;
-  letter-spacing: -0.035em;
+  height: var(--field-h);
+  padding: 0 7px 0 28px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: white;
+  box-shadow:
+    0 1px 2px rgb(20 24 36 / 5%),
+    0 12px 28px -14px rgb(20 24 36 / 22%);
+  transition:
+    border-color 160ms,
+    box-shadow 160ms;
 }
-.entry::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--blue);
-  transform-origin: left;
-  animation: extend 0.32s var(--ease);
+.word-field[data-error] {
+  border-color: var(--rose);
+  box-shadow:
+    0 0 0 0.5px var(--rose),
+    0 0 0 4px rgb(225 29 72 / 10%);
 }
-.entry input {
-  min-width: 0;
+.word-field input {
   flex: 1;
-  outline: none;
+  min-width: 0;
+  height: 100%;
   padding: 0;
-  height: 75%;
+  outline: none;
+  background: none;
   color: var(--ink);
   caret-color: var(--blue);
-  letter-spacing: inherit;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
-.entry input::placeholder {
-  color: var(--faint);
+.word-field input::placeholder {
+  color: #a3a9b4;
+  font-weight: 500;
   opacity: 1;
 }
-.entry:has(input:focus-visible)::after {
-  height: 3px;
+.word-entry[data-hidden] input::placeholder {
+  color: transparent;
 }
-.atlas-arrow {
+.word-send {
   flex: none;
   display: grid;
   place-items: center;
-  width: var(--action);
-  height: var(--action);
+  width: calc(var(--field-h) - 16px);
+  height: calc(var(--field-h) - 16px);
   border-radius: 50%;
-  background: var(--blue);
+  background: var(--ink);
   color: white;
   transition:
-    transform 180ms var(--ease),
-    opacity 0.18s;
+    background-color 160ms,
+    transform 80ms ease-out;
 }
-.atlas-arrow svg {
-  width: 56%;
-  transition: transform 0.18s var(--ease);
+.word-send:disabled {
+  background: var(--hair);
 }
-.atlas button:enabled:hover .atlas-arrow svg {
-  transform: translateX(2px);
+.word-send:enabled:active {
+  transform: scale(0.94);
 }
-.atlas button:enabled:active .atlas-arrow {
-  transform: scale(0.93);
-}
-.atlas-submit {
-  border-radius: 50%;
-}
-.atlas-submit:disabled .atlas-arrow {
-  opacity: 0.32;
-}
-.entry[aria-busy="true"] .atlas-arrow svg {
+.word-field[aria-busy="true"] .word-send svg {
   animation: pending 0.55s alternate infinite;
 }
-#word-error {
-  position: absolute;
-  top: 100%;
-  margin-top: 7px;
-  color: #be123c;
+.word-notes {
+  display: grid;
+  min-height: 44px;
+  padding: 0 12px 0 29px;
   font-size: 15px;
-  white-space: nowrap;
   font-weight: 500;
-  letter-spacing: 0;
-  animation: rise 0.18s var(--ease);
-  z-index: 1;
+  line-height: 22px;
 }
-.atlas-row.locked {
-  justify-content: space-between;
-  border-bottom: 1px solid var(--rule);
+.word-notes > p {
+  grid-area: 1 / 1;
+  align-self: start;
 }
-.locked-word {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.word-help {
+  color: var(--quiet);
+  transition: opacity 160ms;
 }
-.locked-verdict {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 16px;
+.word-help[data-off] {
+  opacity: 0;
+}
+.word-help b {
+  color: var(--ink);
   font-weight: 600;
-  letter-spacing: -0.01em;
-  animation: rise 0.3s var(--ease);
+}
+.word-error {
+  color: #be123c;
+  animation: fade 160ms both;
+}
+.word-error b {
+  font-weight: 600;
+}
+.word-error[data-leaving] {
+  animation: drop 200ms ease-in forwards;
 }
 
-/* Round review: the points, the two scores behind them and one sentence on
-   why, then the way on to the next round. */
-.round-columns {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: clamp(24px, 5cqw, 64px);
-  padding-inline: var(--inset);
-}
-.round-result {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 740px;
-  display: grid;
-  gap: 16px;
-}
-.round-summary {
+/* Round review: the points, the two scores behind them, and the way on. */
+.round-review {
+  width: var(--stage-w);
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px clamp(24px, 4cqw, 56px);
+  align-items: center;
+  align-content: flex-start;
+  justify-content: space-between;
+  gap: 28px 40px;
+  padding: 40px clamp(8px, 2cqw, 23px) 0;
+}
+.round-review:focus {
+  outline: none;
+}
+.round-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 48px;
 }
 .round-points {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
   color: var(--quiet);
-  font-size: clamp(15px, 1.5cqw, 18px);
+  font-size: 18px;
   font-weight: 500;
+  line-height: 24px;
   white-space: nowrap;
 }
 .round-points strong {
-  display: inline-block;
-  margin-right: 0.1em;
   color: var(--ink);
-  font-size: clamp(44px, 5.6cqw, 68px);
+  font-size: clamp(52px, 6.4cqw, 72px);
   font-weight: 700;
-  line-height: 0.9;
+  line-height: 1;
   letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
 }
 .two-scores {
   display: grid;
-  gap: 2px;
+  justify-items: start;
+  gap: 10px;
 }
 .score-row {
-  display: grid;
-  grid-template-columns: 12.4em minmax(60px, 110px) auto;
+  display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 28px;
-  font-size: clamp(14px, 1.35cqw, 16px);
+  font-size: 16px;
   font-weight: 500;
+  line-height: 22px;
   text-align: left;
 }
-.score-row[aria-pressed="true"] .score-name {
-  font-weight: 650;
+.score-name {
+  width: 196px;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms;
+}
+.score-row:hover .score-name {
+  text-decoration-color: var(--faint);
+}
+.track {
+  flex: none;
+  display: block;
+  overflow: hidden;
+  width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--hair);
+}
+.track > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  transform-origin: left;
 }
 .score-value {
-  color: var(--quiet);
-  white-space: nowrap;
+  width: 28px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.score-value b {
+
+/* The review comes in one thing at a time: the score under each word, the two
+   bars, the points, and last the button. Once that's over (or skipped) the
+   board is marked settled and everything simply sits where it belongs. */
+.atlas-board:not([data-settled]) .word-note {
+  animation: fade 200ms both;
+  animation-delay: calc(900ms + var(--i) * 80ms);
+}
+.atlas-board:not([data-settled]) .track > span {
+  animation: extend 500ms 200ms var(--ease) both;
+}
+.atlas-board:not([data-settled]) .score-row:nth-child(2) .track > span {
+  animation-delay: 400ms;
+}
+.atlas-board:not([data-settled]) .round-next {
+  pointer-events: none;
+  animation: step-up 240ms 1400ms var(--ease) both;
+}
+
+/* ---------- Game finished ---------- */
+
+.finished {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 88px;
+  animation: fade 200ms both;
+}
+.final-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-top: clamp(40px, 8svh, 80px);
+  text-align: center;
+}
+.final-number {
+  font-size: clamp(120px, 15cqw, 184px);
+  font-weight: 700;
+  line-height: 0.957;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.final-line {
+  color: var(--quiet);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  opacity: 0;
+  transition: opacity 240ms;
+}
+.final-line[data-ready] {
+  opacity: 1;
+}
+.final-line b {
+  color: var(--ink);
   font-weight: 700;
 }
-.round-why,
-.round-next p {
-  color: var(--quiet);
-  font-weight: 500;
-  line-height: 1.5;
+.final-bar {
+  overflow: hidden;
+  width: min(320px, 80cqw);
+  height: 6px;
+  border-radius: 3px;
+  background: var(--hair);
 }
-.round-why {
-  font-size: clamp(15px, 1.45cqw, 17px);
+.final-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ink);
+  transition: width 900ms var(--ease);
 }
-.round-why b {
-  color: var(--ink);
-  font-weight: 600;
-}
-.round-why button {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.round-next {
-  flex: 0 1 380px;
-  min-width: 250px;
-  display: grid;
+.final-actions {
+  --pill-h: 60px;
+  --pill-font: 19px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
+  width: 90%;
+  padding-top: 36px;
 }
-.round-next p {
-  font-size: clamp(14px, 1.35cqw, 16px);
+.final-actions .pill-main {
+  gap: 20px;
 }
-.game-total {
+.recap {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: min(1200px, 90%);
+  padding-top: 56px;
+}
+.recap > section {
+  display: grid;
+  gap: 24px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+.recap-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+}
+.recap h2 {
   color: var(--quiet);
   font-size: 16px;
   font-weight: 500;
+  line-height: 22px;
 }
-.game-total strong {
-  color: var(--ink);
-  font-size: clamp(40px, 5.2cqw, 58px);
-  font-weight: 650;
-  line-height: 0.92;
-  letter-spacing: -0.06em;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.recap-rounds,
+.best-game-rounds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
 }
-.game-total small {
-  font-size: 0.34em;
-  font-weight: 500;
-  letter-spacing: 0;
+/* Each round is a button: it opens that round's review. */
+.recap-round {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  margin: -12px;
+  padding: 12px;
+  border-radius: 16px;
+  text-align: left;
+  transition: background-color 150ms;
+}
+.recap-round:hover {
+  background: #f5f6f9;
+}
+.round-thumb {
+  flex: none;
+}
+/* The picture, and beside it the score with what it was out of. */
+.recap-top,
+.best-round {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.recap-score {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.recap-points {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
   color: var(--quiet);
-}
-.track {
-  display: block;
-  overflow: hidden;
-  height: 4px;
-  background: var(--rule);
-}
-.track > * {
-  display: block;
-  background: var(--blue);
-  height: 100%;
-  transform-origin: left;
-  animation: extend 0.6s var(--ease) both;
-}
-.score-row:nth-child(2) .track > * {
-  animation-delay: 0.21s;
-}
-.next {
-  position: relative;
-  width: 100%;
-  height: var(--row-h);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  color: var(--blue);
-  font-size: clamp(19px, 2.6cqw, 30px);
-  font-weight: 550;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-  animation: rise 0.3s var(--ease);
-}
-.next::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: var(--blue);
-}
-.atlas .next:focus-visible {
-  outline: none;
-}
-.next:focus-visible::after {
-  height: 3px;
-}
-
-/* A hit lands with a small burst. */
-.round-points .great-score {
-  animation: land 0.46s 0.87s var(--ease);
-}
-.great-score > span:first-child {
-  position: relative;
-  display: inline-block;
-}
-.match-value[data-great="true"] strong::after,
-.great-score > span:first-child::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 2.6em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: repeating-conic-gradient(
-    var(--accent, var(--blue)) 0deg 3deg,
-    transparent 3deg 30deg
-  );
-  mask-image: radial-gradient(transparent 56%, black 57% 68%, transparent 69%);
-  opacity: 0;
-  pointer-events: none;
-  animation: burst 0.55s 0.42s var(--ease);
-}
-.great-score > span:first-child::after {
-  width: 1.9em;
-  animation-delay: 0.87s;
-}
-
-/* Game complete */
-.summary-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  margin: 16px var(--inset) 0;
-  padding-top: 6px;
-  border-top: 1px solid var(--rule);
   font-size: 17px;
-  font-weight: 550;
-  letter-spacing: -0.02em;
-}
-.round-chips,
-.atlas-end {
-  display: flex;
-  align-items: center;
-}
-.round-chips {
-  gap: 22px;
-}
-.atlas-end {
-  gap: 28px;
-}
-.summary-actions button {
-  position: relative;
-  min-height: 44px;
+  font-weight: 500;
+  line-height: 32px;
   white-space: nowrap;
 }
-.round-chips button {
-  color: var(--quiet);
+.recap-points b {
+  margin-right: 2px;
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
-.round-chips b {
-  margin-left: 3px;
+.recap-points svg {
+  align-self: center;
+  color: var(--faint);
+  transition: transform 150ms var(--ease);
+}
+.recap-round:hover .recap-points svg {
+  transform: translateX(3px);
+}
+.recap-possible {
+  color: var(--quiet);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  opacity: 0;
+  transition: opacity 240ms;
+}
+.recap-possible[data-ready] {
+  opacity: 1;
+}
+.recap-bar {
+  overflow: hidden;
+  width: min(168px, 100%);
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 2px;
+  background: var(--hair);
+}
+.recap-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: width 700ms var(--ease);
+}
+/* One reason to a line. A long one wraps evenly instead of dropping a word. */
+.recap-why {
+  display: grid;
+  gap: 2px;
+  padding-top: 12px;
+  color: var(--quiet);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  text-wrap: balance;
+}
+.recap-possible b,
+.recap-why b,
+.recap h2 b {
   color: var(--ink);
-  font-weight: 650;
+  font-weight: 600;
 }
-.round-chips button::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 6px;
-  height: 2px;
-  background: var(--blue);
-  transform: scaleX(0);
-  transition: transform 0.2s var(--ease);
+/* The answer, kept apart from the reasons and set in the words' own weight. */
+.recap-best {
+  display: grid;
+  gap: 2px;
+  margin-top: 16px;
+  color: var(--quiet);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  animation: step-up 240ms var(--ease) both;
 }
-.round-chips [aria-pressed="true"]::after {
-  transform: none;
+.recap-best strong {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
-.atlas-end button:last-child {
-  --action: 36px;
+.best-game {
+  animation: step-up 240ms var(--ease) both;
+}
+.best-round li {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.015em;
+}
+
+/* The score counts up, then the buttons arrive together, then the three rounds
+   rise into place one after another. Not again when coming back from a round. */
+.finished:not([data-instant]) .final-actions {
+  animation: fade 200ms 900ms both;
+}
+.finished:not([data-instant]) .recap {
+  animation: fade 200ms 1000ms both;
+}
+.finished:not([data-instant]) .recap-round {
+  animation-name: step-up;
+  animation-duration: 240ms;
+  animation-timing-function: var(--ease);
+  animation-fill-mode: both;
+}
+.finished[data-instant] .final-bar span,
+.finished[data-instant] .recap-bar span,
+.finished[data-instant] .final-line,
+.finished[data-instant] .recap-possible {
+  transition: none;
+}
+
+/* ---------- Puzzles ---------- */
+
+.puzzles {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+  padding-bottom: 96px;
+  animation: fade 200ms both;
+}
+.today {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 40px 80px 64px 0;
+}
+.today-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.today-date {
+  font-size: clamp(40px, 5.6cqw, 64px);
+  font-weight: 700;
+  line-height: 1.0625;
+  letter-spacing: -0.04em;
+}
+.today-result {
+  margin-top: 14px;
+  color: var(--quiet);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 26px;
+}
+.today-result b {
+  color: var(--ink);
+  font-weight: 700;
+}
+.today .pill-main {
+  margin-top: 40px;
+}
+.today-art {
+  flex: none;
+  width: min(440px, 42%);
+  overflow: visible;
+}
+.earlier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 44px 0 28px;
+  border-top: 1px solid var(--hair);
+}
+/* The first day: nothing earlier to list, so say when the next one is. */
+.earlier-none {
+  display: grid;
   gap: 10px;
-  color: var(--blue);
+  padding: 44px 0 0;
+  border-top: 1px solid var(--hair);
+}
+.earlier-none p {
+  max-width: 520px;
+  color: var(--quiet);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 26px;
+}
+.earlier-head h2,
+.earlier-none h2 {
+  text-wrap: balance;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -0.03em;
+}
+.earlier-head p {
+  color: var(--quiet);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.month h3 {
+  padding-bottom: 12px;
+  color: var(--quiet);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.month + .month h3 {
+  padding-top: 40px;
+}
+.month ul {
+  border-bottom: 1px solid var(--hair);
+}
+.puzzle-row {
+  display: flex;
+  align-items: center;
+  height: 68px;
+  border-top: 1px solid var(--hair);
+  color: var(--quiet);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.row-mark {
+  flex: none;
+  display: flex;
+  width: 56px;
+}
+.row-date {
+  flex: none;
+  width: 150px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+}
+.row-number {
+  flex: none;
+  width: 120px;
+}
+.row-words {
+  flex: 0 1 400px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row-level {
+  flex: 1 0 80px;
+  padding-left: 16px;
+}
+.row-result {
+  flex: none;
+  color: var(--faint);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.row-result[data-played] {
+  color: var(--quiet);
+}
+.row-result b {
+  color: var(--ink);
+  font-weight: 700;
+}
+.row-go {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  width: 44px;
+  color: var(--faint);
+  transition: color 150ms;
+}
+.puzzle-row:hover .row-go {
+  color: var(--ink);
+}
+.puzzle-row:hover .row-go svg {
+  transform: translateX(3px);
+}
+.earlier-more {
+  --pill-h: 60px;
+  --pill-font: 19px;
+  display: flex;
+  justify-content: center;
+  padding-top: 44px;
 }
 
-/* ---------- Dialogs ---------- */
+/* ---------- Dialogs: one fixed size, anything longer scrolls inside ---------- */
 
-.atlas-help {
+.atlas-dialog {
   margin: auto;
   width: min(480px, 92vw);
-  max-height: 90dvh;
-  overflow: auto;
+  height: min(640px, 90dvh);
+  padding: 0;
+  overflow: hidden;
   color: var(--ink);
   background: white;
   border: 1px solid var(--rule);
-  animation: rise 0.24s var(--ease);
 }
-.atlas-help::backdrop {
+.atlas-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialog-in 200ms var(--ease);
+}
+.atlas-dialog::backdrop {
   background: rgb(20 24 36 / 20%);
+  animation: fade 200ms both;
 }
-.atlas-help section {
-  padding: clamp(20px, 5vw, 32px);
-  display: grid;
-  gap: 22px;
-  font-size: 18px;
-  letter-spacing: -0.015em;
-}
-.atlas-help header {
+.atlas-dialog header {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  padding: clamp(24px, 6vw, 36px) clamp(20px, 6vw, 32px) 0;
 }
-.atlas-help h2 {
+.atlas-dialog h2 {
   font-size: 28px;
-  font-weight: 650;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: -0.03em;
 }
-.atlas-help header button {
+.atlas-dialog header button {
+  flex: none;
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
-  margin-right: -9px;
-  color: var(--quiet);
+  margin-right: -10px;
+  border-radius: 50%;
+  transition: background-color 150ms;
 }
-.atlas-help section > button {
-  justify-self: start;
-  color: var(--faint);
-  font-size: 14px;
+.atlas-dialog header button:hover {
+  background: #f1f3f6;
+}
+.dialog-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px clamp(20px, 6vw, 32px) 0;
+  scrollbar-width: thin;
+  scrollbar-color: #c9ced8 transparent;
+}
+/* A soft edge where the text runs under the bottom of the dialog. */
+.dialog-body::after {
+  content: "";
+  position: sticky;
+  bottom: 0;
+  display: block;
+  height: 44px;
+  margin-inline: -32px;
+  background: linear-gradient(rgb(255 255 255 / 0%), white 85%);
+  pointer-events: none;
 }
 .rule-steps {
   display: grid;
@@ -728,15 +1065,23 @@ button:enabled {
 }
 .score-math {
   display: grid;
-  gap: 20px;
-  line-height: 1.4;
+  gap: 22px;
+  color: var(--quiet);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
 }
 .score-math b {
-  font-weight: 650;
+  color: var(--ink);
+  font-weight: 600;
+}
+.score-why {
+  font-size: 16px;
+  line-height: 24px;
 }
 .score-math dl {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   font-variant-numeric: tabular-nums;
 }
 .score-math dl > div {
@@ -744,79 +1089,75 @@ button:enabled {
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
+  color: var(--ink);
+  font-size: 18px;
   font-weight: 600;
+  line-height: 26px;
+}
+.score-math dd {
+  flex: none;
+  font-weight: 700;
+  white-space: nowrap;
 }
 .score-math small {
-  color: var(--quiet);
-  font-weight: 450;
   margin-left: 2px;
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 500;
 }
 .score-math dl .word-match {
+  padding-left: 16px;
+  border-left: 1px solid var(--rule);
   color: var(--quiet);
   font-size: 16px;
-  font-weight: 450;
-  padding-left: 14px;
-  border-left: 2px solid var(--rule);
+  font-weight: 500;
+}
+.score-math dl .word-match + .word-match {
+  margin-top: -8px;
 }
 .word-match dt {
   overflow-wrap: anywhere;
 }
+.word-match dd {
+  font-weight: 500;
+}
 .score-math dl > div:last-child {
   margin-top: 6px;
 }
-.score-math details {
+.score-math section {
+  display: grid;
+  gap: 12px;
+  padding-top: 22px;
   border-top: 1px solid var(--rule);
-  padding-top: 16px;
-  font-size: 16px;
-  color: var(--quiet);
 }
-.score-math summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  list-style: none;
-  cursor: pointer;
-  font-weight: 550;
+.score-math h3 {
   color: var(--ink);
-}
-.score-math summary::-webkit-details-marker {
-  display: none;
-}
-.score-math summary::after {
-  content: "";
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  margin: 0 5px 5px 0;
-  transform: rotate(45deg);
-  transition: transform 0.2s var(--ease);
-}
-.score-math details[open] summary::after {
-  transform: translateY(4px) rotate(225deg);
-}
-.score-math summary:hover {
-  color: var(--blue);
-}
-.score-math details p {
-  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
 }
 .score-math strong {
   display: block;
-  margin-top: 12px;
-  font-size: 19px;
   color: var(--ink);
+  font-size: 18px;
   font-weight: 600;
 }
 
-.atlas-status {
+/* ---------- Waiting ---------- */
+
+.atlas-status,
+.page-status {
   display: grid;
-  min-height: 100svh;
   place-items: center;
+  min-height: 100svh;
+  color: var(--quiet);
+  font-size: 17px;
+  font-weight: 500;
 }
-.atlas-status span {
+.page-status {
+  min-height: 60svh;
+}
+.atlas-status span,
+.page-status span {
   width: 36px;
   height: 32px;
   background: var(--blue);
@@ -826,10 +1167,27 @@ button:enabled {
 
 /* ---------- Motion ---------- */
 
-@keyframes rise {
+@keyframes fade {
   from {
     opacity: 0;
-    transform: translateY(6px);
+  }
+}
+@keyframes step-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes drop {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 @keyframes extend {
@@ -842,47 +1200,51 @@ button:enabled {
     opacity: 0.45;
   }
 }
-@keyframes burst {
+@keyframes pop {
+  45% {
+    transform: scale(1.6);
+  }
+}
+@keyframes rays {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5);
+    transform: scale(0.5);
   }
-  24% {
+  30% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.24);
+    transform: scale(1.1);
   }
 }
-@keyframes land {
+@keyframes bounce {
   45% {
-    transform: scale(1.08);
+    transform: translateY(-6px);
   }
 }
-@keyframes halo {
-  from {
-    opacity: 0.9;
-  }
-  to {
-    opacity: 0;
-    transform: scale(4.2);
+@keyframes slump {
+  40% {
+    color: var(--faint);
+    transform: translateY(4px);
   }
 }
-@keyframes recoil {
-  20% {
-    transform: translateX(-7px);
+@keyframes shudder {
+  25% {
+    transform: translateX(-4px);
   }
-  48% {
-    transform: translateX(5px);
-  }
-  76% {
-    transform: translateX(-2px);
+  75% {
+    transform: translateX(4px);
   }
 }
+
+/* With motion turned down, numbers show their final value straight away and
+   nothing shakes, bounces or travels. */
 @media (prefers-reduced-motion: reduce) {
   .atlas *,
   .atlas *::after,
+  .atlas-dialog,
+  .atlas-dialog::backdrop,
   .atlas-status span {
     animation: none !important;
     transition: none !important;
@@ -891,82 +1253,67 @@ button:enabled {
 
 /* ---------- Narrower frames ---------- */
 
-@media (max-width: 1080px) {
-  .workbench-open {
-    display: block;
+@container atlas (max-width: 1100px) {
+  .recap-rounds,
+  .best-game-rounds {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .atlas-workbench {
-    width: 100%;
-    height: 80dvh;
-  }
-}
-@container atlas (max-width: 1000px) {
-  .atlas-board {
-    --action: 46px;
-  }
-  .summary-actions {
-    font-size: 16px;
-  }
-  .round-chips {
-    gap: 16px;
-  }
-  .atlas-end {
+  .best-game-rounds {
     gap: 20px;
+  }
+  .today {
+    padding-right: 0;
+  }
+  .row-number {
+    display: none;
   }
 }
 
 /* Below this the stage switches to its tall phone drawing (see AtlasStage). */
 @container atlas (max-width: 790px) {
-  .atlas-header,
-  .atlas-board {
-    --header-h: 56px;
-  }
-  .atlas-header {
+  .site-header {
     padding: 0;
   }
   .atlas-board {
-    --action: 44px;
-    --dock-h: 230px;
+    --dock-h: 250px;
     --stage-w: min(
       100%,
       max(300px, (100svh - var(--header-h) - var(--dock-h) - 60px) * 1.132)
     );
     padding: 20px 0 28px;
   }
-  .atlas-board[data-final] {
-    --dock-h: 420px;
-  }
-  .atlas-guesses,
   .round-review {
-    --row-h: 64px;
-  }
-  .round-columns {
     flex-direction: column;
     align-items: stretch;
+    padding-top: 24px;
   }
   .round-next {
-    flex: none;
+    display: flex;
+    justify-content: center;
   }
-  .score-row {
-    grid-template-columns: 1fr minmax(48px, 80px) auto;
-  }
-  .summary-actions {
+  .today {
     flex-direction: column;
     align-items: stretch;
-    margin-top: 20px;
+    padding: 24px 0 48px;
   }
-  .round-chips,
-  .atlas-end {
-    justify-content: space-between;
+  .today-art {
+    align-self: center;
+    width: min(360px, 84%);
   }
-  .atlas-end {
-    border-top: 1px solid var(--rule);
+  .row-level {
+    visibility: hidden;
   }
 }
 @container atlas (max-width: 600px) {
-  .atlas-tools {
-    gap: 12px;
-    font-size: 14px;
+  .atlas {
+    --header-h: 56px;
+  }
+  .site-nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .so-far {
+    display: none;
   }
   .atlas-board {
     --stage-w: min(
@@ -976,9 +1323,53 @@ button:enabled {
     padding-top: 16px;
     justify-content: flex-start;
   }
-  .locked-verdict {
+  /* The pill is 56 tall on a phone, and its circle 40. */
+  .word-entry {
+    --field-w: min(420px, 100% - 24px);
+    --field-h: 56px;
+    scroll-margin-block: 34px;
+  }
+  .atlas-dialog h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .word-field {
+    padding-left: 24px;
+  }
+  .word-field input {
+    font-size: 21px;
+  }
+  /* A long line is allowed to wrap here, but not to leave one word behind. */
+  .word-notes {
+    padding: 0 4px 0 25px;
     font-size: 14px;
-    gap: 6px;
+    text-wrap: balance;
+  }
+  .pill-main,
+  .pill-other {
+    --pill-h: 56px;
+    --pill-font: 18px;
+  }
+  .round-result {
+    gap: 16px 32px;
+  }
+  .score-name {
+    width: auto;
+    min-width: 172px;
+  }
+  .track {
+    width: 80px;
+  }
+  .final-line {
+    font-size: 20px;
+  }
+  .recap-top,
+  .best-round {
+    gap: 16px;
+  }
+  .round-thumb {
+    width: 104px;
+    height: 104px;
   }
   .rule-steps > div {
     grid-template-columns: 72px 1fr;
@@ -987,8 +1378,47 @@ button:enabled {
   .rule-steps svg {
     width: 72px;
   }
-  .entry {
-    scroll-margin-block: 34px;
+  .earlier-head h2,
+  .earlier-none h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  /* Two lines a row: the day and the result, then the three words. */
+  .puzzle-row {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto 28px;
+    grid-template-areas:
+      "mark date result go"
+      "mark words words go";
+    align-items: center;
+    row-gap: 0;
+    height: auto;
+    padding: 12px 0;
+    font-size: 15px;
+  }
+  .row-mark {
+    grid-area: mark;
+    width: auto;
+  }
+  .row-date {
+    grid-area: date;
+    width: auto;
+    font-size: 16px;
+  }
+  .row-words {
+    grid-area: words;
+    color: var(--quiet);
+    font-size: 15px;
+  }
+  .row-level {
+    display: none;
+  }
+  .row-result {
+    grid-area: result;
+  }
+  .row-go {
+    grid-area: go;
+    width: auto;
   }
 }
 @media (max-height: 620px) and (orientation: landscape) {

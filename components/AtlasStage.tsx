@@ -13,11 +13,9 @@ import {
 import { OrthographicCamera, Vector3 } from "three";
 import type { WordTuple } from "@/lib/embeddings/types";
 import {
-  boardFloor, type BoardCalibration,
   MAX_SPREAD_VISUAL_SCALE,
   resolvePyramidVisuals,
   VISUAL_RANDOM_CEILING,
-  type NormativeTier,
   type PyramidMetrics,
   type RoundGeometry,
   type SquishMetricKey,
@@ -27,50 +25,65 @@ import {
 import { scoreGuess } from "@/lib/scoring";
 import { Count } from "./ScoreFeedback";
 import { TIER_STYLE } from "./tiers";
+import { clamp, lines, mix, spreadShape, type Triangle } from "./triangleArt";
 
-type Triangle = [Vec2, Vec2, Vec2];
 type Vertices = RoundGeometry["baseVertices3D"];
+/** How a fresh guess is greeted: a small celebration, a slump, or nothing. */
+type Mood = "great" | "poor" | undefined;
 const slots = [246, 600, 954];
-const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
-const mix = (a: Vec2, b: Vec2, t: number): Vec2 => [
-  a[0] + (b[0] - a[0]) * t,
-  a[1] + (b[1] - a[1]) * t,
-];
-
-function lines(a: Vec2, b: Vec2, c: Vec2, count: number, fanPower?: number) {
-  let path = "";
-  for (let i = 1; i < count; i++) {
-    const t = i / count;
-    // In the review fans, concentrate the strands toward each corner.
-    // This leaves the center open for the verdict without masking any lines.
-    const start = mix(a, b, fanPower ? t ** fanPower : t);
-    const end = fanPower ? mix(c, b, (1 - t) ** fanPower) : mix(a, c, t);
-    path += `M${start[0].toFixed(1)} ${start[1].toFixed(1)}L${end[0].toFixed(1)} ${end[1].toFixed(1)}`;
-  }
-  return path;
-}
+const smooth = (t: number) => t * t * (3 - 2 * t);
+const moodOf = (score: number): Mood =>
+  score >= 70 ? "great" : score < 40 ? "poor" : undefined;
 
 // Animate from the current position, including when a player submits
-// quickly or reverses the unfold midway through.
-function useSlide(target: number, ms: number, initial = target) {
+// quickly or reverses the unfold midway through. Changing `jump` finishes the
+// move at once, for a player who skips ahead.
+function useSlide(target: number, ms: number, initial = target, jump = 0) {
   const [value, setValue] = useState(initial);
   const current = useRef(initial);
+  const jumped = useRef(jump);
   useEffect(() => {
+    const instant = jumped.current !== jump;
+    jumped.current = jump;
     const from = current.current;
     if (from === target) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const start = performance.now();
     let frame: number;
     function draw(now: number) {
-      const t = motion.matches || !ms ? 1 : clamp((now - start) / ms, 0, 1);
-      current.current = from + (target - from) * t * t * (3 - 2 * t);
+      const t = motion.matches || !ms || instant ? 1 : clamp((now - start) / ms, 0, 1);
+      current.current = from + (target - from) * smooth(t);
       setValue(current.current);
       if (t < 1) frame = requestAnimationFrame(draw);
     }
     draw(start);
     return () => cancelAnimationFrame(frame);
-  }, [target, ms]);
+  }, [target, ms, jump]);
   return value;
+}
+
+const RISE_MS = 460;
+const SAG_MS = 500;
+
+// How much of its height a new pyramid has reached. A poor guess shoots a
+// little too tall and then sags back to where it belongs.
+function useRise(built: boolean, poor: boolean) {
+  const [height, setHeight] = useState(built ? 1 : 0);
+  useEffect(() => {
+    if (built) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const start = performance.now();
+    let frame: number;
+    function draw(now: number) {
+      const up = motion.matches ? 1 : clamp((now - start) / RISE_MS, 0, 1);
+      const down = motion.matches ? 1 : clamp((now - start - RISE_MS) / SAG_MS, 0, 1);
+      setHeight(poor ? 1.08 * smooth(up) - 0.08 * smooth(down) : smooth(up));
+      if (poor ? down < 1 : up < 1) frame = requestAnimationFrame(draw);
+    }
+    draw(start);
+    return () => cancelAnimationFrame(frame);
+  }, [built, poor]);
+  return built ? 1 : height;
 }
 
 
@@ -122,11 +135,6 @@ function camera(vertices: Vertices, yaw: number, pitch: number) {
   }
 }
 
-function spreadShape(vertices:Vertices, scale:number, radius:number, ground:number) {
-  const factor=scale*radius/Math.max(.01,...vertices.map(([x,y])=>Math.hypot(x,y)));
-  return vertices.map(([x,y])=>[600+x*factor,ground-y*factor]) as Triangle;
-}
-
 function Mesh({points:[a,b,c], compact}:{points:Triangle;compact:boolean}) {
   const n=compact?13:21;
   const ink=compact?2.3:1.24;
@@ -161,7 +169,8 @@ function Pyramid({
   shadow,
   tones,
   built,
-  tier,
+  mood,
+  zero,
   quiet,
 }: {
   base: Triangle;
@@ -172,18 +181,21 @@ function Pyramid({
   /** How much lamp each side face catches, 0 to 1, in base-edge order. */
   tones: number[];
   built: boolean;
-  tier: NormativeTier;
+  mood: Mood;
+  /** The guess scored nothing at all. */
+  zero: boolean;
   /** An earlier guess: drawn pale so it does not compete with the prompts. */
   quiet: boolean;
 }) {
-  const t = useSlide(1, 460, built ? 1 : 0);
+  const t = useRise(built, mood === "poor");
+  const fresh = !built && !quiet;
   const fade = { transition: "fill .4s, stroke .4s, opacity .4s" };
   const tip = mix(foot, top, t);
   const cast = mix(foot, shadow, t);
   const [a, b, c] = base;
   const outline = `M${a}L${b}L${c}Z`;
   return (
-    <g data-pyramid="" data-tier={built ? undefined : tier}>
+    <g data-pyramid="" data-zero={(fresh && zero) || undefined}>
       {/* One flat shadow. The pieces overlap, so they are separate paths (one
           path would cancel where windings oppose) under a single group opacity. */}
       <g opacity={quiet ? 0 : 0.14} fill="#2a3350" stroke="none" style={fade}>
@@ -230,10 +242,22 @@ function Pyramid({
         strokeDasharray="4 5"
       />
       <circle cx={foot[0]} cy={foot[1]} r="3" fill={quiet ? "var(--faint)" : "var(--ink)"} stroke="none" />
-      {!built && (tier === "spot-on" || tier === "great") && (
-        <circle className="apex-halo" cx={top[0]} cy={top[1]} r="9" strokeWidth="2" />
+      {fresh && mood === "great" && (
+        <g className="apex-rays" strokeWidth="2.4">
+          {Array.from({ length: 8 }, (_, k) => {
+            const angle = (k + 0.5) * (Math.PI / 4);
+            const [x, y] = [Math.cos(angle), Math.sin(angle)];
+            return (
+              <path
+                key={k}
+                d={`M${top[0] + x * 16} ${top[1] + y * 16}L${top[0] + x * 30} ${top[1] + y * 30}`}
+              />
+            );
+          })}
+        </g>
       )}
       <circle
+        className={fresh && mood === "great" ? "apex-pop" : undefined}
         cx={tip[0]}
         cy={tip[1]}
         r="9"
@@ -300,7 +324,7 @@ function WordPills({words,points,ground,size,colors,output=false,cover,notes}:{
   return <g ref={group} className={output?"output-labels":"prompt-labels"} fontWeight="600" fontSize={size} textAnchor="middle">
     {points.map(([x,y],i)=><circle key={i} cx={x} cy={y} r={size*.25} fill={colors?.[i]??"currentColor"} stroke="white" strokeWidth={size*.09}/>)}
     {labels.map(({x,y,half,scale},i)=>cover?.some(face=>[-.8,0,.8].some(k=>[-.42,.42].some(v=>inside([x+k*half,y+v*size],face))))?null:<text key={words[i]} transform={`translate(${x} ${y}) scale(${scale})`} dy=".34em" fill="var(--ink)" stroke="white" strokeWidth={size*.3} paintOrder="stroke" letterSpacing="-.04em">{words[i]}</text>)}
-    {notes&&labels.map(({x,y,scale},i)=><text key={i} transform={`translate(${x} ${y+size*.9}) scale(${scale})`} dy=".34em" fontSize={size*.56} letterSpacing="-.01em" stroke="white" strokeWidth={size*.2} paintOrder="stroke">
+    {notes&&labels.map(({x,y,scale},i)=><text key={i} className="word-note" style={{"--i":i} as CSSProperties} transform={`translate(${x} ${y+size*.9}) scale(${scale})`} dy=".34em" fontSize={size*.56} letterSpacing="-.01em" stroke="white" strokeWidth={size*.2} paintOrder="stroke">
       <tspan fill="var(--quiet)" fontWeight="500">{notes[i].label} </tspan>
       <tspan fill={colors?.[i]} fontWeight="700">{notes[i].score}</tspan>
     </text>)}
@@ -323,22 +347,6 @@ function Spread({geometry,points,ground,size,radius,compact,colors,inks,notes,re
   </g>
 }
 
-// Two reference heights on one fixed scale, shown only while a new pyramid
-// rises. The pale slab below `best word` is height no word can get under.
-function Guides({ground,unit,floor,size,compact}:{ground:number;unit:number;floor:number;size:number;compact:boolean}){
-  const bestY=ground-floor*unit, coldY=ground-VISUAL_RANDOM_CEILING*unit;
-  const font=size*.54, hair=size*.04;
-  const marks=[["random word",coldY],["best word",Math.max(bestY,coldY+font*1.2)]] as const;
-  return <g className="landmarks" fontSize={font} fontWeight="500" stroke="none">
-    <path d={`M92 ${bestY}H1190V${ground}H92Z`} fill="url(#slab)"/>
-    <path d={`M92 ${coldY}H1190M92 ${bestY}H1190`} stroke="#cfd4dc" strokeWidth={hair}/>
-    <path d={`M92 ${ground}H1190`} stroke="#a9b0bc" strokeWidth={hair}/>
-    {marks.map(([word,y])=>compact
-      ?<text key={word} x="96" y={y-font*.7} fill="var(--quiet)">{word}</text>
-      :<text key={word} x="84" y={y} dy=".34em" textAnchor="end" fill="var(--quiet)">{word}</text>)}
-  </g>
-}
-
 interface StageProps {
   prompts:WordTuple;
   vertices:Vertices;
@@ -348,9 +356,10 @@ interface StageProps {
   spotlight:number|null;
   metric:SquishMetricKey;
   absoluteWeight:number;
-  calibration?:BoardCalibration;
   arriving?:RoundGeometry;
   holding:boolean;
+  /** Goes up when the player skips the rest of the round review's animation. */
+  jump:number;
 }
 
 export const UNFOLD_MS=900;
@@ -367,7 +376,7 @@ export function AtlasStage({children,...stage}:StageProps & {children?:ReactNode
   </div>
 }
 
-const StageArt=memo(function StageArt({prompts,vertices,guesses,result,unfolded,spotlight,metric,absoluteWeight,calibration,arriving,holding,center,arrival}:StageProps & {center:number;arrival:number}){
+const StageArt=memo(function StageArt({prompts,vertices,guesses,result,unfolded,spotlight,metric,absoluteWeight,arriving,holding,jump,center,arrival}:StageProps & {center:number;arrival:number}){
   const container=useRef<HTMLDivElement>(null);
   const [width,setWidth]=useState(1200);
   const compact=width<700;
@@ -379,9 +388,7 @@ const StageArt=memo(function StageArt({prompts,vertices,guesses,result,unfolded,
   const angles=custom??[iso,PITCH];
   const yaw=useSlide(angles[0],custom?0:430);
   const pitch=useSlide(angles[1],custom?0:430);
-  // The reference heights only matter while a new pyramid is going up.
-  const guides=useSlide(holding?1:0,260,0);
-  const t=useSlide(unfolded?1:0,UNFOLD_MS,0);
+  const t=useSlide(unfolded?1:0,UNFOLD_MS,0,jump);
   const tilt=pitch+(zenith-pitch)*t;
   const active=guesses.length;
   useLayoutEffect(()=>{
@@ -411,7 +418,6 @@ const StageArt=memo(function StageArt({prompts,vertices,guesses,result,unfolded,
   const from=spreadShape(vertices,arriving?.guessBenchmark?.visualScale??1,radius,middle);
   const base=baseAt(center).map((p,i)=>mix(p,[from[i][0]+center-600,from[i][1]],arrival)) as Triangle;
   const unit=(compact?368:207)*Math.cos(tilt)/VISUAL_RANDOM_CEILING;
-  const floor=calibration?boardFloor(calibration,metric):0;
   // Labels never drop below the prompt words on the far corner of a base.
   const horizon=ground+Math.min(...shape.map(p=>p[1]))-size*1.95;
   const peaks=guesses.map((guess,i)=>{
@@ -435,8 +441,6 @@ const StageArt=memo(function StageArt({prompts,vertices,guesses,result,unfolded,
     opacity:.16+.76*scoreGuess(guess,metric,absoluteWeight)/100,
   }));
   const notes=peaks.map(({tier},i)=>({label:TIER_STYLE[tier].label,score:scores[i]}));
-  const ring=radius*MAX_SPREAD_VISUAL_SCALE;
-  const pair=result?.similarPair;
   // While a fresh pyramid holds on the active base, its faces own that space.
   const risen=holding?peaks[active-1]:undefined;
   // While guessing, earlier pyramids step back. The one going up stays vivid,
@@ -460,18 +464,12 @@ const StageArt=memo(function StageArt({prompts,vertices,guesses,result,unfolded,
         }}
         onDoubleClick={()=>setCustom(null)}
       >
-        <defs>
-          <linearGradient id="slab" x2="0" y2="1"><stop stopColor="#eceff4"/><stop offset="1" stopColor="#f6f7fa"/></linearGradient>
-        </defs>
         {t<1&&<g opacity={1-t}>
-          {guides>0&&<g opacity={guides*(1-arrival)*clamp((1.4-tilt)*3,0,1)}>
-            <Guides ground={ground} unit={unit} floor={floor} size={size} compact={compact}/>
-          </g>}
           {slots.map((x,i)=>{
             const peak=peaks[i];
             const dim=spotlight!==null&&i!==spotlight;
             return <g key={i} data-slot={i+1} color={colors[i]} opacity={(dim?.35:1)*(1-arrival)} >
-              {peak&&<Pyramid key={guesses[i].word} base={baseAt(x)} top={peak.top} foot={peak.foot} built={!!result} tier={peak.tier} tones={tones} shadow={peak.shadow} quiet={quiet(i)}/>}
+              {peak&&<Pyramid key={guesses[i].word} base={baseAt(x)} top={peak.top} foot={peak.foot} built={!!result} mood={moodOf(scores[i])} zero={scores[i]===0} tones={tones} shadow={peak.shadow} quiet={quiet(i)}/>}
             </g>
           })}
           {active<3&&!holding&&<g>
@@ -482,7 +480,7 @@ const StageArt=memo(function StageArt({prompts,vertices,guesses,result,unfolded,
           </g>}
           {result
             ?<text className="prompt-caption" x="600" y={ground+Math.max(6,169*Math.sin(tilt))+size*1.7} textAnchor="middle" fontSize={size*.74} fontWeight="550" letterSpacing="-.02em" fill="var(--quiet)" stroke="none">
-              {prompts.join("\u2002\u00b7\u2002")}
+              {`${prompts[0]}, ${prompts[1]} and ${prompts[2]}`}
             </text>
             :<WordPills words={prompts} points={spotlight!==null?baseAt(slots[spotlight]):base} ground={ground+(middle-ground)*arrival} size={size} cover={standing}/>}
         </g>}
@@ -491,27 +489,18 @@ const StageArt=memo(function StageArt({prompts,vertices,guesses,result,unfolded,
           <Spread geometry={result} points={lifted} ground={middle} size={size} radius={radius} compact={compact} colors={colors} inks={ink(guesses)} notes={notes} reveal={clamp((t-.28)/.72,0,1)}/>
         </>}
       </svg>
-      {result&&lifted&&t>.6&&<div className="stage-notes" data-compact={compact||undefined} style={{opacity:clamp((t-.6)/.4,0,1)}}>
-        <p className="ring-note" style={compact?{top:"1%"}:{left:(600+ring+size*.8)/12+"%",top:middle/height*100+"%"}}>
-          Three words can’t be much further apart than this circle.
-        </p>
-        {pair&&<p className="pair-note" style={{top:(Math.max(...lifted.map(p=>p[1]))+size*2.7)/height*100+"%"}}>
-          <b>{guesses[pair.from].word}</b> and <b>{guesses[pair.to].word}</b> are your two most similar words.
-          {pair.sharedWord&&<> They’re both close to “{pair.sharedWord}”.</>}
-        </p>}
-      </div>}
       {t<.35&&guesses.map((guess,i)=>{
         const {tier,crown}=peaks[i];
         const verdict=TIER_STYLE[tier];
         const score=scores[i];
-        return <div key={guess.word} className="peak" data-tier={tier} data-quiet={quiet(i)||undefined} style={{
+        return <div key={guess.word} className="peak" data-fresh={!result||undefined} data-mood={result?undefined:moodOf(score)} data-quiet={quiet(i)||undefined} style={{
           "--accent":verdict.stroke,left:slots[i]/12+"%",top:crown/height*100+"%",opacity:(1-t/.35)*(spotlight===null||spotlight===i?1:.45),
         } as CSSProperties}>
           <div className="peak-name" title={guess.word}>{guess.word}</div>
-          <div className="match-value" data-great={tier==="spot-on"||tier==="great"} role="status">
+          <div className="match-value" role="status">
             <span className="sr-only">{guess.word}, closeness to the prompts: </span>
             <span className="verdict">{verdict.label}</span>{" "}
-            <strong><Count value={score}/></strong>
+            <strong><Count value={score} duration={600}/></strong>
             <span className="sr-only"> out of 100</span>
           </div>
         </div>

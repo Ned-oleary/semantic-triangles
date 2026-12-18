@@ -9,10 +9,16 @@
     "lint": "eslint",
     "build:embeddings": "node scripts/build-embeddings.mjs",
     "build:numberbatch": "node scripts/build-numberbatch.mjs",
-    "build:word-rules": "node scripts/build-word-rules.mjs"
+    "build:word-rules": "node scripts/build-word-rules.mjs",
+    "generate:puzzles": "node scripts/generate-puzzles.mjs",
+    "solve:puzzles": "node scripts/solve-puzzles.mjs",
+    "db:setup": "node scripts/setup-supabase.mjs",
+    "db:seed": "node scripts/seed-supabase.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",

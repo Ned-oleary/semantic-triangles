@@ -5,6 +5,8 @@ import type {
   PyramidMetrics,
   TriangleMetrics,
 } from "../geometry";
+import type { ScoringConfig } from "../scoring";
+import type { OptimalRoundPlay } from "./solver";
 
 export type WordTuple = [string, string, string];
 
@@ -74,11 +76,25 @@ export interface EmbeddingStore {
   ): GuessTriangleBenchmark;
   /** An everyday word close to both words, when the store can name one. */
   sharedNeighbor?(a: string, b: string): string | null;
+  /** Exact unconstrained single-round optimal play from a base triangle, respecting prior used roots. */
+  solveOptimalRound?(
+    prompts: WordTuple,
+    priorUsedWords?: string[],
+    config?: ScoringConfig,
+    roundNumber?: 1 | 2 | 3
+  ): OptimalRoundPlay | null;
 }
+
+export type PuzzleDifficulty = "easy" | "medium" | "hard";
 
 export interface PuzzleDefinition {
   id: string;
   title: string;
   description: string;
   prompts: WordTuple;
+  dayNumber?: number;
+  difficulty?: PuzzleDifficulty;
+  optR1?: number;
+  bestMaxD?: number;
+  bridges?: number;
 }

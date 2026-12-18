@@ -18,14 +18,14 @@ const WORDNET_ZIP = "/home/ned/nltk_data/corpora/wordnet.zip";
 const OUT_PATH = path.join(DATA_DIR, "word-rules.tsv");
 
 const pyScript = `
-import zipfile, re, os
+import zipfile, re, os, struct
 
 rx = re.compile(r"^[a-z]{2,24}$")
 data_dir = ${JSON.stringify(DATA_DIR)}
 wn_zip = ${JSON.stringify(WORDNET_ZIP)}
 out_path = ${JSON.stringify(OUT_PATH)}
 
-# 1. Gather all words across installed vocab files
+# 1. Gather all words across installed vocab files + load Numberbatch vectors for semantic plural disambiguation
 all_words = set()
 for fname in ["numberbatch-vocab.tsv", "vocab.tsv"]:
     p = os.path.join(data_dir, fname)
@@ -35,6 +35,37 @@ for fname in ["numberbatch-vocab.tsv", "vocab.tsv"]:
                 w = line.split("\\t")[0].strip()
                 if rx.match(w):
                     all_words.add(w)
+
+nb_raw = None
+nb_dim = 0
+nb_rb = 0
+nb_w2i = {}
+nb_bin_path = os.path.join(data_dir, "numberbatch.bin")
+nb_vocab_path = os.path.join(data_dir, "numberbatch-vocab.tsv")
+if os.path.exists(nb_bin_path) and os.path.exists(nb_vocab_path):
+    with open(nb_bin_path, "rb") as f:
+        nb_raw = f.read()
+    _, nb_dim = struct.unpack_from("<II", nb_raw, 4)
+    nb_rb = 4 + nb_dim
+    with open(nb_vocab_path, encoding="utf-8") as f:
+        for i, line in enumerate(f):
+            w = line.split("\\t")[0].strip()
+            nb_w2i[w] = i
+
+def nb_cos(a, b):
+    if nb_raw is None:
+        return None
+    ia = nb_w2i.get(a)
+    ib = nb_w2i.get(b)
+    if ia is None or ib is None:
+        return None
+    oa = 16 + ia * nb_rb
+    ob = 16 + ib * nb_rb
+    sa = struct.unpack_from("<f", nb_raw, oa)[0] / 127.0
+    sb = struct.unpack_from("<f", nb_raw, ob)[0] / 127.0
+    va = struct.unpack_from(f"<{nb_dim}b", nb_raw, oa + 4)
+    vb = struct.unpack_from(f"<{nb_dim}b", nb_raw, ob + 4)
+    return sum(x * y for x, y in zip(va, vb)) * sa * sb
 
 # 2. Parse WordNet POS indices, irregular exceptions, and derivational "+" links
 with zipfile.ZipFile(wn_zip) as z:
@@ -183,29 +214,72 @@ for w in all_words:
                     union(w, c)
                     break
 
-def find_singular(w):
-    if w in nouns:
-        return None
-    if w in exc["noun"]:
+# Pluralia tantum / distinct game & garment nouns whose accidental singular is unrelated
+PLURALIA_TANTUM_KEEP = {
+    "pants", "jeans", "shorts", "slacks", "glasses", "spectacles", "scissors",
+    "checkers", "dominoes", "darts", "billiards", "blues", "news", "species",
+    "series", "corps", "means", "customs", "premises", "headquarters", "crossroads",
+}
+
+COMPOUND_IRREGULAR_PLURALS = (
+    ("children", "child"),
+    ("men", "man"),
+    ("feet", "foot"),
+    ("teeth", "tooth"),
+    ("geese", "goose"),
+    ("mice", "mouse"),
+)
+
+def candidate_singular(w, strict_noun_base=False):
+    def is_base(c):
+        if len(c) < 3 or c == w:
+            return False
+        if strict_noun_base:
+            return c in nouns
+        return c in nouns or (c in all_words and c not in non_nouns_wn)
+
+    if w in exc["noun"] and is_base(exc["noun"][w]):
         return exc["noun"][w]
+    for psuf, ssuf in COMPOUND_IRREGULAR_PLURALS:
+        if len(w) > len(psuf) and w.endswith(psuf):
+            cand = w[:-len(psuf)] + ssuf
+            if cand in nouns:
+                return cand
     if len(w) > 4 and w.endswith("ies"):
         cand = w[:-3] + "y"
-        if cand in nouns or (cand in all_words and cand not in non_nouns_wn):
+        if is_base(cand):
             return cand
     if len(w) > 4 and w.endswith("ves"):
         for rep in ("f", "fe"):
             cand = w[:-3] + rep
-            if cand in nouns or (cand in all_words and cand not in non_nouns_wn):
+            if is_base(cand):
                 return cand
-    if len(w) > 4 and w.endswith(("ches", "shes", "xes", "zes", "sses", "oes")):
+    if len(w) > 4 and w.endswith(("ches", "shes", "xes", "zes", "sses", "ses", "oes")):
         cand = w[:-2]
-        if cand in nouns or (cand in all_words and cand not in non_nouns_wn):
+        if is_base(cand):
             return cand
-    if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is")):
+    if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is", "ics")):
         cand = w[:-1]
-        if cand in nouns or (cand in all_words and cand not in non_nouns_wn):
+        if is_base(cand):
             return cand
     return None
+
+def find_singular(w):
+    if w in PLURALIA_TANTUM_KEEP:
+        return None
+    if w in nouns:
+        # WordNet includes ~340 common plural headwords (rafts, bilges, waters, banks, words).
+        # Use Numberbatch semantic similarity to separate genuine plurals (cos >= 0.58)
+        # from unrelated/distinct-meaning nouns (mars/mar, news/new, blues/blue, etc.).
+        cand = candidate_singular(w, strict_noun_base=True)
+        if cand:
+            sim = nb_cos(w, cand)
+            if sim is not None and sim >= 0.45:
+                union(w, cand)
+            if sim is not None and sim >= 0.58:
+                return cand
+        return None
+    return candidate_singular(w, strict_noun_base=False)
 
 def is_non_noun(w):
     if w in FUNCTION_WORDS or w in ADJECTIVE_DOMINANT_NO_NOUN:
