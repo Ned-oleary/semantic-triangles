@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import dailyPuzzles from "@/lib/embeddings/daily-puzzles.json";
+import { puzzleDate } from "@/lib/puzzle-calendar";
 import {
   getDailyDayNumber,
   getEmbeddingStore,
@@ -35,9 +35,6 @@ export interface PuzzleArchiveResponse {
   earlier: ArchivePuzzle[];
 }
 
-const DAY_MS = 86_400_000;
-const EPOCH_MS = Date.parse(`${dailyPuzzles.epochDate}T00:00:00Z`);
-
 async function describe(
   store: EmbeddingStore,
   dayNumber: number
@@ -51,7 +48,7 @@ async function describe(
   return {
     id: puzzle.id,
     dayNumber,
-    date: new Date(EPOCH_MS + (dayNumber - 1) * DAY_MS).toISOString().slice(0, 10),
+    date: puzzleDate(dayNumber).toISOString().slice(0, 10),
     difficulty: puzzle.difficulty ?? "medium",
     prompts: puzzle.prompts,
     best: solution?.totalScore ?? null,

@@ -14,6 +14,7 @@ import {
 import { SQUISH_METRIC_INFO } from "../scoring";
 import { BinaryEmbeddingStore } from "./binary-store";
 import dailyPuzzlesJson from "./daily-puzzles.json";
+import { getDailyDayNumber } from "../puzzle-calendar";
 import {
   CURATED_PUZZLES,
   EMBEDDING_DIMENSIONS,
@@ -297,9 +298,7 @@ interface RawDailyPuzzle {
   bridges?: number;
 }
 
-const DAILY_PUZZLE_EPOCH_MS = Date.parse(
-  `${dailyPuzzlesJson.epochDate}T00:00:00Z`
-);
+export { getDailyDayNumber };
 
 const DAILY_PUZZLE_BANK: PuzzleDefinition[] = (
   dailyPuzzlesJson.puzzles as RawDailyPuzzle[]
@@ -327,16 +326,6 @@ export function getDailyPuzzleBank(store?: EmbeddingStore): PuzzleDefinition[] {
     p.prompts.every((w) => store.hasWord(w))
   );
   return supported.length > 0 ? supported : CURATED_PUZZLES;
-}
-
-export function getDailyDayNumber(now: Date = new Date()): number {
-  const utcMidnight = Date.UTC(
-    now.getUTCFullYear(),
-    now.getUTCMonth(),
-    now.getUTCDate()
-  );
-  const diffDays = Math.floor((utcMidnight - DAILY_PUZZLE_EPOCH_MS) / 86_400_000);
-  return Math.max(1, diffDays + 1);
 }
 
 export function getDailyPuzzle(

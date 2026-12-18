@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import dailyPuzzles from "@/lib/embeddings/daily-puzzles.json";
-import { getDailyDayNumber } from "@/lib/embeddings/store";
+import { getDailyDayNumber } from "@/lib/puzzle-calendar";
 import { siteOrigin } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
