@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { description, shareImage, siteOrigin } from "@/lib/site";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteInfo />
         </Suspense>
         {children}
+        <Analytics />
       </body>
     </html>
   );
