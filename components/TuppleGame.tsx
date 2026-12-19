@@ -819,7 +819,6 @@ export function TuppleGame({ day }: { day?: number }) {
             guesses={guesses}
             result={displayedRoundGeometry}
             unfolded={unfolded}
-            spotlight={null}
             metric={CONFIG.squishMetric}
             jump={jump}
           >

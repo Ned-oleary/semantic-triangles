@@ -1269,23 +1269,95 @@ button:enabled {
   }
 }
 
-/* Below this the stage switches to its tall phone drawing (see AtlasStage). */
+.guess-tabs {
+  display: none;
+}
+
+/* One full-width drawing on phones, with each guess available below it. */
 @container atlas (max-width: 790px) {
   .site-header {
     padding: 0;
   }
   .atlas-board {
-    --dock-h: 250px;
-    --stage-w: min(
-      100%,
-      max(300px, (100svh - var(--header-h) - var(--dock-h) - 60px) * 1.132)
-    );
-    padding: 20px 0 28px;
+    --stage-w: min(100%, 520px);
+    --dock-h: 0px;
+    width: 100%;
+    min-height: 0;
+    padding: 0 0 12px;
+  }
+  .stage-track {
+    display: flex;
+    flex-direction: column;
+    height: clamp(330px, 100svh - var(--header-h) - 282px, 520px);
+  }
+  .stage-track[data-playing] {
+    height: clamp(358px, var(--visible-h, 100svh) - var(--header-h) - 16px, 700px);
+  }
+  .stage {
+    flex: 1;
+    min-height: 184px;
+    overflow: clip;
+  }
+  .slot-stage {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+  .peak {
+    width: 90%;
+  }
+  .peak-name {
+    font-size: 23px;
+  }
+  .match-value {
+    font-size: 15px;
+  }
+  .guess-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-inline: 5%;
+  }
+  .guess-tabs button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    border-bottom: 2px solid var(--hair);
+    color: var(--quiet);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .guess-tabs span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .guess-tabs [aria-pressed="true"] {
+    color: var(--blue);
+    border-color: currentColor;
+  }
+  .atlas-guesses {
+    flex: none;
+    padding-top: 16px;
+  }
+  .word-entry {
+    --field-w: 90%;
+    left: 0;
+    margin: auto;
+    gap: 8px;
+  }
+  .word-notes {
+    text-align: center;
+    overflow-wrap: anywhere;
+    padding: 0;
   }
   .round-review {
     flex-direction: column;
     align-items: stretch;
-    padding-top: 24px;
+    padding: 16px 5% 0;
+    gap: 18px;
   }
   .round-next {
     display: flex;
@@ -1305,27 +1377,37 @@ button:enabled {
   }
 }
 @container atlas (max-width: 600px) {
-  .atlas {
-    --header-h: 56px;
+  .site-header {
+    position: relative;
+    height: 52px;
+  }
+  .site-header:has(.site-total) {
+    margin-bottom: 32px;
+  }
+  .site-header:has(.site-total) + .atlas-board {
+    --header-h: 84px;
   }
   .site-nav {
+    min-width: 0;
     gap: 14px;
-    font-size: 13px;
+    font-size: 14px;
+  }
+  .site-nav > span {
+    position: absolute;
+    top: 52px;
+    line-height: 32px;
+  }
+  .site-nav > span:first-child {
+    left: 0;
+  }
+  .site-nav > span[aria-live] {
+    right: 0;
   }
   .so-far {
     display: none;
   }
-  .atlas-board {
-    --stage-w: min(
-      108%,
-      max(300px, (100svh - var(--header-h) - var(--dock-h) - 60px) * 1.132)
-    );
-    padding-top: 16px;
-    justify-content: flex-start;
-  }
   /* The pill is 56 tall on a phone, and its circle 40. */
   .word-entry {
-    --field-w: min(420px, 100% - 24px);
     --field-h: 56px;
     scroll-margin-block: 34px;
   }
@@ -1341,7 +1423,6 @@ button:enabled {
   }
   /* A long line is allowed to wrap here, but not to leave one word behind. */
   .word-notes {
-    padding: 0 4px 0 25px;
     font-size: 14px;
     text-wrap: balance;
   }
@@ -1355,10 +1436,10 @@ button:enabled {
   }
   .score-name {
     width: auto;
-    min-width: 172px;
+    min-width: min(172px, 50vw);
   }
   .track {
-    width: 80px;
+    width: min(80px, 19vw);
   }
   .final-line {
     font-size: 20px;
