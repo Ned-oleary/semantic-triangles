@@ -321,10 +321,19 @@ function WordPills({words,points,ground,size,colors,output=false,cover,notes,com
     }
     placed.push(label);
   }
-  return <g ref={group} className={output?"output-labels":"prompt-labels"} fontWeight="600" fontSize={size} textAnchor="middle">
+  // Keep the halo behind the letters. A thick SVG stroke can obscure the fill on iOS.
+  return <g
+    ref={group}
+    className={output ? "output-labels" : "prompt-labels"}
+    fontWeight="600"
+    fontSize={size}
+    textAnchor="middle"
+    stroke="none"
+    style={{ textShadow: "0 0 0.08em white, 0 0 0.16em white" }}
+  >
     {points.map(([x,y],i)=><circle key={i} cx={x} cy={y} r={size*.25} fill={colors?.[i]??"currentColor"} stroke="white" strokeWidth={size*.09}/>)}
-    {labels.map(({x,y,half,scale},i)=>cover?.some(face=>[-.8,0,.8].some(k=>[-.42,.42].some(v=>inside([x+k*half,y+v*size],face))))?null:<text key={words[i]} transform={`translate(${x} ${y}) scale(${scale})`} dy=".34em" fill="var(--ink)" stroke="white" strokeWidth={size*.3} paintOrder="stroke" letterSpacing="-.04em">{words[i]}</text>)}
-    {notes&&labels.map(({x,y,scale},i)=><text key={i} className="word-note" style={{"--i":i} as CSSProperties} transform={`translate(${x} ${y+size*.9}) scale(${scale})`} dy=".34em" fontSize={size*.56} letterSpacing="-.01em" stroke="white" strokeWidth={size*.2} paintOrder="stroke">
+    {labels.map(({x,y,half,scale},i)=>cover?.some(face=>[-.8,0,.8].some(k=>[-.42,.42].some(v=>inside([x+k*half,y+v*size],face))))?null:<text key={words[i]} transform={`translate(${x} ${y}) scale(${scale})`} dy=".34em" fill="var(--ink)" letterSpacing="-.04em">{words[i]}</text>)}
+    {notes&&labels.map(({x,y,scale},i)=><text key={i} className="word-note" style={{"--i":i} as CSSProperties} transform={`translate(${x} ${y+size*.9}) scale(${scale})`} dy=".34em" fontSize={size*.56} letterSpacing="-.01em">
       <tspan fill="var(--quiet)" fontWeight="500">{notes[i].label} </tspan>
       <tspan fill={colors?.[i]} fontWeight="700">{notes[i].score}</tspan>
     </text>)}
